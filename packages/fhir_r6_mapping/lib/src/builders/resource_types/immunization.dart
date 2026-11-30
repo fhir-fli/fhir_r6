@@ -7,6 +7,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         ImmunizationProtocolApplied,
         ImmunizationReaction,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -59,7 +61,9 @@ class ImmunizationBuilder extends DomainResourceBuilder {
     this.fundingSource,
     this.reaction,
     this.protocolApplied,
-  })  : occurrenceX = occurrenceX ?? occurrenceDateTime ?? occurrenceString,
+  })  : occurrenceX = singleChoice<OccurrenceXImmunizationBuilder>(
+            'ImmunizationBuilder.occurrence[x]',
+            [occurrenceX, occurrenceDateTime, occurrenceString]),
         super(
           objectPath: 'Immunization',
           resourceType: R6ResourceType.Immunization,
@@ -383,7 +387,7 @@ class ImmunizationBuilder extends DomainResourceBuilder {
   factory ImmunizationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImmunizationBuilder.fromJson(json);
     } else {
@@ -1746,9 +1750,9 @@ class ImmunizationBuilder extends DomainResourceBuilder {
       encounter: encounter ?? this.encounter,
       supportingInformation:
           supportingInformation ?? this.supportingInformation,
-      occurrenceX: occurrenceX ??
-          occurrenceDateTime ??
-          occurrenceString ??
+      occurrenceX: singleChoice<OccurrenceXImmunizationBuilder>(
+              'ImmunizationBuilder.occurrence[x]',
+              [occurrenceX, occurrenceDateTime, occurrenceString]) ??
           this.occurrenceX,
       primarySource: primarySource ?? this.primarySource,
       informationSource: informationSource ?? this.informationSource,
@@ -2111,7 +2115,7 @@ class ImmunizationPerformerBuilder extends BackboneElementBuilder {
   factory ImmunizationPerformerBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImmunizationPerformerBuilder.fromJson(json);
     } else {
@@ -2558,7 +2562,7 @@ class ImmunizationProgramEligibilityBuilder extends BackboneElementBuilder {
   factory ImmunizationProgramEligibilityBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImmunizationProgramEligibilityBuilder.fromJson(json);
     } else {
@@ -3010,7 +3014,7 @@ class ImmunizationReactionBuilder extends BackboneElementBuilder {
   factory ImmunizationReactionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImmunizationReactionBuilder.fromJson(json);
     } else {
@@ -3536,7 +3540,7 @@ class ImmunizationProtocolAppliedBuilder extends BackboneElementBuilder {
   factory ImmunizationProtocolAppliedBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImmunizationProtocolAppliedBuilder.fromJson(json);
     } else {

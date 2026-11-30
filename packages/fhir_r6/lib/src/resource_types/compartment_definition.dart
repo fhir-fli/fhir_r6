@@ -11,7 +11,7 @@ class CompartmentDefinition extends CanonicalResource {
   /// Primary constructor for
   /// [CompartmentDefinition]
 
-  const CompartmentDefinition({
+  CompartmentDefinition({
     super.id,
     super.meta,
     super.implicitRules,
@@ -38,9 +38,13 @@ class CompartmentDefinition extends CanonicalResource {
     required this.code,
     required this.search,
     this.resource,
-  })  : versionAlgorithmX = versionAlgorithmX ??
-            versionAlgorithmString ??
-            versionAlgorithmCoding,
+  })  : versionAlgorithmX =
+            singleChoice<VersionAlgorithmXCompartmentDefinition>(
+                'CompartmentDefinition.versionAlgorithm[x]', [
+          versionAlgorithmX,
+          versionAlgorithmString,
+          versionAlgorithmCoding
+        ]),
         super(
           resourceType: R6ResourceType.CompartmentDefinition,
         );
@@ -218,7 +222,7 @@ class CompartmentDefinition extends CanonicalResource {
   factory CompartmentDefinition.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CompartmentDefinition.fromJson(json);
     } else {
@@ -866,7 +870,7 @@ class CompartmentDefinitionResource extends BackboneElement {
   factory CompartmentDefinitionResource.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CompartmentDefinitionResource.fromJson(json);
     } else {

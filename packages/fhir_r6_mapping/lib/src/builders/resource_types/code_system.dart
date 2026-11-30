@@ -8,6 +8,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         CodeSystemProperty,
         CodeSystemProperty1,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -69,9 +71,12 @@ class CodeSystemBuilder extends MetadataResourceBuilder {
     this.filter,
     this.property,
     this.concept,
-  })  : versionAlgorithmX = versionAlgorithmX ??
-            versionAlgorithmString ??
-            versionAlgorithmCoding,
+  })  : versionAlgorithmX = singleChoice<VersionAlgorithmXCodeSystemBuilder>(
+            'CodeSystemBuilder.versionAlgorithm[x]', [
+          versionAlgorithmX,
+          versionAlgorithmString,
+          versionAlgorithmCoding
+        ]),
         super(
           objectPath: 'CodeSystem',
           resourceType: R6ResourceType.CodeSystem,
@@ -461,7 +466,7 @@ class CodeSystemBuilder extends MetadataResourceBuilder {
   factory CodeSystemBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CodeSystemBuilder.fromJson(json);
     } else {
@@ -2209,9 +2214,12 @@ class CodeSystemBuilder extends MetadataResourceBuilder {
       url: url ?? this.url,
       identifier: identifier ?? this.identifier,
       version: version ?? this.version,
-      versionAlgorithmX: versionAlgorithmX ??
-          versionAlgorithmString ??
-          versionAlgorithmCoding ??
+      versionAlgorithmX: singleChoice<VersionAlgorithmXCodeSystemBuilder>(
+              'CodeSystemBuilder.versionAlgorithm[x]', [
+            versionAlgorithmX,
+            versionAlgorithmString,
+            versionAlgorithmCoding
+          ]) ??
           this.versionAlgorithmX,
       name: name ?? this.name,
       title: title ?? this.title,
@@ -2663,7 +2671,7 @@ class CodeSystemFilterBuilder extends BackboneElementBuilder {
   factory CodeSystemFilterBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CodeSystemFilterBuilder.fromJson(json);
     } else {
@@ -3273,7 +3281,7 @@ class CodeSystemPropertyBuilder extends BackboneElementBuilder {
   factory CodeSystemPropertyBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CodeSystemPropertyBuilder.fromJson(json);
     } else {
@@ -3883,7 +3891,7 @@ class CodeSystemConceptBuilder extends BackboneElementBuilder {
   factory CodeSystemConceptBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CodeSystemConceptBuilder.fromJson(json);
     } else {
@@ -4546,7 +4554,7 @@ class CodeSystemDesignationBuilder extends BackboneElementBuilder {
   factory CodeSystemDesignationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CodeSystemDesignationBuilder.fromJson(json);
     } else {
@@ -5012,14 +5020,17 @@ class CodeSystemProperty1Builder extends BackboneElementBuilder {
     FhirDateTimeBuilder? valueDateTime,
     FhirDecimalBuilder? valueDecimal,
     super.disallowExtensions,
-  })  : valueX = valueX ??
-            valueCode ??
-            valueCoding ??
-            valueString ??
-            valueInteger ??
-            valueBoolean ??
-            valueDateTime ??
-            valueDecimal,
+  })  : valueX = singleChoice<ValueXCodeSystemPropertyBuilder>(
+            'CodeSystemProperty1Builder.value[x]', [
+          valueX,
+          valueCode,
+          valueCoding,
+          valueString,
+          valueInteger,
+          valueBoolean,
+          valueDateTime,
+          valueDecimal
+        ]),
         super(
           objectPath: 'CodeSystem.concept.property',
         );
@@ -5115,7 +5126,7 @@ class CodeSystemProperty1Builder extends BackboneElementBuilder {
   factory CodeSystemProperty1Builder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CodeSystemProperty1Builder.fromJson(json);
     } else {
@@ -5622,14 +5633,17 @@ class CodeSystemProperty1Builder extends BackboneElementBuilder {
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       code: code ?? this.code,
-      valueX: valueX ??
-          valueCode ??
-          valueCoding ??
-          valueString ??
-          valueInteger ??
-          valueBoolean ??
-          valueDateTime ??
-          valueDecimal ??
+      valueX: singleChoice<ValueXCodeSystemPropertyBuilder>(
+              'CodeSystemProperty1Builder.value[x]', [
+            valueX,
+            valueCode,
+            valueCoding,
+            valueString,
+            valueInteger,
+            valueBoolean,
+            valueDateTime,
+            valueDecimal
+          ]) ??
           this.valueX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations

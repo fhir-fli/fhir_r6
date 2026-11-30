@@ -129,7 +129,7 @@ class Bundle extends Resource {
   factory Bundle.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Bundle.fromJson(json);
     } else {
@@ -567,7 +567,7 @@ class BundleLink extends BackboneElement {
   factory BundleLink.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return BundleLink.fromJson(json);
     } else {
@@ -894,7 +894,7 @@ class BundleEntry extends BackboneElement {
   factory BundleEntry.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return BundleEntry.fromJson(json);
     } else {
@@ -1296,7 +1296,7 @@ class BundleSearch extends BackboneElement {
   factory BundleSearch.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return BundleSearch.fromJson(json);
     } else {
@@ -1627,7 +1627,7 @@ class BundleRequest extends BackboneElement {
   factory BundleRequest.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return BundleRequest.fromJson(json);
     } else {
@@ -2032,7 +2032,7 @@ class BundleResponse extends BackboneElement {
   factory BundleResponse.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return BundleResponse.fromJson(json);
     } else {

@@ -285,7 +285,7 @@ class DocumentReference extends DomainResource {
   factory DocumentReference.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DocumentReference.fromJson(json);
     } else {
@@ -1119,7 +1119,7 @@ class DocumentReferenceAttester extends BackboneElement {
   factory DocumentReferenceAttester.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DocumentReferenceAttester.fromJson(json);
     } else {
@@ -1440,7 +1440,7 @@ class DocumentReferenceRelatesTo extends BackboneElement {
   factory DocumentReferenceRelatesTo.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DocumentReferenceRelatesTo.fromJson(json);
     } else {
@@ -1744,7 +1744,7 @@ class DocumentReferenceContent extends BackboneElement {
   factory DocumentReferenceContent.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DocumentReferenceContent.fromJson(json);
     } else {
@@ -2047,7 +2047,7 @@ class DocumentReferenceProfile extends BackboneElement {
   factory DocumentReferenceProfile.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DocumentReferenceProfile.fromJson(json);
     } else {

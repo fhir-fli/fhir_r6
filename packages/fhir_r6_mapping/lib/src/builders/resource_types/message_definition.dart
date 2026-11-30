@@ -5,6 +5,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         MessageDefinitionAllowedResponse,
         MessageDefinitionFocus,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -57,10 +59,16 @@ class MessageDefinitionBuilder extends CanonicalResourceBuilder {
     this.responseRequired,
     this.allowedResponse,
     this.graph,
-  })  : versionAlgorithmX = versionAlgorithmX ??
-            versionAlgorithmString ??
-            versionAlgorithmCoding,
-        eventX = eventX ?? eventCoding ?? eventUri,
+  })  : versionAlgorithmX =
+            singleChoice<VersionAlgorithmXMessageDefinitionBuilder>(
+                'MessageDefinitionBuilder.versionAlgorithm[x]', [
+          versionAlgorithmX,
+          versionAlgorithmString,
+          versionAlgorithmCoding
+        ]),
+        eventX = singleChoice<EventXMessageDefinitionBuilder>(
+            'MessageDefinitionBuilder.event[x]',
+            [eventX, eventCoding, eventUri]),
         super(
           objectPath: 'MessageDefinition',
           resourceType: R6ResourceType.MessageDefinition,
@@ -359,7 +367,7 @@ class MessageDefinitionBuilder extends CanonicalResourceBuilder {
   factory MessageDefinitionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MessageDefinitionBuilder.fromJson(json);
     } else {
@@ -1871,10 +1879,14 @@ class MessageDefinitionBuilder extends CanonicalResourceBuilder {
       url: url ?? this.url,
       identifier: identifier ?? this.identifier,
       version: version ?? this.version,
-      versionAlgorithmX: versionAlgorithmX ??
-          versionAlgorithmString ??
-          versionAlgorithmCoding ??
-          this.versionAlgorithmX,
+      versionAlgorithmX:
+          singleChoice<VersionAlgorithmXMessageDefinitionBuilder>(
+                  'MessageDefinitionBuilder.versionAlgorithm[x]', [
+                versionAlgorithmX,
+                versionAlgorithmString,
+                versionAlgorithmCoding
+              ]) ??
+              this.versionAlgorithmX,
       name: name ?? this.name,
       title: title ?? this.title,
       replaces: replaces ?? this.replaces,
@@ -1891,7 +1903,10 @@ class MessageDefinitionBuilder extends CanonicalResourceBuilder {
       copyrightLabel: copyrightLabel ?? this.copyrightLabel,
       base: base ?? this.base,
       parent: parent ?? this.parent,
-      eventX: eventX ?? eventCoding ?? eventUri ?? this.eventX,
+      eventX: singleChoice<EventXMessageDefinitionBuilder>(
+              'MessageDefinitionBuilder.event[x]',
+              [eventX, eventCoding, eventUri]) ??
+          this.eventX,
       category: category ?? this.category,
       focus: focus ?? this.focus,
       responseRequired: responseRequired ?? this.responseRequired,
@@ -2249,7 +2264,7 @@ class MessageDefinitionFocusBuilder extends BackboneElementBuilder {
   factory MessageDefinitionFocusBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MessageDefinitionFocusBuilder.fromJson(json);
     } else {
@@ -2819,7 +2834,7 @@ class MessageDefinitionAllowedResponseBuilder extends BackboneElementBuilder {
   factory MessageDefinitionAllowedResponseBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MessageDefinitionAllowedResponseBuilder.fromJson(json);
     } else {

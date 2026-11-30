@@ -173,7 +173,7 @@ class InventoryReport extends DomainResource {
   factory InventoryReport.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return InventoryReport.fromJson(json);
     } else {
@@ -715,7 +715,7 @@ class InventoryReportInventoryListing extends BackboneElement {
   factory InventoryReportInventoryListing.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return InventoryReportInventoryListing.fromJson(json);
     } else {
@@ -1063,7 +1063,7 @@ class InventoryReportItem extends BackboneElement {
   factory InventoryReportItem.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return InventoryReportItem.fromJson(json);
     } else {

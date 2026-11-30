@@ -4,6 +4,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         DeviceUsage,
         DeviceUsageAdherence,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -45,7 +47,9 @@ class DeviceUsageBuilder extends DomainResourceBuilder {
     this.reason,
     this.bodySite,
     this.note,
-  })  : timingX = timingX ?? timingTiming ?? timingPeriod ?? timingDateTime,
+  })  : timingX = singleChoice<TimingXDeviceUsageBuilder>(
+            'DeviceUsageBuilder.timing[x]',
+            [timingX, timingTiming, timingPeriod, timingDateTime]),
         super(
           objectPath: 'DeviceUsage',
           resourceType: R6ResourceType.DeviceUsage,
@@ -291,7 +295,7 @@ class DeviceUsageBuilder extends DomainResourceBuilder {
   factory DeviceUsageBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceUsageBuilder.fromJson(json);
     } else {
@@ -1314,10 +1318,9 @@ class DeviceUsageBuilder extends DomainResourceBuilder {
       patient: patient ?? this.patient,
       derivedFrom: derivedFrom ?? this.derivedFrom,
       context: context ?? this.context,
-      timingX: timingX ??
-          timingTiming ??
-          timingPeriod ??
-          timingDateTime ??
+      timingX: singleChoice<TimingXDeviceUsageBuilder>(
+              'DeviceUsageBuilder.timing[x]',
+              [timingX, timingTiming, timingPeriod, timingDateTime]) ??
           this.timingX,
       dateAsserted: dateAsserted ?? this.dateAsserted,
       usageStatus: usageStatus ?? this.usageStatus,
@@ -1613,7 +1616,7 @@ class DeviceUsageAdherenceBuilder extends BackboneElementBuilder {
   factory DeviceUsageAdherenceBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceUsageAdherenceBuilder.fromJson(json);
     } else {

@@ -11,7 +11,7 @@ class Person extends DomainResource {
   /// Primary constructor for
   /// [Person]
 
-  const Person({
+  Person({
     super.id,
     super.meta,
     super.implicitRules,
@@ -35,7 +35,8 @@ class Person extends DomainResource {
     this.communication,
     this.managingOrganization,
     this.link,
-  })  : deceasedX = deceasedX ?? deceasedBoolean ?? deceasedDateTime,
+  })  : deceasedX = singleChoice<DeceasedXPerson>('Person.deceased[x]',
+            [deceasedX, deceasedBoolean, deceasedDateTime]),
         super(
           resourceType: R6ResourceType.Person,
         );
@@ -205,7 +206,7 @@ class Person extends DomainResource {
   factory Person.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Person.fromJson(json);
     } else {
@@ -818,7 +819,7 @@ class PersonCommunication extends BackboneElement {
   factory PersonCommunication.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PersonCommunication.fromJson(json);
     } else {
@@ -1120,7 +1121,7 @@ class PersonLink extends BackboneElement {
   factory PersonLink.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PersonLink.fromJson(json);
     } else {

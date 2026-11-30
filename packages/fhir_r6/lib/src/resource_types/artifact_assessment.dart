@@ -191,7 +191,7 @@ class ArtifactAssessment extends DomainResource {
   factory ArtifactAssessment.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ArtifactAssessment.fromJson(json);
     } else {
@@ -804,7 +804,7 @@ class ArtifactAssessmentRelatesTo extends BackboneElement {
   factory ArtifactAssessmentRelatesTo.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ArtifactAssessmentRelatesTo.fromJson(json);
     } else {
@@ -1193,7 +1193,7 @@ class ArtifactAssessmentContent extends BackboneElement {
   factory ArtifactAssessmentContent.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ArtifactAssessmentContent.fromJson(json);
     } else {

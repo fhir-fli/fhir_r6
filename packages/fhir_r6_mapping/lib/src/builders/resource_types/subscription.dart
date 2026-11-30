@@ -5,6 +5,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         Subscription,
         SubscriptionFilterBy,
         SubscriptionParameter,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -273,7 +275,7 @@ class SubscriptionBuilder extends DomainResourceBuilder {
   factory SubscriptionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubscriptionBuilder.fromJson(json);
     } else {
@@ -1639,7 +1641,7 @@ class SubscriptionFilterByBuilder extends BackboneElementBuilder {
   factory SubscriptionFilterByBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubscriptionFilterByBuilder.fromJson(json);
     } else {
@@ -2299,7 +2301,7 @@ class SubscriptionParameterBuilder extends BackboneElementBuilder {
   factory SubscriptionParameterBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubscriptionParameterBuilder.fromJson(json);
     } else {

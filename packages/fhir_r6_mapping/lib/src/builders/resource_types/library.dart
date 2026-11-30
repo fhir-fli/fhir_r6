@@ -1,6 +1,12 @@
 import 'dart:convert';
 import 'package:fhir_r6/fhir_r6.dart'
-    show Library, R6ResourceType, yamlMapToJson, yamlToJson;
+    show
+        Library,
+        R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
+        yamlMapToJson,
+        yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
 import 'package:yaml/yaml.dart';
 
@@ -59,10 +65,15 @@ class LibraryBuilder extends MetadataResourceBuilder {
     this.parameter,
     this.dataRequirement,
     this.content,
-  })  : versionAlgorithmX = versionAlgorithmX ??
-            versionAlgorithmString ??
-            versionAlgorithmCoding,
-        subjectX = subjectX ?? subjectCodeableConcept ?? subjectReference,
+  })  : versionAlgorithmX = singleChoice<VersionAlgorithmXLibraryBuilder>(
+            'LibraryBuilder.versionAlgorithm[x]', [
+          versionAlgorithmX,
+          versionAlgorithmString,
+          versionAlgorithmCoding
+        ]),
+        subjectX = singleChoice<SubjectXLibraryBuilder>(
+            'LibraryBuilder.subject[x]',
+            [subjectX, subjectCodeableConcept, subjectReference]),
         super(
           objectPath: 'Library',
           resourceType: R6ResourceType.Library,
@@ -429,7 +440,7 @@ class LibraryBuilder extends MetadataResourceBuilder {
   factory LibraryBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return LibraryBuilder.fromJson(json);
     } else {
@@ -2049,9 +2060,12 @@ class LibraryBuilder extends MetadataResourceBuilder {
       url: url ?? this.url,
       identifier: identifier ?? this.identifier,
       version: version ?? this.version,
-      versionAlgorithmX: versionAlgorithmX ??
-          versionAlgorithmString ??
-          versionAlgorithmCoding ??
+      versionAlgorithmX: singleChoice<VersionAlgorithmXLibraryBuilder>(
+              'LibraryBuilder.versionAlgorithm[x]', [
+            versionAlgorithmX,
+            versionAlgorithmString,
+            versionAlgorithmCoding
+          ]) ??
           this.versionAlgorithmX,
       name: name ?? this.name,
       title: title ?? this.title,
@@ -2059,9 +2073,9 @@ class LibraryBuilder extends MetadataResourceBuilder {
       status: status ?? this.status,
       experimental: experimental ?? this.experimental,
       type: type ?? this.type,
-      subjectX: subjectX ??
-          subjectCodeableConcept ??
-          subjectReference ??
+      subjectX: singleChoice<SubjectXLibraryBuilder>(
+              'LibraryBuilder.subject[x]',
+              [subjectX, subjectCodeableConcept, subjectReference]) ??
           this.subjectX,
       date: date ?? this.date,
       publisher: publisher ?? this.publisher,

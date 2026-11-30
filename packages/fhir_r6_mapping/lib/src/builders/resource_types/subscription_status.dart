@@ -5,6 +5,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         SubscriptionStatus,
         SubscriptionStatusNotificationEvent,
         SubscriptionStatusRelatedQuery,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -195,7 +197,7 @@ class SubscriptionStatusBuilder extends DomainResourceBuilder {
   factory SubscriptionStatusBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubscriptionStatusBuilder.fromJson(json);
     } else {
@@ -1106,7 +1108,7 @@ class SubscriptionStatusNotificationEventBuilder
   factory SubscriptionStatusNotificationEventBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubscriptionStatusNotificationEventBuilder.fromJson(json);
     } else {
@@ -1744,7 +1746,7 @@ class SubscriptionStatusRelatedQueryBuilder extends BackboneElementBuilder {
   factory SubscriptionStatusRelatedQueryBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubscriptionStatusRelatedQueryBuilder.fromJson(json);
     } else {

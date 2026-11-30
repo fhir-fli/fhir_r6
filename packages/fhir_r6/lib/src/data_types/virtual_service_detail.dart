@@ -11,7 +11,7 @@ class VirtualServiceDetail extends DataType {
   /// Primary constructor for
   /// [VirtualServiceDetail]
 
-  const VirtualServiceDetail({
+  VirtualServiceDetail({
     super.id,
     super.extension_,
     this.channelType,
@@ -24,11 +24,14 @@ class VirtualServiceDetail extends DataType {
     this.maxParticipants,
     this.sessionKey,
     super.disallowExtensions,
-  }) : addressX = addressX ??
-            addressUrl ??
-            addressString ??
-            addressContactPoint ??
-            addressExtendedContactDetail;
+  }) : addressX = singleChoice<AddressXVirtualServiceDetail>(
+            'VirtualServiceDetail.address[x]', [
+          addressX,
+          addressUrl,
+          addressString,
+          addressContactPoint,
+          addressExtendedContactDetail
+        ]);
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
   factory VirtualServiceDetail.fromJson(
@@ -109,7 +112,7 @@ class VirtualServiceDetail extends DataType {
   factory VirtualServiceDetail.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return VirtualServiceDetail.fromJson(json);
     } else {

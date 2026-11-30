@@ -12,6 +12,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         ResearchStudyProgressStatus,
         ResearchStudyRecruitment,
         ResearchStudyRelatesTo,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -442,7 +444,7 @@ class ResearchStudyBuilder extends DomainResourceBuilder {
   factory ResearchStudyBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ResearchStudyBuilder.fromJson(json);
     } else {
@@ -2344,7 +2346,7 @@ class ResearchStudyLabelBuilder extends BackboneElementBuilder {
   factory ResearchStudyLabelBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ResearchStudyLabelBuilder.fromJson(json);
     } else {
@@ -2719,12 +2721,15 @@ class ResearchStudyRelatesToBuilder extends BackboneElementBuilder {
     ReferenceBuilder? targetReference,
     FhirMarkdownBuilder? targetMarkdown,
     super.disallowExtensions,
-  })  : targetX = targetX ??
-            targetUri ??
-            targetAttachment ??
-            targetCanonical ??
-            targetReference ??
-            targetMarkdown,
+  })  : targetX = singleChoice<TargetXResearchStudyRelatesToBuilder>(
+            'ResearchStudyRelatesToBuilder.target[x]', [
+          targetX,
+          targetUri,
+          targetAttachment,
+          targetCanonical,
+          targetReference,
+          targetMarkdown
+        ]),
         super(
           objectPath: 'ResearchStudy.relatesTo',
         );
@@ -2820,7 +2825,7 @@ class ResearchStudyRelatesToBuilder extends BackboneElementBuilder {
   factory ResearchStudyRelatesToBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ResearchStudyRelatesToBuilder.fromJson(json);
     } else {
@@ -3274,12 +3279,15 @@ class ResearchStudyRelatesToBuilder extends BackboneElementBuilder {
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       type: type ?? this.type,
-      targetX: targetX ??
-          targetUri ??
-          targetAttachment ??
-          targetCanonical ??
-          targetReference ??
-          targetMarkdown ??
+      targetX: singleChoice<TargetXResearchStudyRelatesToBuilder>(
+              'ResearchStudyRelatesToBuilder.target[x]', [
+            targetX,
+            targetUri,
+            targetAttachment,
+            targetCanonical,
+            targetReference,
+            targetMarkdown
+          ]) ??
           this.targetX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
@@ -3471,7 +3479,7 @@ class ResearchStudyAssociatedPartyBuilder extends BackboneElementBuilder {
   factory ResearchStudyAssociatedPartyBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ResearchStudyAssociatedPartyBuilder.fromJson(json);
     } else {
@@ -4053,7 +4061,7 @@ class ResearchStudyProgressStatusBuilder extends BackboneElementBuilder {
   factory ResearchStudyProgressStatusBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ResearchStudyProgressStatusBuilder.fromJson(json);
     } else {
@@ -4558,7 +4566,7 @@ class ResearchStudyRecruitmentBuilder extends BackboneElementBuilder {
   factory ResearchStudyRecruitmentBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ResearchStudyRecruitmentBuilder.fromJson(json);
     } else {
@@ -5123,7 +5131,7 @@ class ResearchStudyComparisonGroupBuilder extends BackboneElementBuilder {
   factory ResearchStudyComparisonGroupBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ResearchStudyComparisonGroupBuilder.fromJson(json);
     } else {
@@ -5693,7 +5701,7 @@ class ResearchStudyObjectiveBuilder extends BackboneElementBuilder {
   factory ResearchStudyObjectiveBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ResearchStudyObjectiveBuilder.fromJson(json);
     } else {
@@ -6299,7 +6307,7 @@ class ResearchStudyOutcomeMeasureBuilder extends BackboneElementBuilder {
   factory ResearchStudyOutcomeMeasureBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ResearchStudyOutcomeMeasureBuilder.fromJson(json);
     } else {
@@ -7020,7 +7028,7 @@ class ResearchStudyEventHandlingBuilder extends BackboneElementBuilder {
   factory ResearchStudyEventHandlingBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ResearchStudyEventHandlingBuilder.fromJson(json);
     } else {

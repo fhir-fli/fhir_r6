@@ -5,6 +5,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         InvoiceLineItem,
         InvoiceParticipant,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -46,7 +48,8 @@ class InvoiceBuilder extends DomainResourceBuilder {
     this.totalGross,
     this.paymentTerms,
     this.note,
-  })  : periodX = periodX ?? periodDate ?? periodPeriod,
+  })  : periodX = singleChoice<PeriodXInvoiceBuilder>(
+            'InvoiceBuilder.period[x]', [periodX, periodDate, periodPeriod]),
         super(
           objectPath: 'Invoice',
           resourceType: R6ResourceType.Invoice,
@@ -287,7 +290,7 @@ class InvoiceBuilder extends DomainResourceBuilder {
   factory InvoiceBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return InvoiceBuilder.fromJson(json);
     } else {
@@ -1325,7 +1328,9 @@ class InvoiceBuilder extends DomainResourceBuilder {
       recipient: recipient ?? this.recipient,
       date: date ?? this.date,
       creation: creation ?? this.creation,
-      periodX: periodX ?? periodDate ?? periodPeriod ?? this.periodX,
+      periodX: singleChoice<PeriodXInvoiceBuilder>('InvoiceBuilder.period[x]',
+              [periodX, periodDate, periodPeriod]) ??
+          this.periodX,
       participant: participant ?? this.participant,
       issuer: issuer ?? this.issuer,
       account: account ?? this.account,
@@ -1621,7 +1626,7 @@ class InvoiceParticipantBuilder extends BackboneElementBuilder {
   factory InvoiceParticipantBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return InvoiceParticipantBuilder.fromJson(json);
     } else {
@@ -1989,9 +1994,12 @@ class InvoiceLineItemBuilder extends BackboneElementBuilder {
     CodeableConceptBuilder? chargeItemCodeableConcept,
     this.priceComponent,
     super.disallowExtensions,
-  })  : servicedX = servicedX ?? servicedDate ?? servicedPeriod,
-        chargeItemX =
-            chargeItemX ?? chargeItemReference ?? chargeItemCodeableConcept,
+  })  : servicedX = singleChoice<ServicedXInvoiceLineItemBuilder>(
+            'InvoiceLineItemBuilder.serviced[x]',
+            [servicedX, servicedDate, servicedPeriod]),
+        chargeItemX = singleChoice<ChargeItemXInvoiceLineItemBuilder>(
+            'InvoiceLineItemBuilder.chargeItem[x]',
+            [chargeItemX, chargeItemReference, chargeItemCodeableConcept]),
         super(
           objectPath: 'Invoice.lineItem',
         );
@@ -2100,7 +2108,7 @@ class InvoiceLineItemBuilder extends BackboneElementBuilder {
   factory InvoiceLineItemBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return InvoiceLineItemBuilder.fromJson(json);
     } else {
@@ -2604,10 +2612,13 @@ class InvoiceLineItemBuilder extends BackboneElementBuilder {
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       sequence: sequence ?? this.sequence,
-      servicedX: servicedX ?? servicedDate ?? servicedPeriod ?? this.servicedX,
-      chargeItemX: chargeItemX ??
-          chargeItemReference ??
-          chargeItemCodeableConcept ??
+      servicedX: singleChoice<ServicedXInvoiceLineItemBuilder>(
+              'InvoiceLineItemBuilder.serviced[x]',
+              [servicedX, servicedDate, servicedPeriod]) ??
+          this.servicedX,
+      chargeItemX: singleChoice<ChargeItemXInvoiceLineItemBuilder>(
+              'InvoiceLineItemBuilder.chargeItem[x]',
+              [chargeItemX, chargeItemReference, chargeItemCodeableConcept]) ??
           this.chargeItemX,
       priceComponent: priceComponent ?? this.priceComponent,
     )..objectPath = newObjectPath;

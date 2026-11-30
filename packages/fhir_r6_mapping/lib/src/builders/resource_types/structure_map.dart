@@ -12,6 +12,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         StructureMapSource,
         StructureMapStructure,
         StructureMapTarget,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -56,9 +58,12 @@ class StructureMapBuilder extends CanonicalResourceBuilder {
     this.import_,
     this.const_,
     this.group,
-  })  : versionAlgorithmX = versionAlgorithmX ??
-            versionAlgorithmString ??
-            versionAlgorithmCoding,
+  })  : versionAlgorithmX = singleChoice<VersionAlgorithmXStructureMapBuilder>(
+            'StructureMapBuilder.versionAlgorithm[x]', [
+          versionAlgorithmX,
+          versionAlgorithmString,
+          versionAlgorithmCoding
+        ]),
         super(
           objectPath: 'StructureMap',
           resourceType: R6ResourceType.StructureMap,
@@ -329,7 +334,7 @@ class StructureMapBuilder extends CanonicalResourceBuilder {
   factory StructureMapBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return StructureMapBuilder.fromJson(json);
     } else {
@@ -1548,9 +1553,12 @@ class StructureMapBuilder extends CanonicalResourceBuilder {
       url: url ?? this.url,
       identifier: identifier ?? this.identifier,
       version: version ?? this.version,
-      versionAlgorithmX: versionAlgorithmX ??
-          versionAlgorithmString ??
-          versionAlgorithmCoding ??
+      versionAlgorithmX: singleChoice<VersionAlgorithmXStructureMapBuilder>(
+              'StructureMapBuilder.versionAlgorithm[x]', [
+            versionAlgorithmX,
+            versionAlgorithmString,
+            versionAlgorithmCoding
+          ]) ??
           this.versionAlgorithmX,
       name: name ?? this.name,
       title: title ?? this.title,
@@ -1890,7 +1898,7 @@ class StructureMapStructureBuilder extends BackboneElementBuilder {
   factory StructureMapStructureBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return StructureMapStructureBuilder.fromJson(json);
     } else {
@@ -2449,7 +2457,7 @@ class StructureMapConstBuilder extends BackboneElementBuilder {
   factory StructureMapConstBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return StructureMapConstBuilder.fromJson(json);
     } else {
@@ -2955,7 +2963,7 @@ class StructureMapGroupBuilder extends BackboneElementBuilder {
   factory StructureMapGroupBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return StructureMapGroupBuilder.fromJson(json);
     } else {
@@ -3617,7 +3625,7 @@ class StructureMapInputBuilder extends BackboneElementBuilder {
   factory StructureMapInputBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return StructureMapInputBuilder.fromJson(json);
     } else {
@@ -4222,7 +4230,7 @@ class StructureMapRuleBuilder extends BackboneElementBuilder {
   factory StructureMapRuleBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return StructureMapRuleBuilder.fromJson(json);
     } else {
@@ -4917,7 +4925,7 @@ class StructureMapSourceBuilder extends BackboneElementBuilder {
   factory StructureMapSourceBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return StructureMapSourceBuilder.fromJson(json);
     } else {
@@ -5843,7 +5851,7 @@ class StructureMapTargetBuilder extends BackboneElementBuilder {
   factory StructureMapTargetBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return StructureMapTargetBuilder.fromJson(json);
     } else {
@@ -6492,15 +6500,18 @@ class StructureMapParameterBuilder extends BackboneElementBuilder {
     FhirTimeBuilder? valueTime,
     FhirDateTimeBuilder? valueDateTime,
     super.disallowExtensions,
-  })  : valueX = valueX ??
-            valueId ??
-            valueString ??
-            valueBoolean ??
-            valueInteger ??
-            valueDecimal ??
-            valueDate ??
-            valueTime ??
-            valueDateTime,
+  })  : valueX = singleChoice<ValueXStructureMapParameterBuilder>(
+            'StructureMapParameterBuilder.value[x]', [
+          valueX,
+          valueId,
+          valueString,
+          valueBoolean,
+          valueInteger,
+          valueDecimal,
+          valueDate,
+          valueTime,
+          valueDateTime
+        ]),
         super(
           objectPath: 'StructureMap.group.rule.target.parameter',
         );
@@ -6590,7 +6601,7 @@ class StructureMapParameterBuilder extends BackboneElementBuilder {
   factory StructureMapParameterBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return StructureMapParameterBuilder.fromJson(json);
     } else {
@@ -7087,15 +7098,18 @@ class StructureMapParameterBuilder extends BackboneElementBuilder {
       id: id ?? this.id,
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
-      valueX: valueX ??
-          valueId ??
-          valueString ??
-          valueBoolean ??
-          valueInteger ??
-          valueDecimal ??
-          valueDate ??
-          valueTime ??
-          valueDateTime ??
+      valueX: singleChoice<ValueXStructureMapParameterBuilder>(
+              'StructureMapParameterBuilder.value[x]', [
+            valueX,
+            valueId,
+            valueString,
+            valueBoolean,
+            valueInteger,
+            valueDecimal,
+            valueDate,
+            valueTime,
+            valueDateTime
+          ]) ??
           this.valueX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
@@ -7256,7 +7270,7 @@ class StructureMapDependentBuilder extends BackboneElementBuilder {
   factory StructureMapDependentBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return StructureMapDependentBuilder.fromJson(json);
     } else {

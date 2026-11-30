@@ -1,6 +1,12 @@
 import 'dart:convert';
 import 'package:fhir_r6/fhir_r6.dart'
-    show Timing, TimingRepeat, yamlMapToJson, yamlToJson;
+    show
+        Timing,
+        TimingRepeat,
+        fhirJsonDecode,
+        singleChoice,
+        yamlMapToJson,
+        yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
 import 'package:yaml/yaml.dart';
 
@@ -141,7 +147,7 @@ class TimingBuilder extends BackboneTypeBuilder
   factory TimingBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TimingBuilder.fromJson(json);
     } else {
@@ -594,7 +600,9 @@ class TimingRepeatBuilder extends ElementBuilder {
     this.offset,
     super.disallowExtensions,
     super.objectPath = 'TimingRepeatBuilder',
-  }) : boundsX = boundsX ?? boundsDuration ?? boundsRange ?? boundsPeriod;
+  }) : boundsX = singleChoice<BoundsXTimingRepeatBuilder>(
+            'TimingRepeatBuilder.bounds[x]',
+            [boundsX, boundsDuration, boundsRange, boundsPeriod]);
 
   /// An empty constructor for partial usage.
   /// For Builder classes, no fields are required
@@ -748,7 +756,7 @@ class TimingRepeatBuilder extends ElementBuilder {
   factory TimingRepeatBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TimingRepeatBuilder.fromJson(json);
     } else {
@@ -1777,10 +1785,9 @@ class TimingRepeatBuilder extends ElementBuilder {
     final newResult = TimingRepeatBuilder(
       id: id ?? this.id,
       extension_: extension_ ?? this.extension_,
-      boundsX: boundsX ??
-          boundsDuration ??
-          boundsRange ??
-          boundsPeriod ??
+      boundsX: singleChoice<BoundsXTimingRepeatBuilder>(
+              'TimingRepeatBuilder.bounds[x]',
+              [boundsX, boundsDuration, boundsRange, boundsPeriod]) ??
           this.boundsX,
       count: count ?? this.count,
       countMax: countMax ?? this.countMax,

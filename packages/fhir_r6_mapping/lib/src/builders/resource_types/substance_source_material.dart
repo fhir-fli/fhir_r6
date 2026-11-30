@@ -9,6 +9,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         SubstanceSourceMaterialOrganism,
         SubstanceSourceMaterialOrganismGeneral,
         SubstanceSourceMaterialPartDescription,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -259,7 +261,7 @@ class SubstanceSourceMaterialBuilder extends DomainResourceBuilder {
   factory SubstanceSourceMaterialBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceSourceMaterialBuilder.fromJson(json);
     } else {
@@ -1409,7 +1411,7 @@ class SubstanceSourceMaterialFractionDescriptionBuilder
   factory SubstanceSourceMaterialFractionDescriptionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceSourceMaterialFractionDescriptionBuilder.fromJson(json);
     } else {
@@ -1919,7 +1921,7 @@ class SubstanceSourceMaterialOrganismBuilder extends BackboneElementBuilder {
   factory SubstanceSourceMaterialOrganismBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceSourceMaterialOrganismBuilder.fromJson(json);
     } else {
@@ -2590,7 +2592,7 @@ class SubstanceSourceMaterialAuthorBuilder extends BackboneElementBuilder {
   factory SubstanceSourceMaterialAuthorBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceSourceMaterialAuthorBuilder.fromJson(json);
     } else {
@@ -3074,7 +3076,7 @@ class SubstanceSourceMaterialHybridBuilder extends BackboneElementBuilder {
   factory SubstanceSourceMaterialHybridBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceSourceMaterialHybridBuilder.fromJson(json);
     } else {
@@ -3687,7 +3689,7 @@ class SubstanceSourceMaterialOrganismGeneralBuilder
   factory SubstanceSourceMaterialOrganismGeneralBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceSourceMaterialOrganismGeneralBuilder.fromJson(json);
     } else {
@@ -4199,7 +4201,7 @@ class SubstanceSourceMaterialPartDescriptionBuilder
   factory SubstanceSourceMaterialPartDescriptionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceSourceMaterialPartDescriptionBuilder.fromJson(json);
     } else {

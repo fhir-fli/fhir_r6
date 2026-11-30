@@ -4,6 +4,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         NamingSystem,
         NamingSystemUniqueId,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -59,9 +61,12 @@ class NamingSystemBuilder extends MetadataResourceBuilder {
     super.relatedArtifact,
     super.usage,
     this.uniqueId,
-  })  : versionAlgorithmX = versionAlgorithmX ??
-            versionAlgorithmString ??
-            versionAlgorithmCoding,
+  })  : versionAlgorithmX = singleChoice<VersionAlgorithmXNamingSystemBuilder>(
+            'NamingSystemBuilder.versionAlgorithm[x]', [
+          versionAlgorithmX,
+          versionAlgorithmString,
+          versionAlgorithmCoding
+        ]),
         super(
           objectPath: 'NamingSystem',
           resourceType: R6ResourceType.NamingSystem,
@@ -409,7 +414,7 @@ class NamingSystemBuilder extends MetadataResourceBuilder {
   factory NamingSystemBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NamingSystemBuilder.fromJson(json);
     } else {
@@ -1904,9 +1909,12 @@ class NamingSystemBuilder extends MetadataResourceBuilder {
       url: url ?? this.url,
       identifier: identifier ?? this.identifier,
       version: version ?? this.version,
-      versionAlgorithmX: versionAlgorithmX ??
-          versionAlgorithmString ??
-          versionAlgorithmCoding ??
+      versionAlgorithmX: singleChoice<VersionAlgorithmXNamingSystemBuilder>(
+              'NamingSystemBuilder.versionAlgorithm[x]', [
+            versionAlgorithmX,
+            versionAlgorithmString,
+            versionAlgorithmCoding
+          ]) ??
           this.versionAlgorithmX,
       name: name ?? this.name,
       title: title ?? this.title,
@@ -2329,7 +2337,7 @@ class NamingSystemUniqueIdBuilder extends BackboneElementBuilder {
   factory NamingSystemUniqueIdBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NamingSystemUniqueIdBuilder.fromJson(json);
     } else {

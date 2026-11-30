@@ -281,7 +281,7 @@ class HealthcareService extends DomainResource {
   factory HealthcareService.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return HealthcareService.fromJson(json);
     } else {
@@ -1026,7 +1026,7 @@ class HealthcareServiceEligibility extends BackboneElement {
   /// Primary constructor for
   /// [HealthcareServiceEligibility]
 
-  const HealthcareServiceEligibility({
+  HealthcareServiceEligibility({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -1040,12 +1040,15 @@ class HealthcareServiceEligibility extends BackboneElement {
     this.comment,
     this.period,
     super.disallowExtensions,
-  })  : valueX = valueX ??
-            valueCodeableConcept ??
-            valueBoolean ??
-            valueQuantity ??
-            valueRange ??
-            valueReference,
+  })  : valueX = singleChoice<ValueXHealthcareServiceEligibility>(
+            'HealthcareServiceEligibility.value[x]', [
+          valueX,
+          valueCodeableConcept,
+          valueBoolean,
+          valueQuantity,
+          valueRange,
+          valueReference
+        ]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -1130,7 +1133,7 @@ class HealthcareServiceEligibility extends BackboneElement {
   factory HealthcareServiceEligibility.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return HealthcareServiceEligibility.fromJson(json);
     } else {

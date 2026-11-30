@@ -34,7 +34,7 @@ class MedicationStatement extends DomainResource {
   /// Primary constructor for
   /// [MedicationStatement]
 
-  const MedicationStatement({
+  MedicationStatement({
     super.id,
     super.meta,
     super.implicitRules,
@@ -64,10 +64,9 @@ class MedicationStatement extends DomainResource {
     this.renderedDosageInstruction,
     this.dosage,
     this.adherence,
-  })  : effectiveX = effectiveX ??
-            effectiveDateTime ??
-            effectivePeriod ??
-            effectiveTiming,
+  })  : effectiveX = singleChoice<EffectiveXMedicationStatement>(
+            'MedicationStatement.effective[x]',
+            [effectiveX, effectiveDateTime, effectivePeriod, effectiveTiming]),
         super(
           resourceType: R6ResourceType.MedicationStatement,
         );
@@ -268,7 +267,7 @@ class MedicationStatement extends DomainResource {
   factory MedicationStatement.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationStatement.fromJson(json);
     } else {
@@ -1003,7 +1002,7 @@ class MedicationStatementAdherence extends BackboneElement {
   factory MedicationStatementAdherence.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationStatementAdherence.fromJson(json);
     } else {

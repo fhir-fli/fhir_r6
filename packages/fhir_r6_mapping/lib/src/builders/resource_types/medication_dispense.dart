@@ -5,6 +5,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         MedicationDispensePerformer,
         MedicationDispenseSubstitution,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -383,7 +385,7 @@ class MedicationDispenseBuilder extends DomainResourceBuilder {
   factory MedicationDispenseBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationDispenseBuilder.fromJson(json);
     } else {
@@ -2090,7 +2092,7 @@ class MedicationDispensePerformerBuilder extends BackboneElementBuilder {
   factory MedicationDispensePerformerBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationDispensePerformerBuilder.fromJson(json);
     } else {
@@ -2560,7 +2562,7 @@ class MedicationDispenseSubstitutionBuilder extends BackboneElementBuilder {
   factory MedicationDispenseSubstitutionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationDispenseSubstitutionBuilder.fromJson(json);
     } else {

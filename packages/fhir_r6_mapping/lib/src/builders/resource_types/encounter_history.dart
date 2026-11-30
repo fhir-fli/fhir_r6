@@ -4,6 +4,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         EncounterHistory,
         EncounterHistoryLocation,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -244,7 +246,7 @@ class EncounterHistoryBuilder extends DomainResourceBuilder {
   factory EncounterHistoryBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EncounterHistoryBuilder.fromJson(json);
     } else {
@@ -1320,7 +1322,7 @@ class EncounterHistoryLocationBuilder extends BackboneElementBuilder {
   factory EncounterHistoryLocationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EncounterHistoryLocationBuilder.fromJson(json);
     } else {

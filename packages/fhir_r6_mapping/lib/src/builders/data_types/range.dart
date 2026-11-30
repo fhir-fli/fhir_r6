@@ -1,5 +1,6 @@
 import 'dart:convert';
-import 'package:fhir_r6/fhir_r6.dart' show Range, yamlMapToJson, yamlToJson;
+import 'package:fhir_r6/fhir_r6.dart'
+    show Range, fhirJsonDecode, singleChoice, yamlMapToJson, yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
 import 'package:yaml/yaml.dart';
 
@@ -154,7 +155,7 @@ class RangeBuilder extends DataTypeBuilder
   factory RangeBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return RangeBuilder.fromJson(json);
     } else {

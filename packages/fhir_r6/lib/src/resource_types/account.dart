@@ -233,7 +233,7 @@ class Account extends DomainResource {
   factory Account.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Account.fromJson(json);
     } else {
@@ -938,7 +938,7 @@ class AccountCoverage extends BackboneElement {
   factory AccountCoverage.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AccountCoverage.fromJson(json);
     } else {
@@ -1257,7 +1257,7 @@ class AccountGuarantor extends BackboneElement {
   factory AccountGuarantor.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AccountGuarantor.fromJson(json);
     } else {
@@ -1631,7 +1631,7 @@ class AccountDiagnosis extends BackboneElement {
   factory AccountDiagnosis.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AccountDiagnosis.fromJson(json);
     } else {
@@ -2043,7 +2043,7 @@ class AccountProcedure extends BackboneElement {
   factory AccountProcedure.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AccountProcedure.fromJson(json);
     } else {
@@ -2438,7 +2438,7 @@ class AccountBalance extends BackboneElement {
   factory AccountBalance.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AccountBalance.fromJson(json);
     } else {

@@ -335,7 +335,7 @@ class Appointment extends DomainResource {
   factory Appointment.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Appointment.fromJson(json);
     } else {
@@ -1349,7 +1349,7 @@ class AppointmentParticipant extends BackboneElement {
   factory AppointmentParticipant.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AppointmentParticipant.fromJson(json);
     } else {
@@ -1758,7 +1758,7 @@ class AppointmentRecurrenceTemplate extends BackboneElement {
   factory AppointmentRecurrenceTemplate.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AppointmentRecurrenceTemplate.fromJson(json);
     } else {
@@ -2250,7 +2250,7 @@ class AppointmentWeeklyTemplate extends BackboneElement {
   factory AppointmentWeeklyTemplate.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AppointmentWeeklyTemplate.fromJson(json);
     } else {
@@ -2682,7 +2682,7 @@ class AppointmentMonthlyTemplate extends BackboneElement {
   factory AppointmentMonthlyTemplate.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AppointmentMonthlyTemplate.fromJson(json);
     } else {
@@ -3019,7 +3019,7 @@ class AppointmentYearlyTemplate extends BackboneElement {
   factory AppointmentYearlyTemplate.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AppointmentYearlyTemplate.fromJson(json);
     } else {

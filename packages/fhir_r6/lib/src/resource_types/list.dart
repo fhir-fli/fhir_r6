@@ -194,7 +194,7 @@ class FhirList extends DomainResource {
   factory FhirList.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return FhirList.fromJson(json);
     } else {
@@ -796,7 +796,7 @@ class ListEntry extends BackboneElement {
   factory ListEntry.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ListEntry.fromJson(json);
     } else {

@@ -7,6 +7,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         InsurancePlanGeneralCost,
         InsurancePlanSpecificCost,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -209,7 +211,7 @@ class InsurancePlanBuilder extends DomainResourceBuilder {
   factory InsurancePlanBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return InsurancePlanBuilder.fromJson(json);
     } else {
@@ -1053,7 +1055,7 @@ class InsurancePlanGeneralCostBuilder extends BackboneElementBuilder {
   factory InsurancePlanGeneralCostBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return InsurancePlanGeneralCostBuilder.fromJson(json);
     } else {
@@ -1599,7 +1601,7 @@ class InsurancePlanSpecificCostBuilder extends BackboneElementBuilder {
   factory InsurancePlanSpecificCostBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return InsurancePlanSpecificCostBuilder.fromJson(json);
     } else {
@@ -2057,7 +2059,7 @@ class InsurancePlanBenefitBuilder extends BackboneElementBuilder {
   factory InsurancePlanBenefitBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return InsurancePlanBenefitBuilder.fromJson(json);
     } else {
@@ -2528,7 +2530,7 @@ class InsurancePlanCostBuilder extends BackboneElementBuilder {
   factory InsurancePlanCostBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return InsurancePlanCostBuilder.fromJson(json);
     } else {

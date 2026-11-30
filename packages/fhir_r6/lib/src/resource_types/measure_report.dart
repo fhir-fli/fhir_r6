@@ -233,7 +233,7 @@ class MeasureReport extends DomainResource {
   factory MeasureReport.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MeasureReport.fromJson(json);
     } else {
@@ -894,7 +894,7 @@ class MeasureReportGroup extends BackboneElement {
   /// Primary constructor for
   /// [MeasureReportGroup]
 
-  const MeasureReportGroup({
+  MeasureReportGroup({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -917,14 +917,17 @@ class MeasureReportGroup extends BackboneElement {
     FhirBoolean? measureScoreBoolean,
     this.stratifier,
     super.disallowExtensions,
-  })  : measureScoreX = measureScoreX ??
-            measureScoreQuantity ??
-            measureScoreDateTime ??
-            measureScoreCodeableConcept ??
-            measureScorePeriod ??
-            measureScoreRange ??
-            measureScoreDuration ??
-            measureScoreBoolean,
+  })  : measureScoreX = singleChoice<MeasureScoreXMeasureReportGroup>(
+            'MeasureReportGroup.measureScore[x]', [
+          measureScoreX,
+          measureScoreQuantity,
+          measureScoreDateTime,
+          measureScoreCodeableConcept,
+          measureScorePeriod,
+          measureScoreRange,
+          measureScoreDuration,
+          measureScoreBoolean
+        ]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -1051,7 +1054,7 @@ class MeasureReportGroup extends BackboneElement {
   factory MeasureReportGroup.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MeasureReportGroup.fromJson(json);
     } else {
@@ -1646,7 +1649,7 @@ class MeasureReportPopulation extends BackboneElement {
   factory MeasureReportPopulation.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MeasureReportPopulation.fromJson(json);
     } else {
@@ -2091,7 +2094,7 @@ class MeasureReportStratifier extends BackboneElement {
   factory MeasureReportStratifier.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MeasureReportStratifier.fromJson(json);
     } else {
@@ -2367,7 +2370,7 @@ class MeasureReportStratum extends BackboneElement {
   /// Primary constructor for
   /// [MeasureReportStratum]
 
-  const MeasureReportStratum({
+  MeasureReportStratum({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -2388,20 +2391,26 @@ class MeasureReportStratum extends BackboneElement {
     FhirDuration? measureScoreDuration,
     FhirBoolean? measureScoreBoolean,
     super.disallowExtensions,
-  })  : valueX = valueX ??
-            valueCodeableConcept ??
-            valueBoolean ??
-            valueQuantity ??
-            valueRange ??
-            valueReference,
-        measureScoreX = measureScoreX ??
-            measureScoreQuantity ??
-            measureScoreDateTime ??
-            measureScoreCodeableConcept ??
-            measureScorePeriod ??
-            measureScoreRange ??
-            measureScoreDuration ??
-            measureScoreBoolean,
+  })  : valueX = singleChoice<ValueXMeasureReportStratum>(
+            'MeasureReportStratum.value[x]', [
+          valueX,
+          valueCodeableConcept,
+          valueBoolean,
+          valueQuantity,
+          valueRange,
+          valueReference
+        ]),
+        measureScoreX = singleChoice<MeasureScoreXMeasureReportStratum>(
+            'MeasureReportStratum.measureScore[x]', [
+          measureScoreX,
+          measureScoreQuantity,
+          measureScoreDateTime,
+          measureScoreCodeableConcept,
+          measureScorePeriod,
+          measureScoreRange,
+          measureScoreDuration,
+          measureScoreBoolean
+        ]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -2498,7 +2507,7 @@ class MeasureReportStratum extends BackboneElement {
   factory MeasureReportStratum.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MeasureReportStratum.fromJson(json);
     } else {
@@ -2963,7 +2972,7 @@ class MeasureReportComponent extends BackboneElement {
   factory MeasureReportComponent.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MeasureReportComponent.fromJson(json);
     } else {
@@ -3380,7 +3389,7 @@ class MeasureReportPopulation1 extends BackboneElement {
   factory MeasureReportPopulation1.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MeasureReportPopulation1.fromJson(json);
     } else {

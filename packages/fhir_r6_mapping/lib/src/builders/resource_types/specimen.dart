@@ -7,6 +7,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         SpecimenContainer,
         SpecimenFeature,
         SpecimenProcessing,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -283,7 +285,7 @@ class SpecimenBuilder extends DomainResourceBuilder {
   factory SpecimenBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SpecimenBuilder.fromJson(json);
     } else {
@@ -1502,7 +1504,7 @@ class SpecimenFeatureBuilder extends BackboneElementBuilder {
   factory SpecimenFeatureBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SpecimenFeatureBuilder.fromJson(json);
     } else {
@@ -1882,10 +1884,15 @@ class SpecimenCollectionBuilder extends BackboneElementBuilder {
     CodeableConceptBuilder? fastingStatusCodeableConcept,
     FhirDurationBuilder? fastingStatusDuration,
     super.disallowExtensions,
-  })  : collectedX = collectedX ?? collectedDateTime ?? collectedPeriod,
-        fastingStatusX = fastingStatusX ??
-            fastingStatusCodeableConcept ??
-            fastingStatusDuration,
+  })  : collectedX = singleChoice<CollectedXSpecimenCollectionBuilder>(
+            'SpecimenCollectionBuilder.collected[x]',
+            [collectedX, collectedDateTime, collectedPeriod]),
+        fastingStatusX = singleChoice<FastingStatusXSpecimenCollectionBuilder>(
+            'SpecimenCollectionBuilder.fastingStatus[x]', [
+          fastingStatusX,
+          fastingStatusCodeableConcept,
+          fastingStatusDuration
+        ]),
         super(
           objectPath: 'Specimen.collection',
         );
@@ -2019,7 +2026,7 @@ class SpecimenCollectionBuilder extends BackboneElementBuilder {
   factory SpecimenCollectionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SpecimenCollectionBuilder.fromJson(json);
     } else {
@@ -2632,17 +2639,22 @@ class SpecimenCollectionBuilder extends BackboneElementBuilder {
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       collector: collector ?? this.collector,
-      collectedX:
-          collectedX ?? collectedDateTime ?? collectedPeriod ?? this.collectedX,
+      collectedX: singleChoice<CollectedXSpecimenCollectionBuilder>(
+              'SpecimenCollectionBuilder.collected[x]',
+              [collectedX, collectedDateTime, collectedPeriod]) ??
+          this.collectedX,
       duration: duration ?? this.duration,
       quantity: quantity ?? this.quantity,
       method: method ?? this.method,
       device: device ?? this.device,
       procedure: procedure ?? this.procedure,
       bodySite: bodySite ?? this.bodySite,
-      fastingStatusX: fastingStatusX ??
-          fastingStatusCodeableConcept ??
-          fastingStatusDuration ??
+      fastingStatusX: singleChoice<FastingStatusXSpecimenCollectionBuilder>(
+              'SpecimenCollectionBuilder.fastingStatus[x]', [
+            fastingStatusX,
+            fastingStatusCodeableConcept,
+            fastingStatusDuration
+          ]) ??
           this.fastingStatusX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
@@ -2766,7 +2778,9 @@ class SpecimenProcessingBuilder extends BackboneElementBuilder {
     PeriodBuilder? timePeriod,
     FhirDurationBuilder? timeDuration,
     super.disallowExtensions,
-  })  : timeX = timeX ?? timeDateTime ?? timePeriod ?? timeDuration,
+  })  : timeX = singleChoice<TimeXSpecimenProcessingBuilder>(
+            'SpecimenProcessingBuilder.time[x]',
+            [timeX, timeDateTime, timePeriod, timeDuration]),
         super(
           objectPath: 'Specimen.processing',
         );
@@ -2883,7 +2897,7 @@ class SpecimenProcessingBuilder extends BackboneElementBuilder {
   factory SpecimenProcessingBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SpecimenProcessingBuilder.fromJson(json);
     } else {
@@ -3392,7 +3406,10 @@ class SpecimenProcessingBuilder extends BackboneElementBuilder {
       performer: performer ?? this.performer,
       device: device ?? this.device,
       additive: additive ?? this.additive,
-      timeX: timeX ?? timeDateTime ?? timePeriod ?? timeDuration ?? this.timeX,
+      timeX: singleChoice<TimeXSpecimenProcessingBuilder>(
+              'SpecimenProcessingBuilder.time[x]',
+              [timeX, timeDateTime, timePeriod, timeDuration]) ??
+          this.timeX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
     if (userData != null) {
@@ -3578,7 +3595,7 @@ class SpecimenContainerBuilder extends BackboneElementBuilder {
   factory SpecimenContainerBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SpecimenContainerBuilder.fromJson(json);
     } else {

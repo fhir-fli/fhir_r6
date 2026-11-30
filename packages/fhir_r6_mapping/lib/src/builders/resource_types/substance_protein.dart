@@ -4,6 +4,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         R6ResourceType,
         SubstanceProtein,
         SubstanceProteinSubunit,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -171,7 +173,7 @@ class SubstanceProteinBuilder extends DomainResourceBuilder {
   factory SubstanceProteinBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceProteinBuilder.fromJson(json);
     } else {
@@ -992,7 +994,7 @@ class SubstanceProteinSubunitBuilder extends BackboneElementBuilder {
   factory SubstanceProteinSubunitBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceProteinSubunitBuilder.fromJson(json);
     } else {

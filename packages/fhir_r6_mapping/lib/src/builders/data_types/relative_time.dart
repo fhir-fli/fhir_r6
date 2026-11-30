@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'package:fhir_r6/fhir_r6.dart'
-    show RelativeTime, yamlMapToJson, yamlToJson;
+    show RelativeTime, fhirJsonDecode, singleChoice, yamlMapToJson, yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
 import 'package:yaml/yaml.dart';
 
@@ -26,7 +26,9 @@ class RelativeTimeBuilder extends DataTypeBuilder
     this.text,
     super.disallowExtensions,
     super.objectPath = 'RelativeTimeBuilder',
-  }) : offsetX = offsetX ?? offsetDuration ?? offsetRange;
+  }) : offsetX = singleChoice<OffsetXRelativeTimeBuilder>(
+            'RelativeTimeBuilder.offset[x]',
+            [offsetX, offsetDuration, offsetRange]);
 
   /// An empty constructor for partial usage.
   /// For Builder classes, no fields are required
@@ -135,7 +137,7 @@ class RelativeTimeBuilder extends DataTypeBuilder
   factory RelativeTimeBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return RelativeTimeBuilder.fromJson(json);
     } else {
@@ -654,7 +656,10 @@ class RelativeTimeBuilder extends DataTypeBuilder
       contextDefinition: contextDefinition ?? this.contextDefinition,
       contextPath: contextPath ?? this.contextPath,
       contextCode: contextCode ?? this.contextCode,
-      offsetX: offsetX ?? offsetDuration ?? offsetRange ?? this.offsetX,
+      offsetX: singleChoice<OffsetXRelativeTimeBuilder>(
+              'RelativeTimeBuilder.offset[x]',
+              [offsetX, offsetDuration, offsetRange]) ??
+          this.offsetX,
       text: text ?? this.text,
     )..objectPath = newObjectPath;
     // Copy user data and annotations

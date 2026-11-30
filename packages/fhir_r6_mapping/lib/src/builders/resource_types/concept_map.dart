@@ -11,6 +11,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         ConceptMapTarget,
         ConceptMapUnmapped,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -70,11 +72,18 @@ class ConceptMapBuilder extends MetadataResourceBuilder {
     FhirUriBuilder? targetScopeUri,
     FhirCanonicalBuilder? targetScopeCanonical,
     this.group,
-  })  : versionAlgorithmX = versionAlgorithmX ??
-            versionAlgorithmString ??
-            versionAlgorithmCoding,
-        sourceScopeX = sourceScopeX ?? sourceScopeUri ?? sourceScopeCanonical,
-        targetScopeX = targetScopeX ?? targetScopeUri ?? targetScopeCanonical,
+  })  : versionAlgorithmX = singleChoice<VersionAlgorithmXConceptMapBuilder>(
+            'ConceptMapBuilder.versionAlgorithm[x]', [
+          versionAlgorithmX,
+          versionAlgorithmString,
+          versionAlgorithmCoding
+        ]),
+        sourceScopeX = singleChoice<SourceScopeXConceptMapBuilder>(
+            'ConceptMapBuilder.sourceScope[x]',
+            [sourceScopeX, sourceScopeUri, sourceScopeCanonical]),
+        targetScopeX = singleChoice<TargetScopeXConceptMapBuilder>(
+            'ConceptMapBuilder.targetScope[x]',
+            [targetScopeX, targetScopeUri, targetScopeCanonical]),
         super(
           objectPath: 'ConceptMap',
           resourceType: R6ResourceType.ConceptMap,
@@ -430,7 +439,7 @@ class ConceptMapBuilder extends MetadataResourceBuilder {
   factory ConceptMapBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ConceptMapBuilder.fromJson(json);
     } else {
@@ -2048,9 +2057,12 @@ class ConceptMapBuilder extends MetadataResourceBuilder {
       url: url ?? this.url,
       identifier: identifier ?? this.identifier,
       version: version ?? this.version,
-      versionAlgorithmX: versionAlgorithmX ??
-          versionAlgorithmString ??
-          versionAlgorithmCoding ??
+      versionAlgorithmX: singleChoice<VersionAlgorithmXConceptMapBuilder>(
+              'ConceptMapBuilder.versionAlgorithm[x]', [
+            versionAlgorithmX,
+            versionAlgorithmString,
+            versionAlgorithmCoding
+          ]) ??
           this.versionAlgorithmX,
       name: name ?? this.name,
       title: title ?? this.title,
@@ -2076,13 +2088,13 @@ class ConceptMapBuilder extends MetadataResourceBuilder {
       relatedArtifact: relatedArtifact ?? this.relatedArtifact,
       property: property ?? this.property,
       additionalAttribute: additionalAttribute ?? this.additionalAttribute,
-      sourceScopeX: sourceScopeX ??
-          sourceScopeUri ??
-          sourceScopeCanonical ??
+      sourceScopeX: singleChoice<SourceScopeXConceptMapBuilder>(
+              'ConceptMapBuilder.sourceScope[x]',
+              [sourceScopeX, sourceScopeUri, sourceScopeCanonical]) ??
           this.sourceScopeX,
-      targetScopeX: targetScopeX ??
-          targetScopeUri ??
-          targetScopeCanonical ??
+      targetScopeX: singleChoice<TargetScopeXConceptMapBuilder>(
+              'ConceptMapBuilder.targetScope[x]',
+              [targetScopeX, targetScopeUri, targetScopeCanonical]) ??
           this.targetScopeX,
       group: group ?? this.group,
     )..objectPath = newObjectPath;
@@ -2472,7 +2484,7 @@ class ConceptMapPropertyBuilder extends BackboneElementBuilder {
   factory ConceptMapPropertyBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ConceptMapPropertyBuilder.fromJson(json);
     } else {
@@ -3102,7 +3114,7 @@ class ConceptMapAdditionalAttributeBuilder extends BackboneElementBuilder {
   factory ConceptMapAdditionalAttributeBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ConceptMapAdditionalAttributeBuilder.fromJson(json);
     } else {
@@ -3691,7 +3703,7 @@ class ConceptMapGroupBuilder extends BackboneElementBuilder {
   factory ConceptMapGroupBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ConceptMapGroupBuilder.fromJson(json);
     } else {
@@ -4264,7 +4276,7 @@ class ConceptMapElementBuilder extends BackboneElementBuilder {
   factory ConceptMapElementBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ConceptMapElementBuilder.fromJson(json);
     } else {
@@ -4920,7 +4932,7 @@ class ConceptMapTargetBuilder extends BackboneElementBuilder {
   factory ConceptMapTargetBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ConceptMapTargetBuilder.fromJson(json);
     } else {
@@ -5580,14 +5592,17 @@ class ConceptMapProperty1Builder extends BackboneElementBuilder {
     FhirDecimalBuilder? valueDecimal,
     FhirCodeBuilder? valueCode,
     super.disallowExtensions,
-  })  : valueX = valueX ??
-            valueCoding ??
-            valueString ??
-            valueInteger ??
-            valueBoolean ??
-            valueDateTime ??
-            valueDecimal ??
-            valueCode,
+  })  : valueX = singleChoice<ValueXConceptMapPropertyBuilder>(
+            'ConceptMapProperty1Builder.value[x]', [
+          valueX,
+          valueCoding,
+          valueString,
+          valueInteger,
+          valueBoolean,
+          valueDateTime,
+          valueDecimal,
+          valueCode
+        ]),
         super(
           objectPath: 'ConceptMap.group.element.target.property',
         );
@@ -5683,7 +5698,7 @@ class ConceptMapProperty1Builder extends BackboneElementBuilder {
   factory ConceptMapProperty1Builder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ConceptMapProperty1Builder.fromJson(json);
     } else {
@@ -6193,14 +6208,17 @@ class ConceptMapProperty1Builder extends BackboneElementBuilder {
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       code: code ?? this.code,
-      valueX: valueX ??
-          valueCoding ??
-          valueString ??
-          valueInteger ??
-          valueBoolean ??
-          valueDateTime ??
-          valueDecimal ??
-          valueCode ??
+      valueX: singleChoice<ValueXConceptMapPropertyBuilder>(
+              'ConceptMapProperty1Builder.value[x]', [
+            valueX,
+            valueCoding,
+            valueString,
+            valueInteger,
+            valueBoolean,
+            valueDateTime,
+            valueDecimal,
+            valueCode
+          ]) ??
           this.valueX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
@@ -6283,12 +6301,15 @@ class ConceptMapDependsOnBuilder extends BackboneElementBuilder {
     QuantityBuilder? valueQuantity,
     this.valueSet,
     super.disallowExtensions,
-  })  : valueX = valueX ??
-            valueCode ??
-            valueCoding ??
-            valueString ??
-            valueBoolean ??
-            valueQuantity,
+  })  : valueX = singleChoice<ValueXConceptMapDependsOnBuilder>(
+            'ConceptMapDependsOnBuilder.value[x]', [
+          valueX,
+          valueCode,
+          valueCoding,
+          valueString,
+          valueBoolean,
+          valueQuantity
+        ]),
         super(
           objectPath: 'ConceptMap.group.element.target.dependsOn',
         );
@@ -6387,7 +6408,7 @@ class ConceptMapDependsOnBuilder extends BackboneElementBuilder {
   factory ConceptMapDependsOnBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ConceptMapDependsOnBuilder.fromJson(json);
     } else {
@@ -6879,12 +6900,15 @@ class ConceptMapDependsOnBuilder extends BackboneElementBuilder {
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       attribute: attribute ?? this.attribute,
-      valueX: valueX ??
-          valueCode ??
-          valueCoding ??
-          valueString ??
-          valueBoolean ??
-          valueQuantity ??
+      valueX: singleChoice<ValueXConceptMapDependsOnBuilder>(
+              'ConceptMapDependsOnBuilder.value[x]', [
+            valueX,
+            valueCode,
+            valueCoding,
+            valueString,
+            valueBoolean,
+            valueQuantity
+          ]) ??
           this.valueX,
       valueSet: valueSet ?? this.valueSet,
     )..objectPath = newObjectPath;
@@ -7085,7 +7109,7 @@ class ConceptMapUnmappedBuilder extends BackboneElementBuilder {
   factory ConceptMapUnmappedBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ConceptMapUnmappedBuilder.fromJson(json);
     } else {

@@ -169,7 +169,7 @@ class DeviceAssociation extends DomainResource {
   factory DeviceAssociation.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceAssociation.fromJson(json);
     } else {
@@ -688,7 +688,7 @@ class DeviceAssociationOperation extends BackboneElement {
   factory DeviceAssociationOperation.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceAssociationOperation.fromJson(json);
     } else {

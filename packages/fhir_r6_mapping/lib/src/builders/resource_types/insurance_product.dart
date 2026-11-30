@@ -7,6 +7,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         InsuranceProductLimit,
         InsuranceProductRelated,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -268,7 +270,7 @@ class InsuranceProductBuilder extends DomainResourceBuilder {
   factory InsuranceProductBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return InsuranceProductBuilder.fromJson(json);
     } else {
@@ -1451,7 +1453,7 @@ class InsuranceProductCoverageBuilder extends BackboneElementBuilder {
   factory InsuranceProductCoverageBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return InsuranceProductCoverageBuilder.fromJson(json);
     } else {
@@ -1958,7 +1960,7 @@ class InsuranceProductBenefitBuilder extends BackboneElementBuilder {
   factory InsuranceProductBenefitBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return InsuranceProductBenefitBuilder.fromJson(json);
     } else {
@@ -2454,7 +2456,7 @@ class InsuranceProductLimitBuilder extends BackboneElementBuilder {
   factory InsuranceProductLimitBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return InsuranceProductLimitBuilder.fromJson(json);
     } else {
@@ -2906,7 +2908,7 @@ class InsuranceProductRelatedBuilder extends BackboneElementBuilder {
   factory InsuranceProductRelatedBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return InsuranceProductRelatedBuilder.fromJson(json);
     } else {

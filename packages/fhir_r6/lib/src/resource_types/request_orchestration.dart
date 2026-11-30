@@ -231,7 +231,7 @@ class RequestOrchestration extends DomainResource {
   factory RequestOrchestration.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return RequestOrchestration.fromJson(json);
     } else {
@@ -853,7 +853,7 @@ class RequestOrchestrationAction extends BackboneElement {
   /// Primary constructor for
   /// [RequestOrchestrationAction]
 
-  const RequestOrchestrationAction({
+  RequestOrchestrationAction({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -893,14 +893,19 @@ class RequestOrchestrationAction extends BackboneElement {
     this.dynamicValue,
     this.action,
     super.disallowExtensions,
-  })  : timingX = timingX ??
-            timingDateTime ??
-            timingAge ??
-            timingPeriod ??
-            timingDuration ??
-            timingRange ??
-            timingTiming,
-        definitionX = definitionX ?? definitionCanonical ?? definitionUri,
+  })  : timingX = singleChoice<TimingXRequestOrchestrationAction>(
+            'RequestOrchestrationAction.timing[x]', [
+          timingX,
+          timingDateTime,
+          timingAge,
+          timingPeriod,
+          timingDuration,
+          timingRange,
+          timingTiming
+        ]),
+        definitionX = singleChoice<DefinitionXRequestOrchestrationAction>(
+            'RequestOrchestrationAction.definition[x]',
+            [definitionX, definitionCanonical, definitionUri]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -1124,7 +1129,7 @@ class RequestOrchestrationAction extends BackboneElement {
   factory RequestOrchestrationAction.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return RequestOrchestrationAction.fromJson(json);
     } else {
@@ -2003,7 +2008,7 @@ class RequestOrchestrationCondition extends BackboneElement {
   factory RequestOrchestrationCondition.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return RequestOrchestrationCondition.fromJson(json);
     } else {
@@ -2312,7 +2317,7 @@ class RequestOrchestrationInput extends BackboneElement {
   factory RequestOrchestrationInput.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return RequestOrchestrationInput.fromJson(json);
     } else {
@@ -2644,7 +2649,7 @@ class RequestOrchestrationOutput extends BackboneElement {
   factory RequestOrchestrationOutput.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return RequestOrchestrationOutput.fromJson(json);
     } else {
@@ -2896,7 +2901,7 @@ class RequestOrchestrationRelatedAction extends BackboneElement {
   /// Primary constructor for
   /// [RequestOrchestrationRelatedAction]
 
-  const RequestOrchestrationRelatedAction({
+  RequestOrchestrationRelatedAction({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -2907,7 +2912,9 @@ class RequestOrchestrationRelatedAction extends BackboneElement {
     FhirDuration? offsetDuration,
     Range? offsetRange,
     super.disallowExtensions,
-  })  : offsetX = offsetX ?? offsetDuration ?? offsetRange,
+  })  : offsetX = singleChoice<OffsetXRequestOrchestrationRelatedAction>(
+            'RequestOrchestrationRelatedAction.offset[x]',
+            [offsetX, offsetDuration, offsetRange]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -2990,7 +2997,7 @@ class RequestOrchestrationRelatedAction extends BackboneElement {
   factory RequestOrchestrationRelatedAction.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return RequestOrchestrationRelatedAction.fromJson(json);
     } else {
@@ -3275,7 +3282,7 @@ class RequestOrchestrationParticipant extends BackboneElement {
   /// Primary constructor for
   /// [RequestOrchestrationParticipant]
 
-  const RequestOrchestrationParticipant({
+  RequestOrchestrationParticipant({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -3288,7 +3295,9 @@ class RequestOrchestrationParticipant extends BackboneElement {
     FhirCanonical? actorCanonical,
     Reference? actorReference,
     super.disallowExtensions,
-  })  : actorX = actorX ?? actorCanonical ?? actorReference,
+  })  : actorX = singleChoice<ActorXRequestOrchestrationParticipant>(
+            'RequestOrchestrationParticipant.actor[x]',
+            [actorX, actorCanonical, actorReference]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -3381,7 +3390,7 @@ class RequestOrchestrationParticipant extends BackboneElement {
   factory RequestOrchestrationParticipant.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return RequestOrchestrationParticipant.fromJson(json);
     } else {
@@ -3789,7 +3798,7 @@ class RequestOrchestrationDynamicValue extends BackboneElement {
   factory RequestOrchestrationDynamicValue.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return RequestOrchestrationDynamicValue.fromJson(json);
     } else {

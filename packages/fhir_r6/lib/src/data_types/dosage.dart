@@ -178,7 +178,7 @@ class Dosage extends BackboneType
   factory Dosage.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Dosage.fromJson(json);
     } else {
@@ -640,7 +640,7 @@ class DosageDoseAndRate extends Element {
   /// Primary constructor for
   /// [DosageDoseAndRate]
 
-  const DosageDoseAndRate({
+  DosageDoseAndRate({
     super.id,
     super.extension_,
     this.type,
@@ -652,8 +652,11 @@ class DosageDoseAndRate extends Element {
     Range? rateRange,
     Quantity? rateQuantity,
     super.disallowExtensions,
-  })  : doseX = doseX ?? doseRange ?? doseQuantity,
-        rateX = rateX ?? rateRatio ?? rateRange ?? rateQuantity;
+  })  : doseX = singleChoice<DoseXDosageDoseAndRate>(
+            'DosageDoseAndRate.dose[x]', [doseX, doseRange, doseQuantity]),
+        rateX = singleChoice<RateXDosageDoseAndRate>(
+            'DosageDoseAndRate.rate[x]',
+            [rateX, rateRatio, rateRange, rateQuantity]);
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
   factory DosageDoseAndRate.fromJson(
@@ -725,7 +728,7 @@ class DosageDoseAndRate extends Element {
   factory DosageDoseAndRate.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DosageDoseAndRate.fromJson(json);
     } else {

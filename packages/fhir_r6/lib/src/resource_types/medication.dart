@@ -168,7 +168,7 @@ class Medication extends DomainResource {
   factory Medication.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Medication.fromJson(json);
     } else {
@@ -621,7 +621,7 @@ class MedicationIngredient extends BackboneElement {
   /// Primary constructor for
   /// [MedicationIngredient]
 
-  const MedicationIngredient({
+  MedicationIngredient({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -632,10 +632,13 @@ class MedicationIngredient extends BackboneElement {
     CodeableConcept? strengthCodeableConcept,
     Quantity? strengthQuantity,
     super.disallowExtensions,
-  })  : strengthX = strengthX ??
-            strengthRatio ??
-            strengthCodeableConcept ??
-            strengthQuantity,
+  })  : strengthX = singleChoice<StrengthXMedicationIngredient>(
+            'MedicationIngredient.strength[x]', [
+          strengthX,
+          strengthRatio,
+          strengthCodeableConcept,
+          strengthQuantity
+        ]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -713,7 +716,7 @@ class MedicationIngredient extends BackboneElement {
   factory MedicationIngredient.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationIngredient.fromJson(json);
     } else {
@@ -1070,7 +1073,7 @@ class MedicationBatch extends BackboneElement {
   factory MedicationBatch.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationBatch.fromJson(json);
     } else {

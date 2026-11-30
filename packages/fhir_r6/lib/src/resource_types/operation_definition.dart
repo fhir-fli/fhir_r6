@@ -11,7 +11,7 @@ class OperationDefinition extends CanonicalResource {
   /// Primary constructor for
   /// [OperationDefinition]
 
-  const OperationDefinition({
+  OperationDefinition({
     super.id,
     super.meta,
     super.implicitRules,
@@ -53,9 +53,12 @@ class OperationDefinition extends CanonicalResource {
     this.outputProfile,
     this.parameter,
     this.overload,
-  })  : versionAlgorithmX = versionAlgorithmX ??
-            versionAlgorithmString ??
-            versionAlgorithmCoding,
+  })  : versionAlgorithmX = singleChoice<VersionAlgorithmXOperationDefinition>(
+            'OperationDefinition.versionAlgorithm[x]', [
+          versionAlgorithmX,
+          versionAlgorithmString,
+          versionAlgorithmCoding
+        ]),
         super(
           resourceType: R6ResourceType.OperationDefinition,
         );
@@ -315,7 +318,7 @@ class OperationDefinition extends CanonicalResource {
   factory OperationDefinition.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return OperationDefinition.fromJson(json);
     } else {
@@ -1315,7 +1318,7 @@ class OperationDefinitionParameter extends BackboneElement {
   factory OperationDefinitionParameter.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return OperationDefinitionParameter.fromJson(json);
     } else {
@@ -1835,7 +1838,7 @@ class OperationDefinitionBinding extends BackboneElement {
   factory OperationDefinitionBinding.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return OperationDefinitionBinding.fromJson(json);
     } else {
@@ -2139,7 +2142,7 @@ class OperationDefinitionReferencedFrom extends BackboneElement {
   factory OperationDefinitionReferencedFrom.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return OperationDefinitionReferencedFrom.fromJson(json);
     } else {
@@ -2446,7 +2449,7 @@ class OperationDefinitionOverload extends BackboneElement {
   factory OperationDefinitionOverload.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return OperationDefinitionOverload.fromJson(json);
     } else {

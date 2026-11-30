@@ -11,7 +11,7 @@ class EventDefinition extends MetadataResource {
   /// Primary constructor for
   /// [EventDefinition]
 
-  const EventDefinition({
+  EventDefinition({
     super.id,
     super.meta,
     super.implicitRules,
@@ -54,10 +54,15 @@ class EventDefinition extends MetadataResource {
     super.endorser,
     super.relatedArtifact,
     required this.trigger,
-  })  : versionAlgorithmX = versionAlgorithmX ??
-            versionAlgorithmString ??
-            versionAlgorithmCoding,
-        subjectX = subjectX ?? subjectCodeableConcept ?? subjectReference,
+  })  : versionAlgorithmX = singleChoice<VersionAlgorithmXEventDefinition>(
+            'EventDefinition.versionAlgorithm[x]', [
+          versionAlgorithmX,
+          versionAlgorithmString,
+          versionAlgorithmCoding
+        ]),
+        subjectX = singleChoice<SubjectXEventDefinition>(
+            'EventDefinition.subject[x]',
+            [subjectX, subjectCodeableConcept, subjectReference]),
         super(
           resourceType: R6ResourceType.EventDefinition,
         );
@@ -323,7 +328,7 @@ class EventDefinition extends MetadataResource {
   factory EventDefinition.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EventDefinition.fromJson(json);
     } else {

@@ -6,6 +6,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         EpisodeOfCareReason,
         EpisodeOfCareStatusHistory,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -263,7 +265,7 @@ class EpisodeOfCareBuilder extends DomainResourceBuilder {
   factory EpisodeOfCareBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EpisodeOfCareBuilder.fromJson(json);
     } else {
@@ -1345,7 +1347,7 @@ class EpisodeOfCareStatusHistoryBuilder extends BackboneElementBuilder {
   factory EpisodeOfCareStatusHistoryBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EpisodeOfCareStatusHistoryBuilder.fromJson(json);
     } else {
@@ -1812,7 +1814,7 @@ class EpisodeOfCareReasonBuilder extends BackboneElementBuilder {
   factory EpisodeOfCareReasonBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EpisodeOfCareReasonBuilder.fromJson(json);
     } else {
@@ -2282,7 +2284,7 @@ class EpisodeOfCareDiagnosisBuilder extends BackboneElementBuilder {
   factory EpisodeOfCareDiagnosisBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EpisodeOfCareDiagnosisBuilder.fromJson(json);
     } else {

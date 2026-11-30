@@ -6,6 +6,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         FamilyMemberHistoryParticipant,
         FamilyMemberHistoryProcedure,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -55,14 +57,21 @@ class FamilyMemberHistoryBuilder extends DomainResourceBuilder {
     this.note,
     this.condition,
     this.procedure,
-  })  : bornX = bornX ?? bornPeriod ?? bornDate ?? bornString,
-        ageX = ageX ?? ageAge ?? ageRange ?? ageString,
-        deceasedX = deceasedX ??
-            deceasedBoolean ??
-            deceasedAge ??
-            deceasedRange ??
-            deceasedDate ??
-            deceasedString,
+  })  : bornX = singleChoice<BornXFamilyMemberHistoryBuilder>(
+            'FamilyMemberHistoryBuilder.born[x]',
+            [bornX, bornPeriod, bornDate, bornString]),
+        ageX = singleChoice<AgeXFamilyMemberHistoryBuilder>(
+            'FamilyMemberHistoryBuilder.age[x]',
+            [ageX, ageAge, ageRange, ageString]),
+        deceasedX = singleChoice<DeceasedXFamilyMemberHistoryBuilder>(
+            'FamilyMemberHistoryBuilder.deceased[x]', [
+          deceasedX,
+          deceasedBoolean,
+          deceasedAge,
+          deceasedRange,
+          deceasedDate,
+          deceasedString
+        ]),
         super(
           objectPath: 'FamilyMemberHistory',
           resourceType: R6ResourceType.FamilyMemberHistory,
@@ -313,7 +322,7 @@ class FamilyMemberHistoryBuilder extends DomainResourceBuilder {
   factory FamilyMemberHistoryBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return FamilyMemberHistoryBuilder.fromJson(json);
     } else {
@@ -1609,15 +1618,24 @@ class FamilyMemberHistoryBuilder extends DomainResourceBuilder {
       name: name ?? this.name,
       relationship: relationship ?? this.relationship,
       sex: sex ?? this.sex,
-      bornX: bornX ?? bornPeriod ?? bornDate ?? bornString ?? this.bornX,
-      ageX: ageX ?? ageAge ?? ageRange ?? ageString ?? this.ageX,
+      bornX: singleChoice<BornXFamilyMemberHistoryBuilder>(
+              'FamilyMemberHistoryBuilder.born[x]',
+              [bornX, bornPeriod, bornDate, bornString]) ??
+          this.bornX,
+      ageX: singleChoice<AgeXFamilyMemberHistoryBuilder>(
+              'FamilyMemberHistoryBuilder.age[x]',
+              [ageX, ageAge, ageRange, ageString]) ??
+          this.ageX,
       estimatedAge: estimatedAge ?? this.estimatedAge,
-      deceasedX: deceasedX ??
-          deceasedBoolean ??
-          deceasedAge ??
-          deceasedRange ??
-          deceasedDate ??
-          deceasedString ??
+      deceasedX: singleChoice<DeceasedXFamilyMemberHistoryBuilder>(
+              'FamilyMemberHistoryBuilder.deceased[x]', [
+            deceasedX,
+            deceasedBoolean,
+            deceasedAge,
+            deceasedRange,
+            deceasedDate,
+            deceasedString
+          ]) ??
           this.deceasedX,
       reason: reason ?? this.reason,
       note: note ?? this.note,
@@ -1905,7 +1923,7 @@ class FamilyMemberHistoryParticipantBuilder extends BackboneElementBuilder {
   factory FamilyMemberHistoryParticipantBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return FamilyMemberHistoryParticipantBuilder.fromJson(json);
     } else {
@@ -2275,7 +2293,9 @@ class FamilyMemberHistoryConditionBuilder extends BackboneElementBuilder {
     FhirStringBuilder? onsetString,
     this.note,
     super.disallowExtensions,
-  })  : onsetX = onsetX ?? onsetAge ?? onsetRange ?? onsetPeriod ?? onsetString,
+  })  : onsetX = singleChoice<OnsetXFamilyMemberHistoryConditionBuilder>(
+            'FamilyMemberHistoryConditionBuilder.onset[x]',
+            [onsetX, onsetAge, onsetRange, onsetPeriod, onsetString]),
         super(
           objectPath: 'FamilyMemberHistory.condition',
         );
@@ -2391,7 +2411,7 @@ class FamilyMemberHistoryConditionBuilder extends BackboneElementBuilder {
   factory FamilyMemberHistoryConditionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return FamilyMemberHistoryConditionBuilder.fromJson(json);
     } else {
@@ -2908,11 +2928,9 @@ class FamilyMemberHistoryConditionBuilder extends BackboneElementBuilder {
       code: code ?? this.code,
       outcome: outcome ?? this.outcome,
       contributedToDeath: contributedToDeath ?? this.contributedToDeath,
-      onsetX: onsetX ??
-          onsetAge ??
-          onsetRange ??
-          onsetPeriod ??
-          onsetString ??
+      onsetX: singleChoice<OnsetXFamilyMemberHistoryConditionBuilder>(
+              'FamilyMemberHistoryConditionBuilder.onset[x]',
+              [onsetX, onsetAge, onsetRange, onsetPeriod, onsetString]) ??
           this.onsetX,
       note: note ?? this.note,
     )..objectPath = newObjectPath;
@@ -3017,12 +3035,16 @@ class FamilyMemberHistoryProcedureBuilder extends BackboneElementBuilder {
     FhirDateTimeBuilder? performedDateTime,
     this.note,
     super.disallowExtensions,
-  })  : performedX = performedX ??
-            performedAge ??
-            performedRange ??
-            performedPeriod ??
-            performedString ??
-            performedDateTime,
+  })  : performedX =
+            singleChoice<PerformedXFamilyMemberHistoryProcedureBuilder>(
+                'FamilyMemberHistoryProcedureBuilder.performed[x]', [
+          performedX,
+          performedAge,
+          performedRange,
+          performedPeriod,
+          performedString,
+          performedDateTime
+        ]),
         super(
           objectPath: 'FamilyMemberHistory.procedure',
         );
@@ -3139,7 +3161,7 @@ class FamilyMemberHistoryProcedureBuilder extends BackboneElementBuilder {
   factory FamilyMemberHistoryProcedureBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return FamilyMemberHistoryProcedureBuilder.fromJson(json);
     } else {
@@ -3687,12 +3709,15 @@ class FamilyMemberHistoryProcedureBuilder extends BackboneElementBuilder {
       code: code ?? this.code,
       outcome: outcome ?? this.outcome,
       contributedToDeath: contributedToDeath ?? this.contributedToDeath,
-      performedX: performedX ??
-          performedAge ??
-          performedRange ??
-          performedPeriod ??
-          performedString ??
-          performedDateTime ??
+      performedX: singleChoice<PerformedXFamilyMemberHistoryProcedureBuilder>(
+              'FamilyMemberHistoryProcedureBuilder.performed[x]', [
+            performedX,
+            performedAge,
+            performedRange,
+            performedPeriod,
+            performedString,
+            performedDateTime
+          ]) ??
           this.performedX,
       note: note ?? this.note,
     )..objectPath = newObjectPath;

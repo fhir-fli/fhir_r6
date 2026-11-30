@@ -299,7 +299,7 @@ class Immunization extends DomainResource {
   factory Immunization.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Immunization.fromJson(json);
     } else {
@@ -1212,7 +1212,7 @@ class ImmunizationPerformer extends BackboneElement {
   factory ImmunizationPerformer.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImmunizationPerformer.fromJson(json);
     } else {
@@ -1514,7 +1514,7 @@ class ImmunizationProgramEligibility extends BackboneElement {
   factory ImmunizationProgramEligibility.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImmunizationProgramEligibility.fromJson(json);
     } else {
@@ -1822,7 +1822,7 @@ class ImmunizationReaction extends BackboneElement {
   factory ImmunizationReaction.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImmunizationReaction.fromJson(json);
     } else {
@@ -2165,7 +2165,7 @@ class ImmunizationProtocolApplied extends BackboneElement {
   factory ImmunizationProtocolApplied.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImmunizationProtocolApplied.fromJson(json);
     } else {

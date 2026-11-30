@@ -4,6 +4,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         CareTeam,
         CareTeamParticipant,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -239,7 +241,7 @@ class CareTeamBuilder extends DomainResourceBuilder {
   factory CareTeamBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CareTeamBuilder.fromJson(json);
     } else {
@@ -1170,7 +1172,9 @@ class CareTeamParticipantBuilder extends BackboneElementBuilder {
     PeriodBuilder? effectivePeriod,
     TimingBuilder? effectiveTiming,
     super.disallowExtensions,
-  })  : effectiveX = effectiveX ?? effectivePeriod ?? effectiveTiming,
+  })  : effectiveX = singleChoice<EffectiveXCareTeamParticipantBuilder>(
+            'CareTeamParticipantBuilder.effective[x]',
+            [effectiveX, effectivePeriod, effectiveTiming]),
         super(
           objectPath: 'CareTeam.participant',
         );
@@ -1271,7 +1275,7 @@ class CareTeamParticipantBuilder extends BackboneElementBuilder {
   factory CareTeamParticipantBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CareTeamParticipantBuilder.fromJson(json);
     } else {
@@ -1679,8 +1683,10 @@ class CareTeamParticipantBuilder extends BackboneElementBuilder {
       role: role ?? this.role,
       member: member ?? this.member,
       onBehalfOf: onBehalfOf ?? this.onBehalfOf,
-      effectiveX:
-          effectiveX ?? effectivePeriod ?? effectiveTiming ?? this.effectiveX,
+      effectiveX: singleChoice<EffectiveXCareTeamParticipantBuilder>(
+              'CareTeamParticipantBuilder.effective[x]',
+              [effectiveX, effectivePeriod, effectiveTiming]) ??
+          this.effectiveX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
     if (userData != null) {

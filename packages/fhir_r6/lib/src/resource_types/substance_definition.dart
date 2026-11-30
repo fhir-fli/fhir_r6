@@ -280,7 +280,7 @@ class SubstanceDefinition extends DomainResource {
   factory SubstanceDefinition.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceDefinition.fromJson(json);
     } else {
@@ -1011,7 +1011,7 @@ class SubstanceDefinitionMoiety extends BackboneElement {
   /// Primary constructor for
   /// [SubstanceDefinitionMoiety]
 
-  const SubstanceDefinitionMoiety({
+  SubstanceDefinitionMoiety({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -1026,7 +1026,9 @@ class SubstanceDefinitionMoiety extends BackboneElement {
     FhirString? amountString,
     this.measurementType,
     super.disallowExtensions,
-  })  : amountX = amountX ?? amountQuantity ?? amountString,
+  })  : amountX = singleChoice<AmountXSubstanceDefinitionMoiety>(
+            'SubstanceDefinitionMoiety.amount[x]',
+            [amountX, amountQuantity, amountString]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -1128,7 +1130,7 @@ class SubstanceDefinitionMoiety extends BackboneElement {
   factory SubstanceDefinitionMoiety.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceDefinitionMoiety.fromJson(json);
     } else {
@@ -1585,7 +1587,7 @@ class SubstanceDefinitionCharacterization extends BackboneElement {
   factory SubstanceDefinitionCharacterization.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceDefinitionCharacterization.fromJson(json);
     } else {
@@ -1857,7 +1859,7 @@ class SubstanceDefinitionProperty extends BackboneElement {
   /// Primary constructor for
   /// [SubstanceDefinitionProperty]
 
-  const SubstanceDefinitionProperty({
+  SubstanceDefinitionProperty({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -1869,12 +1871,15 @@ class SubstanceDefinitionProperty extends BackboneElement {
     FhirBoolean? valueBoolean,
     Attachment? valueAttachment,
     super.disallowExtensions,
-  })  : valueX = valueX ??
-            valueCodeableConcept ??
-            valueQuantity ??
-            valueDate ??
-            valueBoolean ??
-            valueAttachment,
+  })  : valueX = singleChoice<ValueXSubstanceDefinitionProperty>(
+            'SubstanceDefinitionProperty.value[x]', [
+          valueX,
+          valueCodeableConcept,
+          valueQuantity,
+          valueDate,
+          valueBoolean,
+          valueAttachment
+        ]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -1949,7 +1954,7 @@ class SubstanceDefinitionProperty extends BackboneElement {
   factory SubstanceDefinitionProperty.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceDefinitionProperty.fromJson(json);
     } else {
@@ -2302,7 +2307,7 @@ class SubstanceDefinitionMolecularWeight extends BackboneElement {
   factory SubstanceDefinitionMolecularWeight.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceDefinitionMolecularWeight.fromJson(json);
     } else {
@@ -2671,7 +2676,7 @@ class SubstanceDefinitionStructure extends BackboneElement {
   factory SubstanceDefinitionStructure.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceDefinitionStructure.fromJson(json);
     } else {
@@ -3105,7 +3110,7 @@ class SubstanceDefinitionRepresentation extends BackboneElement {
   factory SubstanceDefinitionRepresentation.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceDefinitionRepresentation.fromJson(json);
     } else {
@@ -3472,7 +3477,7 @@ class SubstanceDefinitionCode extends BackboneElement {
   factory SubstanceDefinitionCode.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceDefinitionCode.fromJson(json);
     } else {
@@ -3901,7 +3906,7 @@ class SubstanceDefinitionName extends BackboneElement {
   factory SubstanceDefinitionName.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceDefinitionName.fromJson(json);
     } else {
@@ -4381,7 +4386,7 @@ class SubstanceDefinitionOfficial extends BackboneElement {
   factory SubstanceDefinitionOfficial.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceDefinitionOfficial.fromJson(json);
     } else {
@@ -4630,7 +4635,7 @@ class SubstanceDefinitionRelationship extends BackboneElement {
   /// Primary constructor for
   /// [SubstanceDefinitionRelationship]
 
-  const SubstanceDefinitionRelationship({
+  SubstanceDefinitionRelationship({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -4647,10 +4652,16 @@ class SubstanceDefinitionRelationship extends BackboneElement {
     this.comparator,
     this.source,
     super.disallowExtensions,
-  })  : substanceDefinitionX = substanceDefinitionX ??
-            substanceDefinitionReference ??
-            substanceDefinitionCodeableConcept,
-        amountX = amountX ?? amountQuantity ?? amountRatio ?? amountString,
+  })  : substanceDefinitionX =
+            singleChoice<SubstanceDefinitionXSubstanceDefinitionRelationship>(
+                'SubstanceDefinitionRelationship.substanceDefinition[x]', [
+          substanceDefinitionX,
+          substanceDefinitionReference,
+          substanceDefinitionCodeableConcept
+        ]),
+        amountX = singleChoice<AmountXSubstanceDefinitionRelationship>(
+            'SubstanceDefinitionRelationship.amount[x]',
+            [amountX, amountQuantity, amountRatio, amountString]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -4754,7 +4765,7 @@ class SubstanceDefinitionRelationship extends BackboneElement {
   factory SubstanceDefinitionRelationship.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceDefinitionRelationship.fromJson(json);
     } else {
@@ -5232,7 +5243,7 @@ class SubstanceDefinitionSourceMaterial extends BackboneElement {
   factory SubstanceDefinitionSourceMaterial.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceDefinitionSourceMaterial.fromJson(json);
     } else {

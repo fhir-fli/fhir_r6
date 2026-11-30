@@ -218,7 +218,7 @@ class Subscription extends DomainResource {
   factory Subscription.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Subscription.fromJson(json);
     } else {
@@ -930,7 +930,7 @@ class SubscriptionFilterBy extends BackboneElement {
   factory SubscriptionFilterBy.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubscriptionFilterBy.fromJson(json);
     } else {
@@ -1314,7 +1314,7 @@ class SubscriptionParameter extends BackboneElement {
   factory SubscriptionParameter.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubscriptionParameter.fromJson(json);
     } else {

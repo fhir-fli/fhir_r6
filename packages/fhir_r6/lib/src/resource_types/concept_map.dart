@@ -12,7 +12,7 @@ class ConceptMap extends MetadataResource {
   /// Primary constructor for
   /// [ConceptMap]
 
-  const ConceptMap({
+  ConceptMap({
     super.id,
     super.meta,
     super.implicitRules,
@@ -58,11 +58,18 @@ class ConceptMap extends MetadataResource {
     FhirUri? targetScopeUri,
     FhirCanonical? targetScopeCanonical,
     this.group,
-  })  : versionAlgorithmX = versionAlgorithmX ??
-            versionAlgorithmString ??
-            versionAlgorithmCoding,
-        sourceScopeX = sourceScopeX ?? sourceScopeUri ?? sourceScopeCanonical,
-        targetScopeX = targetScopeX ?? targetScopeUri ?? targetScopeCanonical,
+  })  : versionAlgorithmX = singleChoice<VersionAlgorithmXConceptMap>(
+            'ConceptMap.versionAlgorithm[x]', [
+          versionAlgorithmX,
+          versionAlgorithmString,
+          versionAlgorithmCoding
+        ]),
+        sourceScopeX = singleChoice<SourceScopeXConceptMap>(
+            'ConceptMap.sourceScope[x]',
+            [sourceScopeX, sourceScopeUri, sourceScopeCanonical]),
+        targetScopeX = singleChoice<TargetScopeXConceptMap>(
+            'ConceptMap.targetScope[x]',
+            [targetScopeX, targetScopeUri, targetScopeCanonical]),
         super(
           resourceType: R6ResourceType.ConceptMap,
         );
@@ -339,7 +346,7 @@ class ConceptMap extends MetadataResource {
   factory ConceptMap.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ConceptMap.fromJson(json);
     } else {
@@ -1303,7 +1310,7 @@ class ConceptMapProperty extends BackboneElement {
   factory ConceptMapProperty.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ConceptMapProperty.fromJson(json);
     } else {
@@ -1679,7 +1686,7 @@ class ConceptMapAdditionalAttribute extends BackboneElement {
   factory ConceptMapAdditionalAttribute.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ConceptMapAdditionalAttribute.fromJson(json);
     } else {
@@ -2040,7 +2047,7 @@ class ConceptMapGroup extends BackboneElement {
   factory ConceptMapGroup.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ConceptMapGroup.fromJson(json);
     } else {
@@ -2407,7 +2414,7 @@ class ConceptMapElement extends BackboneElement {
   factory ConceptMapElement.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ConceptMapElement.fromJson(json);
     } else {
@@ -2812,7 +2819,7 @@ class ConceptMapTarget extends BackboneElement {
   factory ConceptMapTarget.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ConceptMapTarget.fromJson(json);
     } else {
@@ -3245,7 +3252,7 @@ class ConceptMapProperty1 extends BackboneElement {
   factory ConceptMapProperty1.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ConceptMapProperty1.fromJson(json);
     } else {
@@ -3526,7 +3533,7 @@ class ConceptMapDependsOn extends BackboneElement {
   /// Primary constructor for
   /// [ConceptMapDependsOn]
 
-  const ConceptMapDependsOn({
+  ConceptMapDependsOn({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -3539,12 +3546,15 @@ class ConceptMapDependsOn extends BackboneElement {
     Quantity? valueQuantity,
     this.valueSet,
     super.disallowExtensions,
-  })  : valueX = valueX ??
-            valueCode ??
-            valueCoding ??
-            valueString ??
-            valueBoolean ??
-            valueQuantity,
+  })  : valueX = singleChoice<ValueXConceptMapDependsOn>(
+            'ConceptMapDependsOn.value[x]', [
+          valueX,
+          valueCode,
+          valueCoding,
+          valueString,
+          valueBoolean,
+          valueQuantity
+        ]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -3624,7 +3634,7 @@ class ConceptMapDependsOn extends BackboneElement {
   factory ConceptMapDependsOn.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ConceptMapDependsOn.fromJson(json);
     } else {
@@ -4020,7 +4030,7 @@ class ConceptMapUnmapped extends BackboneElement {
   factory ConceptMapUnmapped.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ConceptMapUnmapped.fromJson(json);
     } else {

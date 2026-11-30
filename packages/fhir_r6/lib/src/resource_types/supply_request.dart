@@ -12,7 +12,7 @@ class SupplyRequest extends DomainResource {
   /// Primary constructor for
   /// [SupplyRequest]
 
-  const SupplyRequest({
+  SupplyRequest({
     super.id,
     super.meta,
     super.implicitRules,
@@ -41,10 +41,13 @@ class SupplyRequest extends DomainResource {
     this.reason,
     this.deliverFrom,
     this.deliverTo,
-  })  : occurrenceX = occurrenceX ??
-            occurrenceDateTime ??
-            occurrencePeriod ??
-            occurrenceTiming,
+  })  : occurrenceX = singleChoice<OccurrenceXSupplyRequest>(
+            'SupplyRequest.occurrence[x]', [
+          occurrenceX,
+          occurrenceDateTime,
+          occurrencePeriod,
+          occurrenceTiming
+        ]),
         super(
           resourceType: R6ResourceType.SupplyRequest,
         );
@@ -231,7 +234,7 @@ class SupplyRequest extends DomainResource {
   factory SupplyRequest.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SupplyRequest.fromJson(json);
     } else {
@@ -851,7 +854,7 @@ class SupplyRequestParameter extends BackboneElement {
   /// Primary constructor for
   /// [SupplyRequestParameter]
 
-  const SupplyRequestParameter({
+  SupplyRequestParameter({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -862,11 +865,14 @@ class SupplyRequestParameter extends BackboneElement {
     Range? valueRange,
     FhirBoolean? valueBoolean,
     super.disallowExtensions,
-  })  : valueX = valueX ??
-            valueCodeableConcept ??
-            valueQuantity ??
-            valueRange ??
-            valueBoolean,
+  })  : valueX = singleChoice<ValueXSupplyRequestParameter>(
+            'SupplyRequestParameter.value[x]', [
+          valueX,
+          valueCodeableConcept,
+          valueQuantity,
+          valueRange,
+          valueBoolean
+        ]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -940,7 +946,7 @@ class SupplyRequestParameter extends BackboneElement {
   factory SupplyRequestParameter.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SupplyRequestParameter.fromJson(json);
     } else {

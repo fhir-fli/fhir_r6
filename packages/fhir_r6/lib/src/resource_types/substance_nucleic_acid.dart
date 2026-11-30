@@ -142,7 +142,7 @@ class SubstanceNucleicAcid extends DomainResource {
   factory SubstanceNucleicAcid.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceNucleicAcid.fromJson(json);
     } else {
@@ -631,7 +631,7 @@ class SubstanceNucleicAcidSubunit extends BackboneElement {
   factory SubstanceNucleicAcidSubunit.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceNucleicAcidSubunit.fromJson(json);
     } else {
@@ -1072,7 +1072,7 @@ class SubstanceNucleicAcidLinkage extends BackboneElement {
   factory SubstanceNucleicAcidLinkage.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceNucleicAcidLinkage.fromJson(json);
     } else {
@@ -1425,7 +1425,7 @@ class SubstanceNucleicAcidSugar extends BackboneElement {
   factory SubstanceNucleicAcidSugar.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceNucleicAcidSugar.fromJson(json);
     } else {

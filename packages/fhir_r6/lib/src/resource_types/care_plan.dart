@@ -260,7 +260,7 @@ class CarePlan extends DomainResource {
   factory CarePlan.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CarePlan.fromJson(json);
     } else {
@@ -1026,7 +1026,7 @@ class CarePlanActivity extends BackboneElement {
   factory CarePlanActivity.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CarePlanActivity.fromJson(json);
     } else {

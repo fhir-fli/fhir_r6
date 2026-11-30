@@ -14,7 +14,7 @@ class CoverageEligibilityRequest extends DomainResource {
   /// Primary constructor for
   /// [CoverageEligibilityRequest]
 
-  const CoverageEligibilityRequest({
+  CoverageEligibilityRequest({
     super.id,
     super.meta,
     super.implicitRules,
@@ -40,7 +40,9 @@ class CoverageEligibilityRequest extends DomainResource {
     this.supportingInfo,
     this.insurance,
     this.item,
-  })  : servicedX = servicedX ?? servicedDate ?? servicedPeriod,
+  })  : servicedX = singleChoice<ServicedXCoverageEligibilityRequest>(
+            'CoverageEligibilityRequest.serviced[x]',
+            [servicedX, servicedDate, servicedPeriod]),
         super(
           resourceType: R6ResourceType.CoverageEligibilityRequest,
         );
@@ -217,7 +219,7 @@ class CoverageEligibilityRequest extends DomainResource {
   factory CoverageEligibilityRequest.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CoverageEligibilityRequest.fromJson(json);
     } else {
@@ -869,7 +871,7 @@ class CoverageEligibilityRequestEvent extends BackboneElement {
   factory CoverageEligibilityRequestEvent.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CoverageEligibilityRequestEvent.fromJson(json);
     } else {
@@ -1195,7 +1197,7 @@ class CoverageEligibilityRequestSupportingInfo extends BackboneElement {
   factory CoverageEligibilityRequestSupportingInfo.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CoverageEligibilityRequestSupportingInfo.fromJson(json);
     } else {
@@ -1525,7 +1527,7 @@ class CoverageEligibilityRequestInsurance extends BackboneElement {
   factory CoverageEligibilityRequestInsurance.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CoverageEligibilityRequestInsurance.fromJson(json);
     } else {
@@ -1908,7 +1910,7 @@ class CoverageEligibilityRequestItem extends BackboneElement {
   factory CoverageEligibilityRequestItem.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CoverageEligibilityRequestItem.fromJson(json);
     } else {
@@ -2293,7 +2295,7 @@ class CoverageEligibilityRequestDiagnosis extends BackboneElement {
   /// Primary constructor for
   /// [CoverageEligibilityRequestDiagnosis]
 
-  const CoverageEligibilityRequestDiagnosis({
+  CoverageEligibilityRequestDiagnosis({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -2302,7 +2304,9 @@ class CoverageEligibilityRequestDiagnosis extends BackboneElement {
     Reference? diagnosisReference,
     super.disallowExtensions,
   })  : diagnosisX =
-            diagnosisX ?? diagnosisCodeableConcept ?? diagnosisReference,
+            singleChoice<DiagnosisXCoverageEligibilityRequestDiagnosis>(
+                'CoverageEligibilityRequestDiagnosis.diagnosis[x]',
+                [diagnosisX, diagnosisCodeableConcept, diagnosisReference]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -2370,7 +2374,7 @@ class CoverageEligibilityRequestDiagnosis extends BackboneElement {
   factory CoverageEligibilityRequestDiagnosis.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CoverageEligibilityRequestDiagnosis.fromJson(json);
     } else {

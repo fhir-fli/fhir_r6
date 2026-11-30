@@ -1,6 +1,13 @@
 import 'dart:convert';
 import 'package:fhir_r6/fhir_r6.dart'
-    show Condition, ConditionStage, R6ResourceType, yamlMapToJson, yamlToJson;
+    show
+        Condition,
+        ConditionStage,
+        R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
+        yamlMapToJson,
+        yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
 import 'package:yaml/yaml.dart';
 
@@ -48,18 +55,24 @@ class ConditionBuilder extends DomainResourceBuilder {
     this.stage,
     this.evidence,
     this.note,
-  })  : onsetX = onsetX ??
-            onsetDateTime ??
-            onsetAge ??
-            onsetPeriod ??
-            onsetRange ??
-            onsetString,
-        abatementX = abatementX ??
-            abatementDateTime ??
-            abatementAge ??
-            abatementPeriod ??
-            abatementRange ??
-            abatementString,
+  })  : onsetX = singleChoice<OnsetXConditionBuilder>(
+            'ConditionBuilder.onset[x]', [
+          onsetX,
+          onsetDateTime,
+          onsetAge,
+          onsetPeriod,
+          onsetRange,
+          onsetString
+        ]),
+        abatementX = singleChoice<AbatementXConditionBuilder>(
+            'ConditionBuilder.abatement[x]', [
+          abatementX,
+          abatementDateTime,
+          abatementAge,
+          abatementPeriod,
+          abatementRange,
+          abatementString
+        ]),
         super(
           objectPath: 'Condition',
           resourceType: R6ResourceType.Condition,
@@ -313,7 +326,7 @@ class ConditionBuilder extends DomainResourceBuilder {
   factory ConditionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ConditionBuilder.fromJson(json);
     } else {
@@ -1562,19 +1575,25 @@ class ConditionBuilder extends DomainResourceBuilder {
       bodyStructure: bodyStructure ?? this.bodyStructure,
       subject: subject ?? this.subject,
       encounter: encounter ?? this.encounter,
-      onsetX: onsetX ??
-          onsetDateTime ??
-          onsetAge ??
-          onsetPeriod ??
-          onsetRange ??
-          onsetString ??
+      onsetX: singleChoice<OnsetXConditionBuilder>(
+              'ConditionBuilder.onset[x]', [
+            onsetX,
+            onsetDateTime,
+            onsetAge,
+            onsetPeriod,
+            onsetRange,
+            onsetString
+          ]) ??
           this.onsetX,
-      abatementX: abatementX ??
-          abatementDateTime ??
-          abatementAge ??
-          abatementPeriod ??
-          abatementRange ??
-          abatementString ??
+      abatementX: singleChoice<AbatementXConditionBuilder>(
+              'ConditionBuilder.abatement[x]', [
+            abatementX,
+            abatementDateTime,
+            abatementAge,
+            abatementPeriod,
+            abatementRange,
+            abatementString
+          ]) ??
           this.abatementX,
       recordedDate: recordedDate ?? this.recordedDate,
       recorder: recorder ?? this.recorder,
@@ -1880,7 +1899,7 @@ class ConditionStageBuilder extends BackboneElementBuilder {
   factory ConditionStageBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ConditionStageBuilder.fromJson(json);
     } else {

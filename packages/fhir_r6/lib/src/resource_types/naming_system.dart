@@ -12,7 +12,7 @@ class NamingSystem extends MetadataResource {
   /// Primary constructor for
   /// [NamingSystem]
 
-  const NamingSystem({
+  NamingSystem({
     super.id,
     super.meta,
     super.implicitRules,
@@ -54,9 +54,12 @@ class NamingSystem extends MetadataResource {
     super.relatedArtifact,
     super.usage,
     required this.uniqueId,
-  })  : versionAlgorithmX = versionAlgorithmX ??
-            versionAlgorithmString ??
-            versionAlgorithmCoding,
+  })  : versionAlgorithmX = singleChoice<VersionAlgorithmXNamingSystem>(
+            'NamingSystem.versionAlgorithm[x]', [
+          versionAlgorithmX,
+          versionAlgorithmString,
+          versionAlgorithmCoding
+        ]),
         super(
           resourceType: R6ResourceType.NamingSystem,
         );
@@ -325,7 +328,7 @@ class NamingSystem extends MetadataResource {
   factory NamingSystem.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NamingSystem.fromJson(json);
     } else {
@@ -1233,7 +1236,7 @@ class NamingSystemUniqueId extends BackboneElement {
   factory NamingSystemUniqueId.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NamingSystemUniqueId.fromJson(json);
     } else {
