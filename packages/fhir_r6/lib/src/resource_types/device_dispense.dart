@@ -250,7 +250,7 @@ class DeviceDispense extends DomainResource {
   factory DeviceDispense.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceDispense.fromJson(json);
     } else {
@@ -995,7 +995,7 @@ class DeviceDispensePerformer extends BackboneElement {
   factory DeviceDispensePerformer.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceDispensePerformer.fromJson(json);
     } else {

@@ -1,6 +1,12 @@
 import 'dart:convert';
 import 'package:fhir_r6/fhir_r6.dart'
-    show FormularyItem, R6ResourceType, yamlMapToJson, yamlToJson;
+    show
+        FormularyItem,
+        R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
+        yamlMapToJson,
+        yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
 import 'package:yaml/yaml.dart';
 
@@ -155,7 +161,7 @@ class FormularyItemBuilder extends DomainResourceBuilder {
   factory FormularyItemBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return FormularyItemBuilder.fromJson(json);
     } else {

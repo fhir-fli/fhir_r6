@@ -155,7 +155,7 @@ class SubstancePolymer extends DomainResource {
   factory SubstancePolymer.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstancePolymer.fromJson(json);
     } else {
@@ -635,7 +635,7 @@ class SubstancePolymerMonomerSet extends BackboneElement {
   factory SubstancePolymerMonomerSet.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstancePolymerMonomerSet.fromJson(json);
     } else {
@@ -954,7 +954,7 @@ class SubstancePolymerStartingMaterial extends BackboneElement {
   factory SubstancePolymerStartingMaterial.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstancePolymerStartingMaterial.fromJson(json);
     } else {
@@ -1305,7 +1305,7 @@ class SubstancePolymerRepeat extends BackboneElement {
   factory SubstancePolymerRepeat.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstancePolymerRepeat.fromJson(json);
     } else {
@@ -1651,7 +1651,7 @@ class SubstancePolymerRepeatUnit extends BackboneElement {
   factory SubstancePolymerRepeatUnit.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstancePolymerRepeatUnit.fromJson(json);
     } else {
@@ -2028,7 +2028,7 @@ class SubstancePolymerDegreeOfPolymerisation extends BackboneElement {
   factory SubstancePolymerDegreeOfPolymerisation.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstancePolymerDegreeOfPolymerisation.fromJson(json);
     } else {
@@ -2384,7 +2384,7 @@ class SubstancePolymerStructuralRepresentation extends BackboneElement {
   factory SubstancePolymerStructuralRepresentation.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstancePolymerStructuralRepresentation.fromJson(json);
     } else {

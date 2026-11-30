@@ -168,7 +168,7 @@ class MolecularDefinition extends DomainResource {
   factory MolecularDefinition.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MolecularDefinition.fromJson(json);
     } else {
@@ -679,7 +679,7 @@ class MolecularDefinitionLocation extends BackboneElement {
   factory MolecularDefinitionLocation.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MolecularDefinitionLocation.fromJson(json);
     } else {
@@ -990,7 +990,7 @@ class MolecularDefinitionSequenceLocation extends BackboneElement {
   factory MolecularDefinitionSequenceLocation.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MolecularDefinitionSequenceLocation.fromJson(json);
     } else {
@@ -1240,7 +1240,7 @@ class MolecularDefinitionCoordinateInterval extends BackboneElement {
   /// Primary constructor for
   /// [MolecularDefinitionCoordinateInterval]
 
-  const MolecularDefinitionCoordinateInterval({
+  MolecularDefinitionCoordinateInterval({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -1252,8 +1252,14 @@ class MolecularDefinitionCoordinateInterval extends BackboneElement {
     Quantity? endQuantity,
     Range? endRange,
     super.disallowExtensions,
-  })  : startX = startX ?? startQuantity ?? startRange,
-        endX = endX ?? endQuantity ?? endRange,
+  })  : startX = singleChoice<
+                StartXMolecularDefinitionLocationSequenceLocationCoordinateInterval>(
+            'MolecularDefinitionCoordinateInterval.start[x]',
+            [startX, startQuantity, startRange]),
+        endX = singleChoice<
+                EndXMolecularDefinitionLocationSequenceLocationCoordinateInterval>(
+            'MolecularDefinitionCoordinateInterval.end[x]',
+            [endX, endQuantity, endRange]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -1335,7 +1341,7 @@ class MolecularDefinitionCoordinateInterval extends BackboneElement {
   factory MolecularDefinitionCoordinateInterval.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MolecularDefinitionCoordinateInterval.fromJson(json);
     } else {
@@ -1718,7 +1724,7 @@ class MolecularDefinitionCoordinateSystem extends BackboneElement {
   factory MolecularDefinitionCoordinateSystem.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MolecularDefinitionCoordinateSystem.fromJson(json);
     } else {
@@ -2051,7 +2057,7 @@ class MolecularDefinitionCytobandLocation extends BackboneElement {
   factory MolecularDefinitionCytobandLocation.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MolecularDefinitionCytobandLocation.fromJson(json);
     } else {
@@ -2276,7 +2282,7 @@ class MolecularDefinitionGenomeAssembly extends BackboneElement {
   /// Primary constructor for
   /// [MolecularDefinitionGenomeAssembly]
 
-  const MolecularDefinitionGenomeAssembly({
+  MolecularDefinitionGenomeAssembly({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -2287,7 +2293,10 @@ class MolecularDefinitionGenomeAssembly extends BackboneElement {
     FhirMarkdown? descriptionMarkdown,
     FhirString? descriptionString,
     super.disallowExtensions,
-  })  : descriptionX = descriptionX ?? descriptionMarkdown ?? descriptionString,
+  })  : descriptionX =
+            singleChoice<DescriptionXMolecularDefinitionGenomeAssembly>(
+                'MolecularDefinitionGenomeAssembly.description[x]',
+                [descriptionX, descriptionMarkdown, descriptionString]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -2370,7 +2379,7 @@ class MolecularDefinitionGenomeAssembly extends BackboneElement {
   factory MolecularDefinitionGenomeAssembly.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MolecularDefinitionGenomeAssembly.fromJson(json);
     } else {
@@ -2740,7 +2749,7 @@ class MolecularDefinitionCytobandInterval extends BackboneElement {
   factory MolecularDefinitionCytobandInterval.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MolecularDefinitionCytobandInterval.fromJson(json);
     } else {
@@ -2986,7 +2995,7 @@ class MolecularDefinitionStartCytoband extends BackboneElement {
   /// Primary constructor for
   /// [MolecularDefinitionStartCytoband]
 
-  const MolecularDefinitionStartCytoband({
+  MolecularDefinitionStartCytoband({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -3003,10 +3012,18 @@ class MolecularDefinitionStartCytoband extends BackboneElement {
     FhirCode? subBandCode,
     FhirString? subBandString,
     super.disallowExtensions,
-  })  : armX = armX ?? armCode ?? armString,
-        regionX = regionX ?? regionCode ?? regionString,
-        bandX = bandX ?? bandCode ?? bandString,
-        subBandX = subBandX ?? subBandCode ?? subBandString,
+  })  : armX = singleChoice<ArmXMolecularDefinitionStartCytoband>(
+            'MolecularDefinitionStartCytoband.arm[x]',
+            [armX, armCode, armString]),
+        regionX = singleChoice<RegionXMolecularDefinitionStartCytoband>(
+            'MolecularDefinitionStartCytoband.region[x]',
+            [regionX, regionCode, regionString]),
+        bandX = singleChoice<BandXMolecularDefinitionStartCytoband>(
+            'MolecularDefinitionStartCytoband.band[x]',
+            [bandX, bandCode, bandString]),
+        subBandX = singleChoice<SubBandXMolecularDefinitionStartCytoband>(
+            'MolecularDefinitionStartCytoband.subBand[x]',
+            [subBandX, subBandCode, subBandString]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -3096,7 +3113,7 @@ class MolecularDefinitionStartCytoband extends BackboneElement {
   factory MolecularDefinitionStartCytoband.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MolecularDefinitionStartCytoband.fromJson(json);
     } else {
@@ -3450,7 +3467,7 @@ class MolecularDefinitionEndCytoband extends BackboneElement {
   /// Primary constructor for
   /// [MolecularDefinitionEndCytoband]
 
-  const MolecularDefinitionEndCytoband({
+  MolecularDefinitionEndCytoband({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -3467,10 +3484,18 @@ class MolecularDefinitionEndCytoband extends BackboneElement {
     FhirCode? subBandCode,
     FhirString? subBandString,
     super.disallowExtensions,
-  })  : armX = armX ?? armCode ?? armString,
-        regionX = regionX ?? regionCode ?? regionString,
-        bandX = bandX ?? bandCode ?? bandString,
-        subBandX = subBandX ?? subBandCode ?? subBandString,
+  })  : armX = singleChoice<ArmXMolecularDefinitionEndCytoband>(
+            'MolecularDefinitionEndCytoband.arm[x]',
+            [armX, armCode, armString]),
+        regionX = singleChoice<RegionXMolecularDefinitionEndCytoband>(
+            'MolecularDefinitionEndCytoband.region[x]',
+            [regionX, regionCode, regionString]),
+        bandX = singleChoice<BandXMolecularDefinitionEndCytoband>(
+            'MolecularDefinitionEndCytoband.band[x]',
+            [bandX, bandCode, bandString]),
+        subBandX = singleChoice<SubBandXMolecularDefinitionEndCytoband>(
+            'MolecularDefinitionEndCytoband.subBand[x]',
+            [subBandX, subBandCode, subBandString]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -3560,7 +3585,7 @@ class MolecularDefinitionEndCytoband extends BackboneElement {
   factory MolecularDefinitionEndCytoband.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MolecularDefinitionEndCytoband.fromJson(json);
     } else {
@@ -4031,7 +4056,7 @@ class MolecularDefinitionRepresentation extends BackboneElement {
   factory MolecularDefinitionRepresentation.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MolecularDefinitionRepresentation.fromJson(json);
     } else {
@@ -4462,7 +4487,7 @@ class MolecularDefinitionLiteral extends BackboneElement {
   factory MolecularDefinitionLiteral.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MolecularDefinitionLiteral.fromJson(json);
     } else {
@@ -4780,7 +4805,7 @@ class MolecularDefinitionExtracted extends BackboneElement {
   factory MolecularDefinitionExtracted.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MolecularDefinitionExtracted.fromJson(json);
     } else {
@@ -5033,7 +5058,7 @@ class MolecularDefinitionCoordinateInterval1 extends BackboneElement {
   /// Primary constructor for
   /// [MolecularDefinitionCoordinateInterval1]
 
-  const MolecularDefinitionCoordinateInterval1({
+  MolecularDefinitionCoordinateInterval1({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -5045,8 +5070,14 @@ class MolecularDefinitionCoordinateInterval1 extends BackboneElement {
     Quantity? endQuantity,
     Range? endRange,
     super.disallowExtensions,
-  })  : startX = startX ?? startQuantity ?? startRange,
-        endX = endX ?? endQuantity ?? endRange,
+  })  : startX = singleChoice<
+                StartXMolecularDefinitionRepresentationExtractedCoordinateInterval>(
+            'MolecularDefinitionCoordinateInterval1.start[x]',
+            [startX, startQuantity, startRange]),
+        endX = singleChoice<
+                EndXMolecularDefinitionRepresentationExtractedCoordinateInterval>(
+            'MolecularDefinitionCoordinateInterval1.end[x]',
+            [endX, endQuantity, endRange]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -5128,7 +5159,7 @@ class MolecularDefinitionCoordinateInterval1 extends BackboneElement {
   factory MolecularDefinitionCoordinateInterval1.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MolecularDefinitionCoordinateInterval1.fromJson(json);
     } else {
@@ -5511,7 +5542,7 @@ class MolecularDefinitionCoordinateSystem1 extends BackboneElement {
   factory MolecularDefinitionCoordinateSystem1.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MolecularDefinitionCoordinateSystem1.fromJson(json);
     } else {
@@ -5844,7 +5875,7 @@ class MolecularDefinitionRepeated extends BackboneElement {
   factory MolecularDefinitionRepeated.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MolecularDefinitionRepeated.fromJson(json);
     } else {
@@ -6143,7 +6174,7 @@ class MolecularDefinitionConcatenated extends BackboneElement {
   factory MolecularDefinitionConcatenated.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MolecularDefinitionConcatenated.fromJson(json);
     } else {
@@ -6428,7 +6459,7 @@ class MolecularDefinitionSequenceElement extends BackboneElement {
   factory MolecularDefinitionSequenceElement.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MolecularDefinitionSequenceElement.fromJson(json);
     } else {
@@ -6735,7 +6766,7 @@ class MolecularDefinitionRelative extends BackboneElement {
   factory MolecularDefinitionRelative.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MolecularDefinitionRelative.fromJson(json);
     } else {
@@ -7051,7 +7082,7 @@ class MolecularDefinitionEdit extends BackboneElement {
   factory MolecularDefinitionEdit.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MolecularDefinitionEdit.fromJson(json);
     } else {
@@ -7325,7 +7356,7 @@ class MolecularDefinitionCoordinateInterval2 extends BackboneElement {
   /// Primary constructor for
   /// [MolecularDefinitionCoordinateInterval2]
 
-  const MolecularDefinitionCoordinateInterval2({
+  MolecularDefinitionCoordinateInterval2({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -7338,8 +7369,14 @@ class MolecularDefinitionCoordinateInterval2 extends BackboneElement {
     Quantity? endQuantity,
     Range? endRange,
     super.disallowExtensions,
-  })  : startX = startX ?? startQuantity ?? startRange,
-        endX = endX ?? endQuantity ?? endRange,
+  })  : startX = singleChoice<
+                StartXMolecularDefinitionRepresentationRelativeEditCoordinateInterval>(
+            'MolecularDefinitionCoordinateInterval2.start[x]',
+            [startX, startQuantity, startRange]),
+        endX = singleChoice<
+                EndXMolecularDefinitionRepresentationRelativeEditCoordinateInterval>(
+            'MolecularDefinitionCoordinateInterval2.end[x]',
+            [endX, endQuantity, endRange]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -7421,7 +7458,7 @@ class MolecularDefinitionCoordinateInterval2 extends BackboneElement {
   factory MolecularDefinitionCoordinateInterval2.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MolecularDefinitionCoordinateInterval2.fromJson(json);
     } else {
@@ -7805,7 +7842,7 @@ class MolecularDefinitionCoordinateSystem2 extends BackboneElement {
   factory MolecularDefinitionCoordinateSystem2.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MolecularDefinitionCoordinateSystem2.fromJson(json);
     } else {

@@ -4,6 +4,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         DeviceRequest,
         DeviceRequestParameter,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -55,10 +57,13 @@ class DeviceRequestBuilder extends DomainResourceBuilder {
     this.supportingInfo,
     this.note,
     this.relevantHistory,
-  })  : occurrenceX = occurrenceX ??
-            occurrenceDateTime ??
-            occurrencePeriod ??
-            occurrenceTiming,
+  })  : occurrenceX = singleChoice<OccurrenceXDeviceRequestBuilder>(
+            'DeviceRequestBuilder.occurrence[x]', [
+          occurrenceX,
+          occurrenceDateTime,
+          occurrencePeriod,
+          occurrenceTiming
+        ]),
         super(
           objectPath: 'DeviceRequest',
           resourceType: R6ResourceType.DeviceRequest,
@@ -367,7 +372,7 @@ class DeviceRequestBuilder extends DomainResourceBuilder {
   factory DeviceRequestBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceRequestBuilder.fromJson(json);
     } else {
@@ -1820,10 +1825,13 @@ class DeviceRequestBuilder extends DomainResourceBuilder {
       parameter: parameter ?? this.parameter,
       subject: subject ?? this.subject,
       encounter: encounter ?? this.encounter,
-      occurrenceX: occurrenceX ??
-          occurrenceDateTime ??
-          occurrencePeriod ??
-          occurrenceTiming ??
+      occurrenceX: singleChoice<OccurrenceXDeviceRequestBuilder>(
+              'DeviceRequestBuilder.occurrence[x]', [
+            occurrenceX,
+            occurrenceDateTime,
+            occurrencePeriod,
+            occurrenceTiming
+          ]) ??
           this.occurrenceX,
       authoredOn: authoredOn ?? this.authoredOn,
       requester: requester ?? this.requester,
@@ -2087,11 +2095,14 @@ class DeviceRequestParameterBuilder extends BackboneElementBuilder {
     RangeBuilder? valueRange,
     FhirBooleanBuilder? valueBoolean,
     super.disallowExtensions,
-  })  : valueX = valueX ??
-            valueCodeableConcept ??
-            valueQuantity ??
-            valueRange ??
-            valueBoolean,
+  })  : valueX = singleChoice<ValueXDeviceRequestParameterBuilder>(
+            'DeviceRequestParameterBuilder.value[x]', [
+          valueX,
+          valueCodeableConcept,
+          valueQuantity,
+          valueRange,
+          valueBoolean
+        ]),
         super(
           objectPath: 'DeviceRequest.parameter',
         );
@@ -2182,7 +2193,7 @@ class DeviceRequestParameterBuilder extends BackboneElementBuilder {
   factory DeviceRequestParameterBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceRequestParameterBuilder.fromJson(json);
     } else {
@@ -2591,11 +2602,14 @@ class DeviceRequestParameterBuilder extends BackboneElementBuilder {
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       code: code ?? this.code,
-      valueX: valueX ??
-          valueCodeableConcept ??
-          valueQuantity ??
-          valueRange ??
-          valueBoolean ??
+      valueX: singleChoice<ValueXDeviceRequestParameterBuilder>(
+              'DeviceRequestParameterBuilder.value[x]', [
+            valueX,
+            valueCodeableConcept,
+            valueQuantity,
+            valueRange,
+            valueBoolean
+          ]) ??
           this.valueX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations

@@ -11,7 +11,7 @@ class Practitioner extends DomainResource {
   /// Primary constructor for
   /// [Practitioner]
 
-  const Practitioner({
+  Practitioner({
     super.id,
     super.meta,
     super.implicitRules,
@@ -33,7 +33,9 @@ class Practitioner extends DomainResource {
     this.photo,
     this.qualification,
     this.communication,
-  })  : deceasedX = deceasedX ?? deceasedBoolean ?? deceasedDateTime,
+  })  : deceasedX = singleChoice<DeceasedXPractitioner>(
+            'Practitioner.deceased[x]',
+            [deceasedX, deceasedBoolean, deceasedDateTime]),
         super(
           resourceType: R6ResourceType.Practitioner,
         );
@@ -193,7 +195,7 @@ class Practitioner extends DomainResource {
   factory Practitioner.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Practitioner.fromJson(json);
     } else {
@@ -803,7 +805,7 @@ class PractitionerQualification extends BackboneElement {
   factory PractitionerQualification.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PractitionerQualification.fromJson(json);
     } else {
@@ -1171,7 +1173,7 @@ class PractitionerCommunication extends BackboneElement {
   factory PractitionerCommunication.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PractitionerCommunication.fromJson(json);
     } else {

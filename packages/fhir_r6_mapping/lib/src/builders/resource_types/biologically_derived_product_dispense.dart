@@ -4,6 +4,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         BiologicallyDerivedProductDispense,
         BiologicallyDerivedProductDispensePerformer,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -273,7 +275,7 @@ class BiologicallyDerivedProductDispenseBuilder extends DomainResourceBuilder {
   factory BiologicallyDerivedProductDispenseBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return BiologicallyDerivedProductDispenseBuilder.fromJson(json);
     } else {
@@ -1469,7 +1471,7 @@ class BiologicallyDerivedProductDispensePerformerBuilder
   factory BiologicallyDerivedProductDispensePerformerBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return BiologicallyDerivedProductDispensePerformerBuilder.fromJson(json);
     } else {

@@ -217,7 +217,7 @@ class BiologicallyDerivedProductDispense extends DomainResource {
   factory BiologicallyDerivedProductDispense.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return BiologicallyDerivedProductDispense.fromJson(json);
     } else {
@@ -867,7 +867,7 @@ class BiologicallyDerivedProductDispensePerformer extends BackboneElement {
   factory BiologicallyDerivedProductDispensePerformer.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return BiologicallyDerivedProductDispensePerformer.fromJson(json);
     } else {

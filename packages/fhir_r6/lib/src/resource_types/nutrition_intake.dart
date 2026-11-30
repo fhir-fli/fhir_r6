@@ -21,7 +21,7 @@ class NutritionIntake extends DomainResource {
   /// Primary constructor for
   /// [NutritionIntake]
 
-  const NutritionIntake({
+  NutritionIntake({
     super.id,
     super.meta,
     super.implicitRules,
@@ -51,8 +51,12 @@ class NutritionIntake extends DomainResource {
     this.derivedFrom,
     this.reason,
     this.note,
-  })  : occurrenceX = occurrenceX ?? occurrenceDateTime ?? occurrencePeriod,
-        reportedX = reportedX ?? reportedBoolean ?? reportedReference,
+  })  : occurrenceX = singleChoice<OccurrenceXNutritionIntake>(
+            'NutritionIntake.occurrence[x]',
+            [occurrenceX, occurrenceDateTime, occurrencePeriod]),
+        reportedX = singleChoice<ReportedXNutritionIntake>(
+            'NutritionIntake.reported[x]',
+            [reportedX, reportedBoolean, reportedReference]),
         super(
           resourceType: R6ResourceType.NutritionIntake,
         );
@@ -248,7 +252,7 @@ class NutritionIntake extends DomainResource {
   factory NutritionIntake.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NutritionIntake.fromJson(json);
     } else {
@@ -986,7 +990,7 @@ class NutritionIntakeNutritionItem extends BackboneElement {
   factory NutritionIntakeNutritionItem.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NutritionIntakeNutritionItem.fromJson(json);
     } else {
@@ -1257,7 +1261,7 @@ class NutritionIntakeConsumedItem extends BackboneElement {
   /// Primary constructor for
   /// [NutritionIntakeConsumedItem]
 
-  const NutritionIntakeConsumedItem({
+  NutritionIntakeConsumedItem({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -1268,7 +1272,9 @@ class NutritionIntakeConsumedItem extends BackboneElement {
     Ratio? rateRatio,
     this.totalIntake,
     super.disallowExtensions,
-  })  : rateX = rateX ?? rateQuantity ?? rateRatio,
+  })  : rateX = singleChoice<RateXNutritionIntakeConsumedItem>(
+            'NutritionIntakeConsumedItem.rate[x]',
+            [rateX, rateQuantity, rateRatio]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -1352,7 +1358,7 @@ class NutritionIntakeConsumedItem extends BackboneElement {
   factory NutritionIntakeConsumedItem.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NutritionIntakeConsumedItem.fromJson(json);
     } else {
@@ -1722,7 +1728,7 @@ class NutritionIntakeTotalIntake extends BackboneElement {
   factory NutritionIntakeTotalIntake.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NutritionIntakeTotalIntake.fromJson(json);
     } else {
@@ -2048,7 +2054,7 @@ class NutritionIntakeNotConsumedItem extends BackboneElement {
   factory NutritionIntakeNotConsumedItem.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NutritionIntakeNotConsumedItem.fromJson(json);
     } else {
@@ -2373,7 +2379,7 @@ class NutritionIntakePerformer extends BackboneElement {
   factory NutritionIntakePerformer.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NutritionIntakePerformer.fromJson(json);
     } else {

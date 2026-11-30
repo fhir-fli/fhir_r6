@@ -8,6 +8,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         SubscriptionTopicQueryCriteria,
         SubscriptionTopicRelatedQuery,
         SubscriptionTopicTrigger,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -53,9 +55,13 @@ class SubscriptionTopicBuilder extends CanonicalResourceBuilder {
     this.lastReviewDate,
     this.effectivePeriod,
     this.trigger,
-  })  : versionAlgorithmX = versionAlgorithmX ??
-            versionAlgorithmString ??
-            versionAlgorithmCoding,
+  })  : versionAlgorithmX =
+            singleChoice<VersionAlgorithmXSubscriptionTopicBuilder>(
+                'SubscriptionTopicBuilder.versionAlgorithm[x]', [
+          versionAlgorithmX,
+          versionAlgorithmString,
+          versionAlgorithmCoding
+        ]),
         super(
           objectPath: 'SubscriptionTopic',
           resourceType: R6ResourceType.SubscriptionTopic,
@@ -322,7 +328,7 @@ class SubscriptionTopicBuilder extends CanonicalResourceBuilder {
   factory SubscriptionTopicBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubscriptionTopicBuilder.fromJson(json);
     } else {
@@ -1583,10 +1589,14 @@ class SubscriptionTopicBuilder extends CanonicalResourceBuilder {
       url: url ?? this.url,
       identifier: identifier ?? this.identifier,
       version: version ?? this.version,
-      versionAlgorithmX: versionAlgorithmX ??
-          versionAlgorithmString ??
-          versionAlgorithmCoding ??
-          this.versionAlgorithmX,
+      versionAlgorithmX:
+          singleChoice<VersionAlgorithmXSubscriptionTopicBuilder>(
+                  'SubscriptionTopicBuilder.versionAlgorithm[x]', [
+                versionAlgorithmX,
+                versionAlgorithmString,
+                versionAlgorithmCoding
+              ]) ??
+              this.versionAlgorithmX,
       name: name ?? this.name,
       title: title ?? this.title,
       derivedFrom: derivedFrom ?? this.derivedFrom,
@@ -1973,7 +1983,7 @@ class SubscriptionTopicTriggerBuilder extends BackboneElementBuilder {
   factory SubscriptionTopicTriggerBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubscriptionTopicTriggerBuilder.fromJson(json);
     } else {
@@ -2755,7 +2765,7 @@ class SubscriptionTopicQueryCriteriaBuilder extends BackboneElementBuilder {
   factory SubscriptionTopicQueryCriteriaBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubscriptionTopicQueryCriteriaBuilder.fromJson(json);
     } else {
@@ -3407,7 +3417,7 @@ class SubscriptionTopicCanFilterByBuilder extends BackboneElementBuilder {
   factory SubscriptionTopicCanFilterByBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubscriptionTopicCanFilterByBuilder.fromJson(json);
     } else {
@@ -4155,7 +4165,7 @@ class SubscriptionTopicNotificationShapeBuilder extends BackboneElementBuilder {
   factory SubscriptionTopicNotificationShapeBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubscriptionTopicNotificationShapeBuilder.fromJson(json);
     } else {
@@ -4788,7 +4798,7 @@ class SubscriptionTopicRelatedQueryBuilder extends BackboneElementBuilder {
   factory SubscriptionTopicRelatedQueryBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubscriptionTopicRelatedQueryBuilder.fromJson(json);
     } else {

@@ -24,7 +24,10 @@ import 'package:fhir_r6/fhir_r6.dart'
         FhirUrl,
         FhirUuid,
         FhirXhtml,
-        InvalidTypes;
+        FhirJsonNumber,
+        InvalidTypes,
+        fhirJsonKeepsNumberText,
+        isJsonNumberText;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
 import 'package:uuid/uuid.dart';
 import 'package:xml/xml.dart';

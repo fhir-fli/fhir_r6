@@ -165,7 +165,7 @@ class BodyStructure extends DomainResource {
   factory BodyStructure.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return BodyStructure.fromJson(json);
     } else {
@@ -684,7 +684,7 @@ class BodyStructureIncludedStructure extends BackboneElement {
   factory BodyStructureIncludedStructure.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return BodyStructureIncludedStructure.fromJson(json);
     } else {
@@ -1065,7 +1065,7 @@ class BodyStructureBodyLandmarkOrientation extends BackboneElement {
   factory BodyStructureBodyLandmarkOrientation.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return BodyStructureBodyLandmarkOrientation.fromJson(json);
     } else {
@@ -1415,7 +1415,7 @@ class BodyStructureDistanceFromLandmark extends BackboneElement {
   factory BodyStructureDistanceFromLandmark.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return BodyStructureDistanceFromLandmark.fromJson(json);
     } else {

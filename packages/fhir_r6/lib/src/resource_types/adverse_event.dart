@@ -23,7 +23,7 @@ class AdverseEvent extends DomainResource {
   /// Primary constructor for
   /// [AdverseEvent]
 
-  const AdverseEvent({
+  AdverseEvent({
     super.id,
     super.meta,
     super.implicitRules,
@@ -61,8 +61,10 @@ class AdverseEvent extends DomainResource {
     this.mitigatingAction,
     this.supportingInfo,
     this.note,
-  })  : causeX = causeX ?? causeDateTime ?? causePeriod,
-        effectX = effectX ?? effectDateTime ?? effectPeriod,
+  })  : causeX = singleChoice<CauseXAdverseEvent>(
+            'AdverseEvent.cause[x]', [causeX, causeDateTime, causePeriod]),
+        effectX = singleChoice<EffectXAdverseEvent>(
+            'AdverseEvent.effect[x]', [effectX, effectDateTime, effectPeriod]),
         super(
           resourceType: R6ResourceType.AdverseEvent,
         );
@@ -304,7 +306,7 @@ class AdverseEvent extends DomainResource {
   factory AdverseEvent.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AdverseEvent.fromJson(json);
     } else {
@@ -1188,7 +1190,7 @@ class AdverseEventParticipant extends BackboneElement {
   factory AdverseEventParticipant.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AdverseEventParticipant.fromJson(json);
     } else {
@@ -1491,7 +1493,7 @@ class AdverseEventSuspectEntity extends BackboneElement {
   factory AdverseEventSuspectEntity.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AdverseEventSuspectEntity.fromJson(json);
     } else {
@@ -1800,7 +1802,7 @@ class AdverseEventCausality extends BackboneElement {
   factory AdverseEventCausality.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AdverseEventCausality.fromJson(json);
     } else {

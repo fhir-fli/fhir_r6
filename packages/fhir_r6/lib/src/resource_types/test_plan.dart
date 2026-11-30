@@ -10,7 +10,7 @@ class TestPlan extends CanonicalResource {
   /// Primary constructor for
   /// [TestPlan]
 
-  const TestPlan({
+  TestPlan({
     super.id,
     super.meta,
     super.implicitRules,
@@ -44,9 +44,12 @@ class TestPlan extends CanonicalResource {
     this.dependency,
     this.exitCriteria,
     this.testCase,
-  })  : versionAlgorithmX = versionAlgorithmX ??
-            versionAlgorithmString ??
-            versionAlgorithmCoding,
+  })  : versionAlgorithmX = singleChoice<VersionAlgorithmXTestPlan>(
+            'TestPlan.versionAlgorithm[x]', [
+          versionAlgorithmX,
+          versionAlgorithmString,
+          versionAlgorithmCoding
+        ]),
         super(
           resourceType: R6ResourceType.TestPlan,
         );
@@ -268,7 +271,7 @@ class TestPlan extends CanonicalResource {
   factory TestPlan.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestPlan.fromJson(json);
     } else {
@@ -1043,7 +1046,7 @@ class TestPlanScope extends BackboneElement {
   factory TestPlanScope.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestPlanScope.fromJson(json);
     } else {
@@ -1353,7 +1356,7 @@ class TestPlanDependency extends BackboneElement {
   factory TestPlanDependency.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestPlanDependency.fromJson(json);
     } else {
@@ -1721,7 +1724,7 @@ class TestPlanTestCase extends BackboneElement {
   factory TestPlanTestCase.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestPlanTestCase.fromJson(json);
     } else {
@@ -2178,7 +2181,7 @@ class TestPlanScope1 extends BackboneElement {
   factory TestPlanScope1.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestPlanScope1.fromJson(json);
     } else {
@@ -2488,7 +2491,7 @@ class TestPlanRequirement extends BackboneElement {
   factory TestPlanRequirement.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestPlanRequirement.fromJson(json);
     } else {
@@ -2796,7 +2799,7 @@ class TestPlanDependency1 extends BackboneElement {
   factory TestPlanDependency1.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestPlanDependency1.fromJson(json);
     } else {
@@ -3120,7 +3123,7 @@ class TestPlanTestRun extends BackboneElement {
   factory TestPlanTestRun.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestPlanTestRun.fromJson(json);
     } else {
@@ -3349,7 +3352,7 @@ class TestPlanScript extends BackboneElement {
   /// Primary constructor for
   /// [TestPlanScript]
 
-  const TestPlanScript({
+  TestPlanScript({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -3359,8 +3362,9 @@ class TestPlanScript extends BackboneElement {
     Attachment? sourceAttachment,
     Reference? sourceReference,
     super.disallowExtensions,
-  })  : sourceX =
-            sourceX ?? sourceString ?? sourceAttachment ?? sourceReference,
+  })  : sourceX = singleChoice<SourceXTestPlanScript>(
+            'TestPlanScript.source[x]',
+            [sourceX, sourceString, sourceAttachment, sourceReference]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -3433,7 +3437,7 @@ class TestPlanScript extends BackboneElement {
   factory TestPlanScript.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestPlanScript.fromJson(json);
     } else {
@@ -3691,7 +3695,7 @@ class TestPlanTestData extends BackboneElement {
   /// Primary constructor for
   /// [TestPlanTestData]
 
-  const TestPlanTestData({
+  TestPlanTestData({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -3702,7 +3706,9 @@ class TestPlanTestData extends BackboneElement {
     FhirUri? sourceUri,
     Reference? sourceReference,
     super.disallowExtensions,
-  })  : sourceX = sourceX ?? sourceString ?? sourceUri ?? sourceReference,
+  })  : sourceX = singleChoice<SourceXTestPlanTestData>(
+            'TestPlanTestData.source[x]',
+            [sourceX, sourceString, sourceUri, sourceReference]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -3780,7 +3786,7 @@ class TestPlanTestData extends BackboneElement {
   factory TestPlanTestData.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestPlanTestData.fromJson(json);
     } else {
@@ -4143,7 +4149,7 @@ class TestPlanAssertion extends BackboneElement {
   factory TestPlanAssertion.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestPlanAssertion.fromJson(json);
     } else {

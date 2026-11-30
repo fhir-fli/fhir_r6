@@ -191,7 +191,7 @@ class ImmunizationEvaluation extends DomainResource {
   factory ImmunizationEvaluation.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImmunizationEvaluation.fromJson(json);
     } else {

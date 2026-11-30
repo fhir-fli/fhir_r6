@@ -174,7 +174,7 @@ class DeviceAlert extends DomainResource {
   factory DeviceAlert.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceAlert.fromJson(json);
     } else {
@@ -727,7 +727,7 @@ class DeviceAlertCondition extends BackboneElement {
   factory DeviceAlertCondition.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceAlertCondition.fromJson(json);
     } else {
@@ -1115,7 +1115,7 @@ class DeviceAlertSignal extends BackboneElement {
   factory DeviceAlertSignal.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceAlertSignal.fromJson(json);
     } else {

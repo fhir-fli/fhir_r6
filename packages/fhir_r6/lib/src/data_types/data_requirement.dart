@@ -22,7 +22,7 @@ class DataRequirement extends DataType
   /// Primary constructor for
   /// [DataRequirement]
 
-  const DataRequirement({
+  DataRequirement({
     super.id,
     super.extension_,
     required this.type,
@@ -37,7 +37,9 @@ class DataRequirement extends DataType
     this.limit,
     this.sort,
     super.disallowExtensions,
-  }) : subjectX = subjectX ?? subjectCodeableConcept ?? subjectReference;
+  }) : subjectX = singleChoice<SubjectXDataRequirement>(
+            'DataRequirement.subject[x]',
+            [subjectX, subjectCodeableConcept, subjectReference]);
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
   factory DataRequirement.fromJson(
@@ -144,7 +146,7 @@ class DataRequirement extends DataType
   factory DataRequirement.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DataRequirement.fromJson(json);
     } else {
@@ -619,7 +621,7 @@ class DataRequirementCodeFilter extends Element {
   factory DataRequirementCodeFilter.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DataRequirementCodeFilter.fromJson(json);
     } else {
@@ -888,7 +890,7 @@ class DataRequirementDateFilter extends Element {
   /// Primary constructor for
   /// [DataRequirementDateFilter]
 
-  const DataRequirementDateFilter({
+  DataRequirementDateFilter({
     super.id,
     super.extension_,
     this.path,
@@ -898,7 +900,9 @@ class DataRequirementDateFilter extends Element {
     Period? valuePeriod,
     FhirDuration? valueDuration,
     super.disallowExtensions,
-  }) : valueX = valueX ?? valueDateTime ?? valuePeriod ?? valueDuration;
+  }) : valueX = singleChoice<ValueXDataRequirementDateFilter>(
+            'DataRequirementDateFilter.value[x]',
+            [valueX, valueDateTime, valuePeriod, valueDuration]);
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
   factory DataRequirementDateFilter.fromJson(
@@ -968,7 +972,7 @@ class DataRequirementDateFilter extends Element {
   factory DataRequirementDateFilter.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DataRequirementDateFilter.fromJson(json);
     } else {
@@ -1246,7 +1250,7 @@ class DataRequirementValueFilter extends Element {
   /// Primary constructor for
   /// [DataRequirementValueFilter]
 
-  const DataRequirementValueFilter({
+  DataRequirementValueFilter({
     super.id,
     super.extension_,
     this.path,
@@ -1257,7 +1261,9 @@ class DataRequirementValueFilter extends Element {
     Period? valuePeriod,
     FhirDuration? valueDuration,
     super.disallowExtensions,
-  }) : valueX = valueX ?? valueDateTime ?? valuePeriod ?? valueDuration;
+  }) : valueX = singleChoice<ValueXDataRequirementValueFilter>(
+            'DataRequirementValueFilter.value[x]',
+            [valueX, valueDateTime, valuePeriod, valueDuration]);
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
   factory DataRequirementValueFilter.fromJson(
@@ -1332,7 +1338,7 @@ class DataRequirementValueFilter extends Element {
   factory DataRequirementValueFilter.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DataRequirementValueFilter.fromJson(json);
     } else {
@@ -1690,7 +1696,7 @@ class DataRequirementSort extends Element {
   factory DataRequirementSort.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DataRequirementSort.fromJson(json);
     } else {

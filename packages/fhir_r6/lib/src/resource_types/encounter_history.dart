@@ -195,7 +195,7 @@ class EncounterHistory extends DomainResource {
   factory EncounterHistory.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EncounterHistory.fromJson(json);
     } else {
@@ -796,7 +796,7 @@ class EncounterHistoryLocation extends BackboneElement {
   factory EncounterHistoryLocation.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EncounterHistoryLocation.fromJson(json);
     } else {

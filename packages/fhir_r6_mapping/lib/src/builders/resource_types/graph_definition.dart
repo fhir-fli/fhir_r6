@@ -6,6 +6,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         GraphDefinitionLink,
         GraphDefinitionNode,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -51,9 +53,13 @@ class GraphDefinitionBuilder extends CanonicalResourceBuilder {
     this.start,
     this.node,
     this.link,
-  })  : versionAlgorithmX = versionAlgorithmX ??
-            versionAlgorithmString ??
-            versionAlgorithmCoding,
+  })  : versionAlgorithmX =
+            singleChoice<VersionAlgorithmXGraphDefinitionBuilder>(
+                'GraphDefinitionBuilder.versionAlgorithm[x]', [
+          versionAlgorithmX,
+          versionAlgorithmString,
+          versionAlgorithmCoding
+        ]),
         super(
           objectPath: 'GraphDefinition',
           resourceType: R6ResourceType.GraphDefinition,
@@ -312,7 +318,7 @@ class GraphDefinitionBuilder extends CanonicalResourceBuilder {
   factory GraphDefinitionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return GraphDefinitionBuilder.fromJson(json);
     } else {
@@ -1466,9 +1472,12 @@ class GraphDefinitionBuilder extends CanonicalResourceBuilder {
       url: url ?? this.url,
       identifier: identifier ?? this.identifier,
       version: version ?? this.version,
-      versionAlgorithmX: versionAlgorithmX ??
-          versionAlgorithmString ??
-          versionAlgorithmCoding ??
+      versionAlgorithmX: singleChoice<VersionAlgorithmXGraphDefinitionBuilder>(
+              'GraphDefinitionBuilder.versionAlgorithm[x]', [
+            versionAlgorithmX,
+            versionAlgorithmString,
+            versionAlgorithmCoding
+          ]) ??
           this.versionAlgorithmX,
       name: name ?? this.name,
       title: title ?? this.title,
@@ -1800,7 +1809,7 @@ class GraphDefinitionNodeBuilder extends BackboneElementBuilder {
   factory GraphDefinitionNodeBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return GraphDefinitionNodeBuilder.fromJson(json);
     } else {
@@ -2417,7 +2426,7 @@ class GraphDefinitionLinkBuilder extends BackboneElementBuilder {
   factory GraphDefinitionLinkBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return GraphDefinitionLinkBuilder.fromJson(json);
     } else {
@@ -3227,7 +3236,7 @@ class GraphDefinitionCompartmentBuilder extends BackboneElementBuilder {
   factory GraphDefinitionCompartmentBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return GraphDefinitionCompartmentBuilder.fromJson(json);
     } else {

@@ -4,6 +4,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         HealthcareService,
         HealthcareServiceEligibility,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -360,7 +362,7 @@ class HealthcareServiceBuilder extends DomainResourceBuilder {
   factory HealthcareServiceBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return HealthcareServiceBuilder.fromJson(json);
     } else {
@@ -1846,12 +1848,15 @@ class HealthcareServiceEligibilityBuilder extends BackboneElementBuilder {
     this.comment,
     this.period,
     super.disallowExtensions,
-  })  : valueX = valueX ??
-            valueCodeableConcept ??
-            valueBoolean ??
-            valueQuantity ??
-            valueRange ??
-            valueReference,
+  })  : valueX = singleChoice<ValueXHealthcareServiceEligibilityBuilder>(
+            'HealthcareServiceEligibilityBuilder.value[x]', [
+          valueX,
+          valueCodeableConcept,
+          valueBoolean,
+          valueQuantity,
+          valueRange,
+          valueReference
+        ]),
         super(
           objectPath: 'HealthcareService.eligibility',
         );
@@ -1956,7 +1961,7 @@ class HealthcareServiceEligibilityBuilder extends BackboneElementBuilder {
   factory HealthcareServiceEligibilityBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return HealthcareServiceEligibilityBuilder.fromJson(json);
     } else {
@@ -2473,12 +2478,15 @@ class HealthcareServiceEligibilityBuilder extends BackboneElementBuilder {
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       code: code ?? this.code,
-      valueX: valueX ??
-          valueCodeableConcept ??
-          valueBoolean ??
-          valueQuantity ??
-          valueRange ??
-          valueReference ??
+      valueX: singleChoice<ValueXHealthcareServiceEligibilityBuilder>(
+              'HealthcareServiceEligibilityBuilder.value[x]', [
+            valueX,
+            valueCodeableConcept,
+            valueBoolean,
+            valueQuantity,
+            valueRange,
+            valueReference
+          ]) ??
           this.valueX,
       comment: comment ?? this.comment,
       period: period ?? this.period,

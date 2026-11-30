@@ -5,6 +5,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         ResearchSubject,
         ResearchSubjectSubjectMilestone,
         ResearchSubjectSubjectState,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -224,7 +226,7 @@ class ResearchSubjectBuilder extends DomainResourceBuilder {
   factory ResearchSubjectBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ResearchSubjectBuilder.fromJson(json);
     } else {
@@ -1206,7 +1208,7 @@ class ResearchSubjectSubjectStateBuilder extends BackboneElementBuilder {
   factory ResearchSubjectSubjectStateBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ResearchSubjectSubjectStateBuilder.fromJson(json);
     } else {
@@ -1755,7 +1757,7 @@ class ResearchSubjectSubjectMilestoneBuilder extends BackboneElementBuilder {
   factory ResearchSubjectSubjectMilestoneBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ResearchSubjectSubjectMilestoneBuilder.fromJson(json);
     } else {

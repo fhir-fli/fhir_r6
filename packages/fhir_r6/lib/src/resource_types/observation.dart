@@ -11,7 +11,7 @@ class Observation extends DomainResource {
   /// Primary constructor for
   /// [Observation]
 
-  const Observation({
+  Observation({
     super.id,
     super.meta,
     super.implicitRules,
@@ -67,27 +67,33 @@ class Observation extends DomainResource {
     this.hasMember,
     this.derivedFrom,
     this.component,
-  })  : instantiatesX =
-            instantiatesX ?? instantiatesCanonical ?? instantiatesReference,
-        effectiveX = effectiveX ??
-            effectiveDateTime ??
-            effectivePeriod ??
-            effectiveTiming ??
-            effectiveInstant,
-        valueX = valueX ??
-            valueQuantity ??
-            valueCodeableConcept ??
-            valueString ??
-            valueBoolean ??
-            valueInteger ??
-            valueRange ??
-            valueRatio ??
-            valueSampledData ??
-            valueTime ??
-            valueDateTime ??
-            valuePeriod ??
-            valueAttachment ??
-            valueReference,
+  })  : instantiatesX = singleChoice<InstantiatesXObservation>(
+            'Observation.instantiates[x]',
+            [instantiatesX, instantiatesCanonical, instantiatesReference]),
+        effectiveX =
+            singleChoice<EffectiveXObservation>('Observation.effective[x]', [
+          effectiveX,
+          effectiveDateTime,
+          effectivePeriod,
+          effectiveTiming,
+          effectiveInstant
+        ]),
+        valueX = singleChoice<ValueXObservation>('Observation.value[x]', [
+          valueX,
+          valueQuantity,
+          valueCodeableConcept,
+          valueString,
+          valueBoolean,
+          valueInteger,
+          valueRange,
+          valueRatio,
+          valueSampledData,
+          valueTime,
+          valueDateTime,
+          valuePeriod,
+          valueAttachment,
+          valueReference
+        ]),
         super(
           resourceType: R6ResourceType.Observation,
         );
@@ -361,7 +367,7 @@ class Observation extends DomainResource {
   factory Observation.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Observation.fromJson(json);
     } else {
@@ -1441,7 +1447,7 @@ class ObservationTriggeredBy extends BackboneElement {
   factory ObservationTriggeredBy.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ObservationTriggeredBy.fromJson(json);
     } else {
@@ -1796,7 +1802,7 @@ class ObservationReferenceRange extends BackboneElement {
   factory ObservationReferenceRange.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ObservationReferenceRange.fromJson(json);
     } else {
@@ -2138,7 +2144,7 @@ class ObservationComponent extends BackboneElement {
   /// Primary constructor for
   /// [ObservationComponent]
 
-  const ObservationComponent({
+  ObservationComponent({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -2161,20 +2167,23 @@ class ObservationComponent extends BackboneElement {
     this.interpretation,
     this.referenceRange,
     super.disallowExtensions,
-  })  : valueX = valueX ??
-            valueQuantity ??
-            valueCodeableConcept ??
-            valueString ??
-            valueBoolean ??
-            valueInteger ??
-            valueRange ??
-            valueRatio ??
-            valueSampledData ??
-            valueTime ??
-            valueDateTime ??
-            valuePeriod ??
-            valueAttachment ??
-            valueReference,
+  })  : valueX = singleChoice<ValueXObservationComponent>(
+            'ObservationComponent.value[x]', [
+          valueX,
+          valueQuantity,
+          valueCodeableConcept,
+          valueString,
+          valueBoolean,
+          valueInteger,
+          valueRange,
+          valueRatio,
+          valueSampledData,
+          valueTime,
+          valueDateTime,
+          valuePeriod,
+          valueAttachment,
+          valueReference
+        ]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -2276,7 +2285,7 @@ class ObservationComponent extends BackboneElement {
   factory ObservationComponent.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ObservationComponent.fromJson(json);
     } else {

@@ -10,6 +10,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         RequestOrchestrationOutput,
         RequestOrchestrationParticipant,
         RequestOrchestrationRelatedAction,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -298,7 +300,7 @@ class RequestOrchestrationBuilder extends DomainResourceBuilder {
   factory RequestOrchestrationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return RequestOrchestrationBuilder.fromJson(json);
     } else {
@@ -1611,14 +1613,20 @@ class RequestOrchestrationActionBuilder extends BackboneElementBuilder {
     this.dynamicValue,
     this.action,
     super.disallowExtensions,
-  })  : timingX = timingX ??
-            timingDateTime ??
-            timingAge ??
-            timingPeriod ??
-            timingDuration ??
-            timingRange ??
-            timingTiming,
-        definitionX = definitionX ?? definitionCanonical ?? definitionUri,
+  })  : timingX = singleChoice<TimingXRequestOrchestrationActionBuilder>(
+            'RequestOrchestrationActionBuilder.timing[x]', [
+          timingX,
+          timingDateTime,
+          timingAge,
+          timingPeriod,
+          timingDuration,
+          timingRange,
+          timingTiming
+        ]),
+        definitionX =
+            singleChoice<DefinitionXRequestOrchestrationActionBuilder>(
+                'RequestOrchestrationActionBuilder.definition[x]',
+                [definitionX, definitionCanonical, definitionUri]),
         super(
           objectPath: 'RequestOrchestration.action',
         );
@@ -1910,7 +1918,7 @@ class RequestOrchestrationActionBuilder extends BackboneElementBuilder {
   factory RequestOrchestrationActionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return RequestOrchestrationActionBuilder.fromJson(json);
     } else {
@@ -3378,13 +3386,16 @@ class RequestOrchestrationActionBuilder extends BackboneElementBuilder {
       input: input ?? this.input,
       output: output ?? this.output,
       relatedAction: relatedAction ?? this.relatedAction,
-      timingX: timingX ??
-          timingDateTime ??
-          timingAge ??
-          timingPeriod ??
-          timingDuration ??
-          timingRange ??
-          timingTiming ??
+      timingX: singleChoice<TimingXRequestOrchestrationActionBuilder>(
+              'RequestOrchestrationActionBuilder.timing[x]', [
+            timingX,
+            timingDateTime,
+            timingAge,
+            timingPeriod,
+            timingDuration,
+            timingRange,
+            timingTiming
+          ]) ??
           this.timingX,
       location: location ?? this.location,
       participant: participant ?? this.participant,
@@ -3395,9 +3406,9 @@ class RequestOrchestrationActionBuilder extends BackboneElementBuilder {
       precheckBehavior: precheckBehavior ?? this.precheckBehavior,
       cardinalityBehavior: cardinalityBehavior ?? this.cardinalityBehavior,
       resource: resource ?? this.resource,
-      definitionX: definitionX ??
-          definitionCanonical ??
-          definitionUri ??
+      definitionX: singleChoice<DefinitionXRequestOrchestrationActionBuilder>(
+              'RequestOrchestrationActionBuilder.definition[x]',
+              [definitionX, definitionCanonical, definitionUri]) ??
           this.definitionX,
       transform: transform ?? this.transform,
       dynamicValue: dynamicValue ?? this.dynamicValue,
@@ -3714,7 +3725,7 @@ class RequestOrchestrationConditionBuilder extends BackboneElementBuilder {
   factory RequestOrchestrationConditionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return RequestOrchestrationConditionBuilder.fromJson(json);
     } else {
@@ -4181,7 +4192,7 @@ class RequestOrchestrationInputBuilder extends BackboneElementBuilder {
   factory RequestOrchestrationInputBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return RequestOrchestrationInputBuilder.fromJson(json);
     } else {
@@ -4693,7 +4704,7 @@ class RequestOrchestrationOutputBuilder extends BackboneElementBuilder {
   factory RequestOrchestrationOutputBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return RequestOrchestrationOutputBuilder.fromJson(json);
     } else {
@@ -5117,7 +5128,9 @@ class RequestOrchestrationRelatedActionBuilder extends BackboneElementBuilder {
     FhirDurationBuilder? offsetDuration,
     RangeBuilder? offsetRange,
     super.disallowExtensions,
-  })  : offsetX = offsetX ?? offsetDuration ?? offsetRange,
+  })  : offsetX = singleChoice<OffsetXRequestOrchestrationRelatedActionBuilder>(
+            'RequestOrchestrationRelatedActionBuilder.offset[x]',
+            [offsetX, offsetDuration, offsetRange]),
         super(
           objectPath: 'RequestOrchestration.action.relatedAction',
         );
@@ -5222,7 +5235,7 @@ class RequestOrchestrationRelatedActionBuilder extends BackboneElementBuilder {
   factory RequestOrchestrationRelatedActionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return RequestOrchestrationRelatedActionBuilder.fromJson(json);
     } else {
@@ -5672,7 +5685,10 @@ class RequestOrchestrationRelatedActionBuilder extends BackboneElementBuilder {
       targetId: targetId ?? this.targetId,
       relationship: relationship ?? this.relationship,
       endRelationship: endRelationship ?? this.endRelationship,
-      offsetX: offsetX ?? offsetDuration ?? offsetRange ?? this.offsetX,
+      offsetX: singleChoice<OffsetXRequestOrchestrationRelatedActionBuilder>(
+              'RequestOrchestrationRelatedActionBuilder.offset[x]',
+              [offsetX, offsetDuration, offsetRange]) ??
+          this.offsetX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
     if (userData != null) {
@@ -5764,7 +5780,9 @@ class RequestOrchestrationParticipantBuilder extends BackboneElementBuilder {
     FhirCanonicalBuilder? actorCanonical,
     ReferenceBuilder? actorReference,
     super.disallowExtensions,
-  })  : actorX = actorX ?? actorCanonical ?? actorReference,
+  })  : actorX = singleChoice<ActorXRequestOrchestrationParticipantBuilder>(
+            'RequestOrchestrationParticipantBuilder.actor[x]',
+            [actorX, actorCanonical, actorReference]),
         super(
           objectPath: 'RequestOrchestration.action.participant',
         );
@@ -5878,7 +5896,7 @@ class RequestOrchestrationParticipantBuilder extends BackboneElementBuilder {
   factory RequestOrchestrationParticipantBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return RequestOrchestrationParticipantBuilder.fromJson(json);
     } else {
@@ -6367,7 +6385,10 @@ class RequestOrchestrationParticipantBuilder extends BackboneElementBuilder {
       typeReference: typeReference ?? this.typeReference,
       role: role ?? this.role,
       function_: function_ ?? this.function_,
-      actorX: actorX ?? actorCanonical ?? actorReference ?? this.actorX,
+      actorX: singleChoice<ActorXRequestOrchestrationParticipantBuilder>(
+              'RequestOrchestrationParticipantBuilder.actor[x]',
+              [actorX, actorCanonical, actorReference]) ??
+          this.actorX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
     if (userData != null) {
@@ -6555,7 +6576,7 @@ class RequestOrchestrationDynamicValueBuilder extends BackboneElementBuilder {
   factory RequestOrchestrationDynamicValueBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return RequestOrchestrationDynamicValueBuilder.fromJson(json);
     } else {

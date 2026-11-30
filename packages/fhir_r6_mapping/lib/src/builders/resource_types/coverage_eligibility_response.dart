@@ -8,6 +8,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         CoverageEligibilityResponseInsurance,
         CoverageEligibilityResponseItem,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -47,7 +49,9 @@ class CoverageEligibilityResponseBuilder extends DomainResourceBuilder {
     this.preAuthRef,
     this.form,
     this.error,
-  })  : servicedX = servicedX ?? servicedDate ?? servicedPeriod,
+  })  : servicedX = singleChoice<ServicedXCoverageEligibilityResponseBuilder>(
+            'CoverageEligibilityResponseBuilder.serviced[x]',
+            [servicedX, servicedDate, servicedPeriod]),
         super(
           objectPath: 'CoverageEligibilityResponse',
           resourceType: R6ResourceType.CoverageEligibilityResponse,
@@ -280,7 +284,7 @@ class CoverageEligibilityResponseBuilder extends DomainResourceBuilder {
   factory CoverageEligibilityResponseBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CoverageEligibilityResponseBuilder.fromJson(json);
     } else {
@@ -1306,7 +1310,10 @@ class CoverageEligibilityResponseBuilder extends DomainResourceBuilder {
       purpose: purpose ?? this.purpose,
       patient: patient ?? this.patient,
       event: event ?? this.event,
-      servicedX: servicedX ?? servicedDate ?? servicedPeriod ?? this.servicedX,
+      servicedX: singleChoice<ServicedXCoverageEligibilityResponseBuilder>(
+              'CoverageEligibilityResponseBuilder.serviced[x]',
+              [servicedX, servicedDate, servicedPeriod]) ??
+          this.servicedX,
       created: created ?? this.created,
       requestor: requestor ?? this.requestor,
       request: request ?? this.request,
@@ -1506,7 +1513,9 @@ class CoverageEligibilityResponseEventBuilder extends BackboneElementBuilder {
     FhirDateTimeBuilder? whenDateTime,
     PeriodBuilder? whenPeriod,
     super.disallowExtensions,
-  })  : whenX = whenX ?? whenDateTime ?? whenPeriod,
+  })  : whenX = singleChoice<WhenXCoverageEligibilityResponseEventBuilder>(
+            'CoverageEligibilityResponseEventBuilder.when[x]',
+            [whenX, whenDateTime, whenPeriod]),
         super(
           objectPath: 'CoverageEligibilityResponse.event',
         );
@@ -1599,7 +1608,7 @@ class CoverageEligibilityResponseEventBuilder extends BackboneElementBuilder {
   factory CoverageEligibilityResponseEventBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CoverageEligibilityResponseEventBuilder.fromJson(json);
     } else {
@@ -1951,7 +1960,10 @@ class CoverageEligibilityResponseEventBuilder extends BackboneElementBuilder {
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       type: type ?? this.type,
-      whenX: whenX ?? whenDateTime ?? whenPeriod ?? this.whenX,
+      whenX: singleChoice<WhenXCoverageEligibilityResponseEventBuilder>(
+              'CoverageEligibilityResponseEventBuilder.when[x]',
+              [whenX, whenDateTime, whenPeriod]) ??
+          this.whenX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
     if (userData != null) {
@@ -2133,7 +2145,7 @@ class CoverageEligibilityResponseInsuranceBuilder
   factory CoverageEligibilityResponseInsuranceBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CoverageEligibilityResponseInsuranceBuilder.fromJson(json);
     } else {
@@ -2768,7 +2780,7 @@ class CoverageEligibilityResponseItemBuilder extends BackboneElementBuilder {
   factory CoverageEligibilityResponseItemBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CoverageEligibilityResponseItemBuilder.fromJson(json);
     } else {
@@ -3627,8 +3639,12 @@ class CoverageEligibilityResponseBenefitBuilder extends BackboneElementBuilder {
     MoneyBuilder? usedMoney,
     super.disallowExtensions,
   })  : allowedX =
-            allowedX ?? allowedUnsignedInt ?? allowedString ?? allowedMoney,
-        usedX = usedX ?? usedUnsignedInt ?? usedString ?? usedMoney,
+            singleChoice<AllowedXCoverageEligibilityResponseBenefitBuilder>(
+                'CoverageEligibilityResponseBenefitBuilder.allowed[x]',
+                [allowedX, allowedUnsignedInt, allowedString, allowedMoney]),
+        usedX = singleChoice<UsedXCoverageEligibilityResponseBenefitBuilder>(
+            'CoverageEligibilityResponseBenefitBuilder.used[x]',
+            [usedX, usedUnsignedInt, usedString, usedMoney]),
         super(
           objectPath: 'CoverageEligibilityResponse.insurance.item.benefit',
         );
@@ -3731,7 +3747,7 @@ class CoverageEligibilityResponseBenefitBuilder extends BackboneElementBuilder {
   factory CoverageEligibilityResponseBenefitBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CoverageEligibilityResponseBenefitBuilder.fromJson(json);
     } else {
@@ -4236,12 +4252,14 @@ class CoverageEligibilityResponseBenefitBuilder extends BackboneElementBuilder {
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       type: type ?? this.type,
-      allowedX: allowedX ??
-          allowedUnsignedInt ??
-          allowedString ??
-          allowedMoney ??
+      allowedX: singleChoice<AllowedXCoverageEligibilityResponseBenefitBuilder>(
+              'CoverageEligibilityResponseBenefitBuilder.allowed[x]',
+              [allowedX, allowedUnsignedInt, allowedString, allowedMoney]) ??
           this.allowedX,
-      usedX: usedX ?? usedUnsignedInt ?? usedString ?? usedMoney ?? this.usedX,
+      usedX: singleChoice<UsedXCoverageEligibilityResponseBenefitBuilder>(
+              'CoverageEligibilityResponseBenefitBuilder.used[x]',
+              [usedX, usedUnsignedInt, usedString, usedMoney]) ??
+          this.usedX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
     if (userData != null) {
@@ -4409,7 +4427,7 @@ class CoverageEligibilityResponseErrorBuilder extends BackboneElementBuilder {
   factory CoverageEligibilityResponseErrorBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CoverageEligibilityResponseErrorBuilder.fromJson(json);
     } else {

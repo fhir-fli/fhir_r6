@@ -213,7 +213,7 @@ class PackagedProductDefinition extends DomainResource {
   factory PackagedProductDefinition.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PackagedProductDefinition.fromJson(json);
     } else {
@@ -870,7 +870,7 @@ class PackagedProductDefinitionLegalStatusOfSupply extends BackboneElement {
   factory PackagedProductDefinitionLegalStatusOfSupply.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PackagedProductDefinitionLegalStatusOfSupply.fromJson(json);
     } else {
@@ -1250,7 +1250,7 @@ class PackagedProductDefinitionPackaging extends BackboneElement {
   factory PackagedProductDefinitionPackaging.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PackagedProductDefinitionPackaging.fromJson(json);
     } else {
@@ -1663,7 +1663,7 @@ class PackagedProductDefinitionProperty extends BackboneElement {
   /// Primary constructor for
   /// [PackagedProductDefinitionProperty]
 
-  const PackagedProductDefinitionProperty({
+  PackagedProductDefinitionProperty({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -1675,12 +1675,15 @@ class PackagedProductDefinitionProperty extends BackboneElement {
     FhirBoolean? valueBoolean,
     Attachment? valueAttachment,
     super.disallowExtensions,
-  })  : valueX = valueX ??
-            valueCodeableConcept ??
-            valueQuantity ??
-            valueDate ??
-            valueBoolean ??
-            valueAttachment,
+  })  : valueX = singleChoice<ValueXPackagedProductDefinitionProperty>(
+            'PackagedProductDefinitionProperty.value[x]', [
+          valueX,
+          valueCodeableConcept,
+          valueQuantity,
+          valueDate,
+          valueBoolean,
+          valueAttachment
+        ]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -1756,7 +1759,7 @@ class PackagedProductDefinitionProperty extends BackboneElement {
   factory PackagedProductDefinitionProperty.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PackagedProductDefinitionProperty.fromJson(json);
     } else {
@@ -2101,7 +2104,7 @@ class PackagedProductDefinitionContainedItem extends BackboneElement {
   factory PackagedProductDefinitionContainedItem.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PackagedProductDefinitionContainedItem.fromJson(json);
     } else {

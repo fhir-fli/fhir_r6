@@ -252,7 +252,7 @@ class Communication extends DomainResource {
   factory Communication.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Communication.fromJson(json);
     } else {
@@ -982,7 +982,7 @@ class CommunicationPayload extends BackboneElement {
   factory CommunicationPayload.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CommunicationPayload.fromJson(json);
     } else {

@@ -5,6 +5,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         InventoryReportInventoryListing,
         InventoryReportItem,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -219,7 +221,7 @@ class InventoryReportBuilder extends DomainResourceBuilder {
   factory InventoryReportBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return InventoryReportBuilder.fromJson(json);
     } else {
@@ -1193,7 +1195,7 @@ class InventoryReportInventoryListingBuilder extends BackboneElementBuilder {
   factory InventoryReportInventoryListingBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return InventoryReportInventoryListingBuilder.fromJson(json);
     } else {
@@ -1732,7 +1734,7 @@ class InventoryReportItemBuilder extends BackboneElementBuilder {
   factory InventoryReportItemBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return InventoryReportItemBuilder.fromJson(json);
     } else {

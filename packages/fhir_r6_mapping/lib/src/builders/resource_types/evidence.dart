@@ -11,6 +11,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         EvidenceStatistic,
         EvidenceVariableDefinition,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -69,9 +71,12 @@ class EvidenceBuilder extends MetadataResourceBuilder {
     this.studyDesign,
     this.statistic,
     this.certainty,
-  })  : versionAlgorithmX = versionAlgorithmX ??
-            versionAlgorithmString ??
-            versionAlgorithmCoding,
+  })  : versionAlgorithmX = singleChoice<VersionAlgorithmXEvidenceBuilder>(
+            'EvidenceBuilder.versionAlgorithm[x]', [
+          versionAlgorithmX,
+          versionAlgorithmString,
+          versionAlgorithmCoding
+        ]),
         super(
           objectPath: 'Evidence',
           resourceType: R6ResourceType.Evidence,
@@ -437,7 +442,7 @@ class EvidenceBuilder extends MetadataResourceBuilder {
   factory EvidenceBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EvidenceBuilder.fromJson(json);
     } else {
@@ -1999,9 +2004,12 @@ class EvidenceBuilder extends MetadataResourceBuilder {
       url: url ?? this.url,
       identifier: identifier ?? this.identifier,
       version: version ?? this.version,
-      versionAlgorithmX: versionAlgorithmX ??
-          versionAlgorithmString ??
-          versionAlgorithmCoding ??
+      versionAlgorithmX: singleChoice<VersionAlgorithmXEvidenceBuilder>(
+              'EvidenceBuilder.versionAlgorithm[x]', [
+            versionAlgorithmX,
+            versionAlgorithmString,
+            versionAlgorithmCoding
+          ]) ??
           this.versionAlgorithmX,
       name: name ?? this.name,
       title: title ?? this.title,
@@ -2320,12 +2328,15 @@ class EvidenceRelatesToBuilder extends BackboneElementBuilder {
     ReferenceBuilder? targetReference,
     FhirMarkdownBuilder? targetMarkdown,
     super.disallowExtensions,
-  })  : targetX = targetX ??
-            targetUri ??
-            targetAttachment ??
-            targetCanonical ??
-            targetReference ??
-            targetMarkdown,
+  })  : targetX = singleChoice<TargetXEvidenceRelatesToBuilder>(
+            'EvidenceRelatesToBuilder.target[x]', [
+          targetX,
+          targetUri,
+          targetAttachment,
+          targetCanonical,
+          targetReference,
+          targetMarkdown
+        ]),
         super(
           objectPath: 'Evidence.relatesTo',
         );
@@ -2419,7 +2430,7 @@ class EvidenceRelatesToBuilder extends BackboneElementBuilder {
   factory EvidenceRelatesToBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EvidenceRelatesToBuilder.fromJson(json);
     } else {
@@ -2873,12 +2884,15 @@ class EvidenceRelatesToBuilder extends BackboneElementBuilder {
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       type: type ?? this.type,
-      targetX: targetX ??
-          targetUri ??
-          targetAttachment ??
-          targetCanonical ??
-          targetReference ??
-          targetMarkdown ??
+      targetX: singleChoice<TargetXEvidenceRelatesToBuilder>(
+              'EvidenceRelatesToBuilder.target[x]', [
+            targetX,
+            targetUri,
+            targetAttachment,
+            targetCanonical,
+            targetReference,
+            targetMarkdown
+          ]) ??
           this.targetX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
@@ -3088,7 +3102,7 @@ class EvidenceVariableDefinitionBuilder extends BackboneElementBuilder {
   factory EvidenceVariableDefinitionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EvidenceVariableDefinitionBuilder.fromJson(json);
     } else {
@@ -3850,7 +3864,7 @@ class EvidenceStatisticBuilder extends BackboneElementBuilder {
   factory EvidenceStatisticBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EvidenceStatisticBuilder.fromJson(json);
     } else {
@@ -4660,7 +4674,7 @@ class EvidenceSampleSizeBuilder extends BackboneElementBuilder {
   factory EvidenceSampleSizeBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EvidenceSampleSizeBuilder.fromJson(json);
     } else {
@@ -5319,7 +5333,7 @@ class EvidenceAttributeEstimateBuilder extends BackboneElementBuilder {
   factory EvidenceAttributeEstimateBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EvidenceAttributeEstimateBuilder.fromJson(json);
     } else {
@@ -5897,7 +5911,9 @@ class EvidenceModelCharacteristicBuilder extends BackboneElementBuilder {
     this.variable,
     this.attribute,
     super.disallowExtensions,
-  })  : valueX = valueX ?? valueQuantity ?? valueRange ?? valueCodeableConcept,
+  })  : valueX = singleChoice<ValueXEvidenceModelCharacteristicBuilder>(
+            'EvidenceModelCharacteristicBuilder.value[x]',
+            [valueX, valueQuantity, valueRange, valueCodeableConcept]),
         super(
           objectPath: 'Evidence.statistic.modelCharacteristic',
         );
@@ -6022,7 +6038,7 @@ class EvidenceModelCharacteristicBuilder extends BackboneElementBuilder {
   factory EvidenceModelCharacteristicBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EvidenceModelCharacteristicBuilder.fromJson(json);
     } else {
@@ -6549,10 +6565,9 @@ class EvidenceModelCharacteristicBuilder extends BackboneElementBuilder {
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       code: code ?? this.code,
-      valueX: valueX ??
-          valueQuantity ??
-          valueRange ??
-          valueCodeableConcept ??
+      valueX: singleChoice<ValueXEvidenceModelCharacteristicBuilder>(
+              'EvidenceModelCharacteristicBuilder.value[x]',
+              [valueX, valueQuantity, valueRange, valueCodeableConcept]) ??
           this.valueX,
       intended: intended ?? this.intended,
       applied: applied ?? this.applied,
@@ -6777,7 +6792,7 @@ class EvidenceModelCharacteristicVariableBuilder
   factory EvidenceModelCharacteristicVariableBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EvidenceModelCharacteristicVariableBuilder.fromJson(json);
     } else {
@@ -7399,7 +7414,7 @@ class EvidenceCertaintyBuilder extends BackboneElementBuilder {
   factory EvidenceCertaintyBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EvidenceCertaintyBuilder.fromJson(json);
     } else {

@@ -6,6 +6,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         AdverseEventParticipant,
         AdverseEventSuspectEntity,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -68,8 +70,12 @@ class AdverseEventBuilder extends DomainResourceBuilder {
     this.mitigatingAction,
     this.supportingInfo,
     this.note,
-  })  : causeX = causeX ?? causeDateTime ?? causePeriod,
-        effectX = effectX ?? effectDateTime ?? effectPeriod,
+  })  : causeX = singleChoice<CauseXAdverseEventBuilder>(
+            'AdverseEventBuilder.cause[x]',
+            [causeX, causeDateTime, causePeriod]),
+        effectX = singleChoice<EffectXAdverseEventBuilder>(
+            'AdverseEventBuilder.effect[x]',
+            [effectX, effectDateTime, effectPeriod]),
         super(
           objectPath: 'AdverseEvent',
           resourceType: R6ResourceType.AdverseEvent,
@@ -384,7 +390,7 @@ class AdverseEventBuilder extends DomainResourceBuilder {
   factory AdverseEventBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AdverseEventBuilder.fromJson(json);
     } else {
@@ -1747,8 +1753,14 @@ class AdverseEventBuilder extends DomainResourceBuilder {
       code: code ?? this.code,
       subject: subject ?? this.subject,
       encounter: encounter ?? this.encounter,
-      causeX: causeX ?? causeDateTime ?? causePeriod ?? this.causeX,
-      effectX: effectX ?? effectDateTime ?? effectPeriod ?? this.effectX,
+      causeX: singleChoice<CauseXAdverseEventBuilder>(
+              'AdverseEventBuilder.cause[x]',
+              [causeX, causeDateTime, causePeriod]) ??
+          this.causeX,
+      effectX: singleChoice<EffectXAdverseEventBuilder>(
+              'AdverseEventBuilder.effect[x]',
+              [effectX, effectDateTime, effectPeriod]) ??
+          this.effectX,
       detected: detected ?? this.detected,
       recordedDate: recordedDate ?? this.recordedDate,
       resultingEffect: resultingEffect ?? this.resultingEffect,
@@ -2096,7 +2108,7 @@ class AdverseEventParticipantBuilder extends BackboneElementBuilder {
   factory AdverseEventParticipantBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AdverseEventParticipantBuilder.fromJson(json);
     } else {
@@ -2543,7 +2555,7 @@ class AdverseEventSuspectEntityBuilder extends BackboneElementBuilder {
   factory AdverseEventSuspectEntityBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AdverseEventSuspectEntityBuilder.fromJson(json);
     } else {
@@ -2996,7 +3008,7 @@ class AdverseEventCausalityBuilder extends BackboneElementBuilder {
   factory AdverseEventCausalityBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AdverseEventCausalityBuilder.fromJson(json);
     } else {

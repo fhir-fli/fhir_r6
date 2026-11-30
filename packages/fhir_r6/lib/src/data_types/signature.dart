@@ -126,7 +126,7 @@ class Signature extends DataType
   factory Signature.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Signature.fromJson(json);
     } else {

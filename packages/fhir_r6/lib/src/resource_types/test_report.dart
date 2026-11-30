@@ -204,7 +204,7 @@ class TestReport extends DomainResource {
   factory TestReport.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestReport.fromJson(json);
     } else {
@@ -847,7 +847,7 @@ class TestReportParticipant extends BackboneElement {
   factory TestReportParticipant.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestReportParticipant.fromJson(json);
     } else {
@@ -1188,7 +1188,7 @@ class TestReportParameter extends BackboneElement {
   factory TestReportParameter.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestReportParameter.fromJson(json);
     } else {
@@ -1487,7 +1487,7 @@ class TestReportSetup extends BackboneElement {
   factory TestReportSetup.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestReportSetup.fromJson(json);
     } else {
@@ -1769,7 +1769,7 @@ class TestReportAction extends BackboneElement {
   factory TestReportAction.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestReportAction.fromJson(json);
     } else {
@@ -2078,7 +2078,7 @@ class TestReportOperation extends BackboneElement {
   factory TestReportOperation.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestReportOperation.fromJson(json);
     } else {
@@ -2412,7 +2412,7 @@ class TestReportAssert extends BackboneElement {
   factory TestReportAssert.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestReportAssert.fromJson(json);
     } else {
@@ -2677,7 +2677,7 @@ class TestReportRequirement extends BackboneElement {
   /// Primary constructor for
   /// [TestReportRequirement]
 
-  const TestReportRequirement({
+  TestReportRequirement({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -2685,7 +2685,8 @@ class TestReportRequirement extends BackboneElement {
     FhirUri? linkUri,
     FhirCanonical? linkCanonical,
     super.disallowExtensions,
-  })  : linkX = linkX ?? linkUri ?? linkCanonical,
+  })  : linkX = singleChoice<LinkXTestReportRequirement>(
+            'TestReportRequirement.link[x]', [linkX, linkUri, linkCanonical]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -2752,7 +2753,7 @@ class TestReportRequirement extends BackboneElement {
   factory TestReportRequirement.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestReportRequirement.fromJson(json);
     } else {
@@ -3085,7 +3086,7 @@ class TestReportTest extends BackboneElement {
   factory TestReportTest.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestReportTest.fromJson(json);
     } else {
@@ -3468,7 +3469,7 @@ class TestReportAction1 extends BackboneElement {
   factory TestReportAction1.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestReportAction1.fromJson(json);
     } else {
@@ -3768,7 +3769,7 @@ class TestReportTeardown extends BackboneElement {
   factory TestReportTeardown.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestReportTeardown.fromJson(json);
     } else {
@@ -4044,7 +4045,7 @@ class TestReportAction2 extends BackboneElement {
   factory TestReportAction2.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestReportAction2.fromJson(json);
     } else {

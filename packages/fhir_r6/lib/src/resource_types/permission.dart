@@ -160,7 +160,7 @@ class Permission extends DomainResource {
   factory Permission.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Permission.fromJson(json);
     } else {
@@ -654,7 +654,7 @@ class PermissionJustification extends BackboneElement {
   factory PermissionJustification.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PermissionJustification.fromJson(json);
     } else {
@@ -982,7 +982,7 @@ class PermissionRule extends BackboneElement {
   factory PermissionRule.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PermissionRule.fromJson(json);
     } else {
@@ -1361,7 +1361,7 @@ class PermissionData extends BackboneElement {
   factory PermissionData.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PermissionData.fromJson(json);
     } else {
@@ -1704,7 +1704,7 @@ class PermissionResource extends BackboneElement {
   factory PermissionResource.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PermissionResource.fromJson(json);
     } else {
@@ -2018,7 +2018,7 @@ class PermissionActivity extends BackboneElement {
   factory PermissionActivity.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PermissionActivity.fromJson(json);
     } else {
@@ -2342,7 +2342,7 @@ class PermissionActor extends BackboneElement {
   factory PermissionActor.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PermissionActor.fromJson(json);
     } else {
@@ -2656,7 +2656,7 @@ class PermissionLimit extends BackboneElement {
   factory PermissionLimit.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PermissionLimit.fromJson(json);
     } else {

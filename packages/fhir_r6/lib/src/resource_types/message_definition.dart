@@ -12,7 +12,7 @@ class MessageDefinition extends CanonicalResource {
   /// Primary constructor for
   /// [MessageDefinition]
 
-  const MessageDefinition({
+  MessageDefinition({
     super.id,
     super.meta,
     super.implicitRules,
@@ -49,9 +49,12 @@ class MessageDefinition extends CanonicalResource {
     this.responseRequired,
     this.allowedResponse,
     this.graph,
-  })  : versionAlgorithmX = versionAlgorithmX ??
-            versionAlgorithmString ??
-            versionAlgorithmCoding,
+  })  : versionAlgorithmX = singleChoice<VersionAlgorithmXMessageDefinition>(
+            'MessageDefinition.versionAlgorithm[x]', [
+          versionAlgorithmX,
+          versionAlgorithmString,
+          versionAlgorithmCoding
+        ]),
         super(
           resourceType: R6ResourceType.MessageDefinition,
         );
@@ -287,7 +290,7 @@ class MessageDefinition extends CanonicalResource {
   factory MessageDefinition.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MessageDefinition.fromJson(json);
     } else {
@@ -1156,7 +1159,7 @@ class MessageDefinitionFocus extends BackboneElement {
   factory MessageDefinitionFocus.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MessageDefinitionFocus.fromJson(json);
     } else {
@@ -1499,7 +1502,7 @@ class MessageDefinitionAllowedResponse extends BackboneElement {
   factory MessageDefinitionAllowedResponse.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MessageDefinitionAllowedResponse.fromJson(json);
     } else {

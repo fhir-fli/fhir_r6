@@ -12,7 +12,7 @@ class ActorDefinition extends CanonicalResource {
   /// Primary constructor for
   /// [ActorDefinition]
 
-  const ActorDefinition({
+  ActorDefinition({
     super.id,
     super.meta,
     super.implicitRules,
@@ -44,9 +44,12 @@ class ActorDefinition extends CanonicalResource {
     this.documentation,
     this.reference,
     this.baseDefinition,
-  })  : versionAlgorithmX = versionAlgorithmX ??
-            versionAlgorithmString ??
-            versionAlgorithmCoding,
+  })  : versionAlgorithmX = singleChoice<VersionAlgorithmXActorDefinition>(
+            'ActorDefinition.versionAlgorithm[x]', [
+          versionAlgorithmX,
+          versionAlgorithmString,
+          versionAlgorithmCoding
+        ]),
         super(
           resourceType: R6ResourceType.ActorDefinition,
         );
@@ -251,7 +254,7 @@ class ActorDefinition extends CanonicalResource {
   factory ActorDefinition.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ActorDefinition.fromJson(json);
     } else {

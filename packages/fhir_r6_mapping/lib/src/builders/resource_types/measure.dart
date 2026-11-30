@@ -10,6 +10,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         MeasureSupplementalData,
         MeasureTerm,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -82,10 +84,15 @@ class MeasureBuilder extends MetadataResourceBuilder {
     this.guidance,
     this.group,
     this.supplementalData,
-  })  : versionAlgorithmX = versionAlgorithmX ??
-            versionAlgorithmString ??
-            versionAlgorithmCoding,
-        subjectX = subjectX ?? subjectCodeableConcept ?? subjectReference,
+  })  : versionAlgorithmX = singleChoice<VersionAlgorithmXMeasureBuilder>(
+            'MeasureBuilder.versionAlgorithm[x]', [
+          versionAlgorithmX,
+          versionAlgorithmString,
+          versionAlgorithmCoding
+        ]),
+        subjectX = singleChoice<SubjectXMeasureBuilder>(
+            'MeasureBuilder.subject[x]',
+            [subjectX, subjectCodeableConcept, subjectReference]),
         super(
           objectPath: 'Measure',
           resourceType: R6ResourceType.Measure,
@@ -547,7 +554,7 @@ class MeasureBuilder extends MetadataResourceBuilder {
   factory MeasureBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MeasureBuilder.fromJson(json);
     } else {
@@ -2757,18 +2764,21 @@ class MeasureBuilder extends MetadataResourceBuilder {
       url: url ?? this.url,
       identifier: identifier ?? this.identifier,
       version: version ?? this.version,
-      versionAlgorithmX: versionAlgorithmX ??
-          versionAlgorithmString ??
-          versionAlgorithmCoding ??
+      versionAlgorithmX: singleChoice<VersionAlgorithmXMeasureBuilder>(
+              'MeasureBuilder.versionAlgorithm[x]', [
+            versionAlgorithmX,
+            versionAlgorithmString,
+            versionAlgorithmCoding
+          ]) ??
           this.versionAlgorithmX,
       name: name ?? this.name,
       title: title ?? this.title,
       subtitle: subtitle ?? this.subtitle,
       status: status ?? this.status,
       experimental: experimental ?? this.experimental,
-      subjectX: subjectX ??
-          subjectCodeableConcept ??
-          subjectReference ??
+      subjectX: singleChoice<SubjectXMeasureBuilder>(
+              'MeasureBuilder.subject[x]',
+              [subjectX, subjectCodeableConcept, subjectReference]) ??
           this.subjectX,
       basis: basis ?? this.basis,
       date: date ?? this.date,
@@ -3274,7 +3284,7 @@ class MeasureTermBuilder extends BackboneElementBuilder {
   factory MeasureTermBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MeasureTermBuilder.fromJson(json);
     } else {
@@ -3660,7 +3670,9 @@ class MeasureGroupBuilder extends BackboneElementBuilder {
     this.population,
     this.stratifier,
     super.disallowExtensions,
-  })  : subjectX = subjectX ?? subjectCodeableConcept ?? subjectReference,
+  })  : subjectX = singleChoice<SubjectXMeasureGroupBuilder>(
+            'MeasureGroupBuilder.subject[x]',
+            [subjectX, subjectCodeableConcept, subjectReference]),
         super(
           objectPath: 'Measure.group',
         );
@@ -3855,7 +3867,7 @@ class MeasureGroupBuilder extends BackboneElementBuilder {
   factory MeasureGroupBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MeasureGroupBuilder.fromJson(json);
     } else {
@@ -4784,9 +4796,9 @@ class MeasureGroupBuilder extends BackboneElementBuilder {
       code: code ?? this.code,
       description: description ?? this.description,
       type: type ?? this.type,
-      subjectX: subjectX ??
-          subjectCodeableConcept ??
-          subjectReference ??
+      subjectX: singleChoice<SubjectXMeasureGroupBuilder>(
+              'MeasureGroupBuilder.subject[x]',
+              [subjectX, subjectCodeableConcept, subjectReference]) ??
           this.subjectX,
       basis: basis ?? this.basis,
       scoring: scoring ?? this.scoring,
@@ -5056,7 +5068,7 @@ class MeasureComponentBuilder extends BackboneElementBuilder {
   factory MeasureComponentBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MeasureComponentBuilder.fromJson(json);
     } else {
@@ -5609,7 +5621,7 @@ class MeasurePopulationBuilder extends BackboneElementBuilder {
   factory MeasurePopulationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MeasurePopulationBuilder.fromJson(json);
     } else {
@@ -6314,7 +6326,7 @@ class MeasureStratifierBuilder extends BackboneElementBuilder {
   factory MeasureStratifierBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MeasureStratifierBuilder.fromJson(json);
     } else {
@@ -7063,7 +7075,7 @@ class MeasureComponent1Builder extends BackboneElementBuilder {
   factory MeasureComponent1Builder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MeasureComponent1Builder.fromJson(json);
     } else {
@@ -7777,7 +7789,7 @@ class MeasureSupplementalDataBuilder extends BackboneElementBuilder {
   factory MeasureSupplementalDataBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MeasureSupplementalDataBuilder.fromJson(json);
     } else {

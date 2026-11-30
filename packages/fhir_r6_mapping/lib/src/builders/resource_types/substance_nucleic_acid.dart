@@ -6,6 +6,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         SubstanceNucleicAcidLinkage,
         SubstanceNucleicAcidSubunit,
         SubstanceNucleicAcidSugar,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -176,7 +178,7 @@ class SubstanceNucleicAcidBuilder extends DomainResourceBuilder {
   factory SubstanceNucleicAcidBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceNucleicAcidBuilder.fromJson(json);
     } else {
@@ -998,7 +1000,7 @@ class SubstanceNucleicAcidSubunitBuilder extends BackboneElementBuilder {
   factory SubstanceNucleicAcidSubunitBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceNucleicAcidSubunitBuilder.fromJson(json);
     } else {
@@ -1727,7 +1729,7 @@ class SubstanceNucleicAcidLinkageBuilder extends BackboneElementBuilder {
   factory SubstanceNucleicAcidLinkageBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceNucleicAcidLinkageBuilder.fromJson(json);
     } else {
@@ -2285,7 +2287,7 @@ class SubstanceNucleicAcidSugarBuilder extends BackboneElementBuilder {
   factory SubstanceNucleicAcidSugarBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceNucleicAcidSugarBuilder.fromJson(json);
     } else {

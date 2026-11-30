@@ -92,7 +92,7 @@ class MonetaryComponent extends DataType {
   factory MonetaryComponent.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MonetaryComponent.fromJson(json);
     } else {

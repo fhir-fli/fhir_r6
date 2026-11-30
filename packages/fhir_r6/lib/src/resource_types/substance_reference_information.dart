@@ -137,7 +137,7 @@ class SubstanceReferenceInformation extends DomainResource {
   factory SubstanceReferenceInformation.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceReferenceInformation.fromJson(json);
     } else {
@@ -563,7 +563,7 @@ class SubstanceReferenceInformationGene extends BackboneElement {
   factory SubstanceReferenceInformationGene.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceReferenceInformationGene.fromJson(json);
     } else {
@@ -894,7 +894,7 @@ class SubstanceReferenceInformationGeneElement extends BackboneElement {
   factory SubstanceReferenceInformationGeneElement.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceReferenceInformationGeneElement.fromJson(json);
     } else {
@@ -1142,7 +1142,7 @@ class SubstanceReferenceInformationTarget extends BackboneElement {
   /// Primary constructor for
   /// [SubstanceReferenceInformationTarget]
 
-  const SubstanceReferenceInformationTarget({
+  SubstanceReferenceInformationTarget({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -1158,7 +1158,9 @@ class SubstanceReferenceInformationTarget extends BackboneElement {
     this.amountType,
     this.source,
     super.disallowExtensions,
-  })  : amountX = amountX ?? amountQuantity ?? amountRange ?? amountString,
+  })  : amountX = singleChoice<AmountXSubstanceReferenceInformationTarget>(
+            'SubstanceReferenceInformationTarget.amount[x]',
+            [amountX, amountQuantity, amountRange, amountString]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -1264,7 +1266,7 @@ class SubstanceReferenceInformationTarget extends BackboneElement {
   factory SubstanceReferenceInformationTarget.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceReferenceInformationTarget.fromJson(json);
     } else {

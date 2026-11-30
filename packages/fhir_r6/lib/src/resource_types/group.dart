@@ -26,7 +26,7 @@ class FhirGroup extends DomainResource {
   /// Primary constructor for
   /// [FhirGroup]
 
-  const FhirGroup({
+  FhirGroup({
     super.id,
     super.meta,
     super.implicitRules,
@@ -62,9 +62,12 @@ class FhirGroup extends DomainResource {
     this.combinationThreshold,
     this.characteristic,
     this.member,
-  })  : versionAlgorithmX = versionAlgorithmX ??
-            versionAlgorithmString ??
-            versionAlgorithmCoding,
+  })  : versionAlgorithmX = singleChoice<VersionAlgorithmXGroup>(
+            'FhirGroup.versionAlgorithm[x]', [
+          versionAlgorithmX,
+          versionAlgorithmString,
+          versionAlgorithmCoding
+        ]),
         super(
           resourceType: R6ResourceType.FhirGroup,
         );
@@ -291,7 +294,7 @@ class FhirGroup extends DomainResource {
   factory FhirGroup.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return FhirGroup.fromJson(json);
     } else {
@@ -1106,7 +1109,7 @@ class GroupCharacteristic extends BackboneElement {
   /// Primary constructor for
   /// [GroupCharacteristic]
 
-  const GroupCharacteristic({
+  GroupCharacteristic({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -1128,10 +1131,15 @@ class GroupCharacteristic extends BackboneElement {
     this.period,
     this.timing,
     super.disallowExtensions,
-  })  : determinedByX =
-            determinedByX ?? determinedByReference ?? determinedByExpression,
-        instancesX = instancesX ?? instancesUnsignedInt ?? instancesRange,
-        durationX = durationX ?? durationDuration ?? durationRange,
+  })  : determinedByX = singleChoice<DeterminedByXGroupCharacteristic>(
+            'GroupCharacteristic.determinedBy[x]',
+            [determinedByX, determinedByReference, determinedByExpression]),
+        instancesX = singleChoice<InstancesXGroupCharacteristic>(
+            'GroupCharacteristic.instances[x]',
+            [instancesX, instancesUnsignedInt, instancesRange]),
+        durationX = singleChoice<DurationXGroupCharacteristic>(
+            'GroupCharacteristic.duration[x]',
+            [durationX, durationDuration, durationRange]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -1264,7 +1272,7 @@ class GroupCharacteristic extends BackboneElement {
   factory GroupCharacteristic.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return GroupCharacteristic.fromJson(json);
     } else {
@@ -1872,7 +1880,7 @@ class GroupMember extends BackboneElement {
   factory GroupMember.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return GroupMember.fromJson(json);
     } else {

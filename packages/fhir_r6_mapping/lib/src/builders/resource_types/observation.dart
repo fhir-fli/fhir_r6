@@ -6,6 +6,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         ObservationReferenceRange,
         ObservationTriggeredBy,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -74,27 +76,34 @@ class ObservationBuilder extends DomainResourceBuilder {
     this.hasMember,
     this.derivedFrom,
     this.component,
-  })  : instantiatesX =
-            instantiatesX ?? instantiatesCanonical ?? instantiatesReference,
-        effectiveX = effectiveX ??
-            effectiveDateTime ??
-            effectivePeriod ??
-            effectiveTiming ??
-            effectiveInstant,
-        valueX = valueX ??
-            valueQuantity ??
-            valueCodeableConcept ??
-            valueString ??
-            valueBoolean ??
-            valueInteger ??
-            valueRange ??
-            valueRatio ??
-            valueSampledData ??
-            valueTime ??
-            valueDateTime ??
-            valuePeriod ??
-            valueAttachment ??
-            valueReference,
+  })  : instantiatesX = singleChoice<InstantiatesXObservationBuilder>(
+            'ObservationBuilder.instantiates[x]',
+            [instantiatesX, instantiatesCanonical, instantiatesReference]),
+        effectiveX = singleChoice<EffectiveXObservationBuilder>(
+            'ObservationBuilder.effective[x]', [
+          effectiveX,
+          effectiveDateTime,
+          effectivePeriod,
+          effectiveTiming,
+          effectiveInstant
+        ]),
+        valueX = singleChoice<ValueXObservationBuilder>(
+            'ObservationBuilder.value[x]', [
+          valueX,
+          valueQuantity,
+          valueCodeableConcept,
+          valueString,
+          valueBoolean,
+          valueInteger,
+          valueRange,
+          valueRatio,
+          valueSampledData,
+          valueTime,
+          valueDateTime,
+          valuePeriod,
+          valueAttachment,
+          valueReference
+        ]),
         super(
           objectPath: 'Observation',
           resourceType: R6ResourceType.Observation,
@@ -446,7 +455,7 @@ class ObservationBuilder extends DomainResourceBuilder {
   factory ObservationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ObservationBuilder.fromJson(json);
     } else {
@@ -2331,9 +2340,9 @@ class ObservationBuilder extends DomainResourceBuilder {
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       identifier: identifier ?? this.identifier,
-      instantiatesX: instantiatesX ??
-          instantiatesCanonical ??
-          instantiatesReference ??
+      instantiatesX: singleChoice<InstantiatesXObservationBuilder>(
+              'ObservationBuilder.instantiates[x]',
+              [instantiatesX, instantiatesCanonical, instantiatesReference]) ??
           this.instantiatesX,
       basedOn: basedOn ?? this.basedOn,
       triggeredBy: triggeredBy ?? this.triggeredBy,
@@ -2345,28 +2354,34 @@ class ObservationBuilder extends DomainResourceBuilder {
       focus: focus ?? this.focus,
       organizer: organizer ?? this.organizer,
       encounter: encounter ?? this.encounter,
-      effectiveX: effectiveX ??
-          effectiveDateTime ??
-          effectivePeriod ??
-          effectiveTiming ??
-          effectiveInstant ??
+      effectiveX: singleChoice<EffectiveXObservationBuilder>(
+              'ObservationBuilder.effective[x]', [
+            effectiveX,
+            effectiveDateTime,
+            effectivePeriod,
+            effectiveTiming,
+            effectiveInstant
+          ]) ??
           this.effectiveX,
       issued: issued ?? this.issued,
       performer: performer ?? this.performer,
-      valueX: valueX ??
-          valueQuantity ??
-          valueCodeableConcept ??
-          valueString ??
-          valueBoolean ??
-          valueInteger ??
-          valueRange ??
-          valueRatio ??
-          valueSampledData ??
-          valueTime ??
-          valueDateTime ??
-          valuePeriod ??
-          valueAttachment ??
-          valueReference ??
+      valueX: singleChoice<ValueXObservationBuilder>(
+              'ObservationBuilder.value[x]', [
+            valueX,
+            valueQuantity,
+            valueCodeableConcept,
+            valueString,
+            valueBoolean,
+            valueInteger,
+            valueRange,
+            valueRatio,
+            valueSampledData,
+            valueTime,
+            valueDateTime,
+            valuePeriod,
+            valueAttachment,
+            valueReference
+          ]) ??
           this.valueX,
       dataAbsentReason: dataAbsentReason ?? this.dataAbsentReason,
       interpretation: interpretation ?? this.interpretation,
@@ -2736,7 +2751,7 @@ class ObservationTriggeredByBuilder extends BackboneElementBuilder {
   factory ObservationTriggeredByBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ObservationTriggeredByBuilder.fromJson(json);
     } else {
@@ -3283,7 +3298,7 @@ class ObservationReferenceRangeBuilder extends BackboneElementBuilder {
   factory ObservationReferenceRangeBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ObservationReferenceRangeBuilder.fromJson(json);
     } else {
@@ -3862,20 +3877,23 @@ class ObservationComponentBuilder extends BackboneElementBuilder {
     this.interpretation,
     this.referenceRange,
     super.disallowExtensions,
-  })  : valueX = valueX ??
-            valueQuantity ??
-            valueCodeableConcept ??
-            valueString ??
-            valueBoolean ??
-            valueInteger ??
-            valueRange ??
-            valueRatio ??
-            valueSampledData ??
-            valueTime ??
-            valueDateTime ??
-            valuePeriod ??
-            valueAttachment ??
-            valueReference,
+  })  : valueX = singleChoice<ValueXObservationComponentBuilder>(
+            'ObservationComponentBuilder.value[x]', [
+          valueX,
+          valueQuantity,
+          valueCodeableConcept,
+          valueString,
+          valueBoolean,
+          valueInteger,
+          valueRange,
+          valueRatio,
+          valueSampledData,
+          valueTime,
+          valueDateTime,
+          valuePeriod,
+          valueAttachment,
+          valueReference
+        ]),
         super(
           objectPath: 'Observation.component',
         );
@@ -4002,7 +4020,7 @@ class ObservationComponentBuilder extends BackboneElementBuilder {
   factory ObservationComponentBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ObservationComponentBuilder.fromJson(json);
     } else {
@@ -4772,20 +4790,23 @@ class ObservationComponentBuilder extends BackboneElementBuilder {
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       code: code ?? this.code,
-      valueX: valueX ??
-          valueQuantity ??
-          valueCodeableConcept ??
-          valueString ??
-          valueBoolean ??
-          valueInteger ??
-          valueRange ??
-          valueRatio ??
-          valueSampledData ??
-          valueTime ??
-          valueDateTime ??
-          valuePeriod ??
-          valueAttachment ??
-          valueReference ??
+      valueX: singleChoice<ValueXObservationComponentBuilder>(
+              'ObservationComponentBuilder.value[x]', [
+            valueX,
+            valueQuantity,
+            valueCodeableConcept,
+            valueString,
+            valueBoolean,
+            valueInteger,
+            valueRange,
+            valueRatio,
+            valueSampledData,
+            valueTime,
+            valueDateTime,
+            valuePeriod,
+            valueAttachment,
+            valueReference
+          ]) ??
           this.valueX,
       dataAbsentReason: dataAbsentReason ?? this.dataAbsentReason,
       interpretation: interpretation ?? this.interpretation,

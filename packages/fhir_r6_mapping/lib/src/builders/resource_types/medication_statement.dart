@@ -4,6 +4,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         MedicationStatement,
         MedicationStatementAdherence,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -69,10 +71,9 @@ class MedicationStatementBuilder extends DomainResourceBuilder {
     this.renderedDosageInstruction,
     this.dosage,
     this.adherence,
-  })  : effectiveX = effectiveX ??
-            effectiveDateTime ??
-            effectivePeriod ??
-            effectiveTiming,
+  })  : effectiveX = singleChoice<EffectiveXMedicationStatementBuilder>(
+            'MedicationStatementBuilder.effective[x]',
+            [effectiveX, effectiveDateTime, effectivePeriod, effectiveTiming]),
         super(
           objectPath: 'MedicationStatement',
           resourceType: R6ResourceType.MedicationStatement,
@@ -334,7 +335,7 @@ class MedicationStatementBuilder extends DomainResourceBuilder {
   factory MedicationStatementBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationStatementBuilder.fromJson(json);
     } else {
@@ -1426,10 +1427,13 @@ class MedicationStatementBuilder extends DomainResourceBuilder {
       medication: medication ?? this.medication,
       subject: subject ?? this.subject,
       encounter: encounter ?? this.encounter,
-      effectiveX: effectiveX ??
-          effectiveDateTime ??
-          effectivePeriod ??
-          effectiveTiming ??
+      effectiveX: singleChoice<EffectiveXMedicationStatementBuilder>(
+              'MedicationStatementBuilder.effective[x]', [
+            effectiveX,
+            effectiveDateTime,
+            effectivePeriod,
+            effectiveTiming
+          ]) ??
           this.effectiveX,
       dateAsserted: dateAsserted ?? this.dateAsserted,
       author: author ?? this.author,
@@ -1731,7 +1735,7 @@ class MedicationStatementAdherenceBuilder extends BackboneElementBuilder {
   factory MedicationStatementAdherenceBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationStatementAdherenceBuilder.fromJson(json);
     } else {

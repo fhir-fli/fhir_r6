@@ -4,6 +4,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         CompartmentDefinition,
         CompartmentDefinitionResource,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -43,9 +45,13 @@ class CompartmentDefinitionBuilder extends CanonicalResourceBuilder {
     this.code,
     this.search,
     this.resource,
-  })  : versionAlgorithmX = versionAlgorithmX ??
-            versionAlgorithmString ??
-            versionAlgorithmCoding,
+  })  : versionAlgorithmX =
+            singleChoice<VersionAlgorithmXCompartmentDefinitionBuilder>(
+                'CompartmentDefinitionBuilder.versionAlgorithm[x]', [
+          versionAlgorithmX,
+          versionAlgorithmString,
+          versionAlgorithmCoding
+        ]),
         super(
           objectPath: 'CompartmentDefinition',
           resourceType: R6ResourceType.CompartmentDefinition,
@@ -271,7 +277,7 @@ class CompartmentDefinitionBuilder extends CanonicalResourceBuilder {
   factory CompartmentDefinitionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CompartmentDefinitionBuilder.fromJson(json);
     } else {
@@ -1284,10 +1290,14 @@ class CompartmentDefinitionBuilder extends CanonicalResourceBuilder {
       modifierExtension: modifierExtension ?? this.modifierExtension,
       url: url ?? this.url,
       version: version ?? this.version,
-      versionAlgorithmX: versionAlgorithmX ??
-          versionAlgorithmString ??
-          versionAlgorithmCoding ??
-          this.versionAlgorithmX,
+      versionAlgorithmX:
+          singleChoice<VersionAlgorithmXCompartmentDefinitionBuilder>(
+                  'CompartmentDefinitionBuilder.versionAlgorithm[x]', [
+                versionAlgorithmX,
+                versionAlgorithmString,
+                versionAlgorithmCoding
+              ]) ??
+              this.versionAlgorithmX,
       name: name ?? this.name,
       title: title ?? this.title,
       status: status ?? this.status,
@@ -1597,7 +1607,7 @@ class CompartmentDefinitionResourceBuilder extends BackboneElementBuilder {
   factory CompartmentDefinitionResourceBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CompartmentDefinitionResourceBuilder.fromJson(json);
     } else {

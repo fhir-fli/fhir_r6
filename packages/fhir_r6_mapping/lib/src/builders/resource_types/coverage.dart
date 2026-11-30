@@ -7,6 +7,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         CoverageException,
         CoveragePaymentBy,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -304,7 +306,7 @@ class CoverageBuilder extends DomainResourceBuilder {
   factory CoverageBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CoverageBuilder.fromJson(json);
     } else {
@@ -1680,7 +1682,7 @@ class CoveragePaymentByBuilder extends BackboneElementBuilder {
   factory CoveragePaymentByBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CoveragePaymentByBuilder.fromJson(json);
     } else {
@@ -2145,7 +2147,7 @@ class CoverageClassBuilder extends BackboneElementBuilder {
   factory CoverageClassBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CoverageClassBuilder.fromJson(json);
     } else {
@@ -2558,7 +2560,9 @@ class CoverageCostToBeneficiaryBuilder extends BackboneElementBuilder {
     MoneyBuilder? valueMoney,
     this.exception,
     super.disallowExtensions,
-  })  : valueX = valueX ?? valueQuantity ?? valueMoney,
+  })  : valueX = singleChoice<ValueXCoverageCostToBeneficiaryBuilder>(
+            'CoverageCostToBeneficiaryBuilder.value[x]',
+            [valueX, valueQuantity, valueMoney]),
         super(
           objectPath: 'Coverage.costToBeneficiary',
         );
@@ -2682,7 +2686,7 @@ class CoverageCostToBeneficiaryBuilder extends BackboneElementBuilder {
   factory CoverageCostToBeneficiaryBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CoverageCostToBeneficiaryBuilder.fromJson(json);
     } else {
@@ -3179,7 +3183,10 @@ class CoverageCostToBeneficiaryBuilder extends BackboneElementBuilder {
       network: network ?? this.network,
       unit: unit ?? this.unit,
       term: term ?? this.term,
-      valueX: valueX ?? valueQuantity ?? valueMoney ?? this.valueX,
+      valueX: singleChoice<ValueXCoverageCostToBeneficiaryBuilder>(
+              'CoverageCostToBeneficiaryBuilder.value[x]',
+              [valueX, valueQuantity, valueMoney]) ??
+          this.valueX,
       exception: exception ?? this.exception,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
@@ -3372,7 +3379,7 @@ class CoverageExceptionBuilder extends BackboneElementBuilder {
   factory CoverageExceptionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CoverageExceptionBuilder.fromJson(json);
     } else {

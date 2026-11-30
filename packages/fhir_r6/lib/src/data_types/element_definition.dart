@@ -11,7 +11,7 @@ class ElementDefinition extends BackboneType {
   /// Primary constructor for
   /// [ElementDefinition]
 
-  const ElementDefinition({
+  ElementDefinition({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -234,193 +234,208 @@ class ElementDefinition extends BackboneType {
     this.binding,
     this.mapping,
     super.disallowExtensions,
-  })  : defaultValueX = defaultValueX ??
-            defaultValueBase64Binary ??
-            defaultValueBoolean ??
-            defaultValueCanonical ??
-            defaultValueCode ??
-            defaultValueDate ??
-            defaultValueDateTime ??
-            defaultValueDecimal ??
-            defaultValueId ??
-            defaultValueInstant ??
-            defaultValueInteger ??
-            defaultValueInteger64 ??
-            defaultValueMarkdown ??
-            defaultValueOid ??
-            defaultValuePositiveInt ??
-            defaultValueString ??
-            defaultValueTime ??
-            defaultValueUnsignedInt ??
-            defaultValueUri ??
-            defaultValueUrl ??
-            defaultValueUuid ??
-            defaultValueAddress ??
-            defaultValueAge ??
-            defaultValueAnnotation ??
-            defaultValueAttachment ??
-            defaultValueCodeableConcept ??
-            defaultValueCodeableReference ??
-            defaultValueCoding ??
-            defaultValueContactPoint ??
-            defaultValueCount ??
-            defaultValueDistance ??
-            defaultValueDuration ??
-            defaultValueHumanName ??
-            defaultValueIdentifier ??
-            defaultValueMoney ??
-            defaultValuePeriod ??
-            defaultValueQuantity ??
-            defaultValueRange ??
-            defaultValueRatio ??
-            defaultValueRatioRange ??
-            defaultValueReference ??
-            defaultValueSampledData ??
-            defaultValueSignature ??
-            defaultValueTiming ??
-            defaultValueContactDetail ??
-            defaultValueDataRequirement ??
-            defaultValueExpression ??
-            defaultValueParameterDefinition ??
-            defaultValueRelatedArtifact ??
-            defaultValueTriggerDefinition ??
-            defaultValueUsageContext ??
-            defaultValueAvailability ??
-            defaultValueExtendedContactDetail ??
-            defaultValueDosage ??
-            defaultValueMeta,
-        fixedX = fixedX ??
-            fixedBase64Binary ??
-            fixedBoolean ??
-            fixedCanonical ??
-            fixedCode ??
-            fixedDate ??
-            fixedDateTime ??
-            fixedDecimal ??
-            fixedId ??
-            fixedInstant ??
-            fixedInteger ??
-            fixedInteger64 ??
-            fixedMarkdown ??
-            fixedOid ??
-            fixedPositiveInt ??
-            fixedString ??
-            fixedTime ??
-            fixedUnsignedInt ??
-            fixedUri ??
-            fixedUrl ??
-            fixedUuid ??
-            fixedAddress ??
-            fixedAge ??
-            fixedAnnotation ??
-            fixedAttachment ??
-            fixedCodeableConcept ??
-            fixedCodeableReference ??
-            fixedCoding ??
-            fixedContactPoint ??
-            fixedCount ??
-            fixedDistance ??
-            fixedDuration ??
-            fixedHumanName ??
-            fixedIdentifier ??
-            fixedMoney ??
-            fixedPeriod ??
-            fixedQuantity ??
-            fixedRange ??
-            fixedRatio ??
-            fixedRatioRange ??
-            fixedReference ??
-            fixedSampledData ??
-            fixedSignature ??
-            fixedTiming ??
-            fixedContactDetail ??
-            fixedDataRequirement ??
-            fixedExpression ??
-            fixedParameterDefinition ??
-            fixedRelatedArtifact ??
-            fixedTriggerDefinition ??
-            fixedUsageContext ??
-            fixedAvailability ??
-            fixedExtendedContactDetail ??
-            fixedDosage ??
-            fixedMeta,
-        patternX = patternX ??
-            patternBase64Binary ??
-            patternBoolean ??
-            patternCanonical ??
-            patternCode ??
-            patternDate ??
-            patternDateTime ??
-            patternDecimal ??
-            patternId ??
-            patternInstant ??
-            patternInteger ??
-            patternInteger64 ??
-            patternMarkdown ??
-            patternOid ??
-            patternPositiveInt ??
-            patternString ??
-            patternTime ??
-            patternUnsignedInt ??
-            patternUri ??
-            patternUrl ??
-            patternUuid ??
-            patternAddress ??
-            patternAge ??
-            patternAnnotation ??
-            patternAttachment ??
-            patternCodeableConcept ??
-            patternCodeableReference ??
-            patternCoding ??
-            patternContactPoint ??
-            patternCount ??
-            patternDistance ??
-            patternDuration ??
-            patternHumanName ??
-            patternIdentifier ??
-            patternMoney ??
-            patternPeriod ??
-            patternQuantity ??
-            patternRange ??
-            patternRatio ??
-            patternRatioRange ??
-            patternReference ??
-            patternSampledData ??
-            patternSignature ??
-            patternTiming ??
-            patternContactDetail ??
-            patternDataRequirement ??
-            patternExpression ??
-            patternParameterDefinition ??
-            patternRelatedArtifact ??
-            patternTriggerDefinition ??
-            patternUsageContext ??
-            patternAvailability ??
-            patternExtendedContactDetail ??
-            patternDosage ??
-            patternMeta,
-        minValueX = minValueX ??
-            minValueDate ??
-            minValueDateTime ??
-            minValueInstant ??
-            minValueTime ??
-            minValueDecimal ??
-            minValueInteger ??
-            minValueInteger64 ??
-            minValuePositiveInt ??
-            minValueUnsignedInt ??
-            minValueQuantity,
-        maxValueX = maxValueX ??
-            maxValueDate ??
-            maxValueDateTime ??
-            maxValueInstant ??
-            maxValueTime ??
-            maxValueDecimal ??
-            maxValueInteger ??
-            maxValueInteger64 ??
-            maxValuePositiveInt ??
-            maxValueUnsignedInt ??
-            maxValueQuantity;
+  })  : defaultValueX = singleChoice<DefaultValueXElementDefinition>(
+            'ElementDefinition.defaultValue[x]', [
+          defaultValueX,
+          defaultValueBase64Binary,
+          defaultValueBoolean,
+          defaultValueCanonical,
+          defaultValueCode,
+          defaultValueDate,
+          defaultValueDateTime,
+          defaultValueDecimal,
+          defaultValueId,
+          defaultValueInstant,
+          defaultValueInteger,
+          defaultValueInteger64,
+          defaultValueMarkdown,
+          defaultValueOid,
+          defaultValuePositiveInt,
+          defaultValueString,
+          defaultValueTime,
+          defaultValueUnsignedInt,
+          defaultValueUri,
+          defaultValueUrl,
+          defaultValueUuid,
+          defaultValueAddress,
+          defaultValueAge,
+          defaultValueAnnotation,
+          defaultValueAttachment,
+          defaultValueCodeableConcept,
+          defaultValueCodeableReference,
+          defaultValueCoding,
+          defaultValueContactPoint,
+          defaultValueCount,
+          defaultValueDistance,
+          defaultValueDuration,
+          defaultValueHumanName,
+          defaultValueIdentifier,
+          defaultValueMoney,
+          defaultValuePeriod,
+          defaultValueQuantity,
+          defaultValueRange,
+          defaultValueRatio,
+          defaultValueRatioRange,
+          defaultValueReference,
+          defaultValueSampledData,
+          defaultValueSignature,
+          defaultValueTiming,
+          defaultValueContactDetail,
+          defaultValueDataRequirement,
+          defaultValueExpression,
+          defaultValueParameterDefinition,
+          defaultValueRelatedArtifact,
+          defaultValueTriggerDefinition,
+          defaultValueUsageContext,
+          defaultValueAvailability,
+          defaultValueExtendedContactDetail,
+          defaultValueDosage,
+          defaultValueMeta
+        ]),
+        fixedX = singleChoice<FixedXElementDefinition>(
+            'ElementDefinition.fixed[x]', [
+          fixedX,
+          fixedBase64Binary,
+          fixedBoolean,
+          fixedCanonical,
+          fixedCode,
+          fixedDate,
+          fixedDateTime,
+          fixedDecimal,
+          fixedId,
+          fixedInstant,
+          fixedInteger,
+          fixedInteger64,
+          fixedMarkdown,
+          fixedOid,
+          fixedPositiveInt,
+          fixedString,
+          fixedTime,
+          fixedUnsignedInt,
+          fixedUri,
+          fixedUrl,
+          fixedUuid,
+          fixedAddress,
+          fixedAge,
+          fixedAnnotation,
+          fixedAttachment,
+          fixedCodeableConcept,
+          fixedCodeableReference,
+          fixedCoding,
+          fixedContactPoint,
+          fixedCount,
+          fixedDistance,
+          fixedDuration,
+          fixedHumanName,
+          fixedIdentifier,
+          fixedMoney,
+          fixedPeriod,
+          fixedQuantity,
+          fixedRange,
+          fixedRatio,
+          fixedRatioRange,
+          fixedReference,
+          fixedSampledData,
+          fixedSignature,
+          fixedTiming,
+          fixedContactDetail,
+          fixedDataRequirement,
+          fixedExpression,
+          fixedParameterDefinition,
+          fixedRelatedArtifact,
+          fixedTriggerDefinition,
+          fixedUsageContext,
+          fixedAvailability,
+          fixedExtendedContactDetail,
+          fixedDosage,
+          fixedMeta
+        ]),
+        patternX = singleChoice<PatternXElementDefinition>(
+            'ElementDefinition.pattern[x]', [
+          patternX,
+          patternBase64Binary,
+          patternBoolean,
+          patternCanonical,
+          patternCode,
+          patternDate,
+          patternDateTime,
+          patternDecimal,
+          patternId,
+          patternInstant,
+          patternInteger,
+          patternInteger64,
+          patternMarkdown,
+          patternOid,
+          patternPositiveInt,
+          patternString,
+          patternTime,
+          patternUnsignedInt,
+          patternUri,
+          patternUrl,
+          patternUuid,
+          patternAddress,
+          patternAge,
+          patternAnnotation,
+          patternAttachment,
+          patternCodeableConcept,
+          patternCodeableReference,
+          patternCoding,
+          patternContactPoint,
+          patternCount,
+          patternDistance,
+          patternDuration,
+          patternHumanName,
+          patternIdentifier,
+          patternMoney,
+          patternPeriod,
+          patternQuantity,
+          patternRange,
+          patternRatio,
+          patternRatioRange,
+          patternReference,
+          patternSampledData,
+          patternSignature,
+          patternTiming,
+          patternContactDetail,
+          patternDataRequirement,
+          patternExpression,
+          patternParameterDefinition,
+          patternRelatedArtifact,
+          patternTriggerDefinition,
+          patternUsageContext,
+          patternAvailability,
+          patternExtendedContactDetail,
+          patternDosage,
+          patternMeta
+        ]),
+        minValueX = singleChoice<MinValueXElementDefinition>(
+            'ElementDefinition.minValue[x]', [
+          minValueX,
+          minValueDate,
+          minValueDateTime,
+          minValueInstant,
+          minValueTime,
+          minValueDecimal,
+          minValueInteger,
+          minValueInteger64,
+          minValuePositiveInt,
+          minValueUnsignedInt,
+          minValueQuantity
+        ]),
+        maxValueX = singleChoice<MaxValueXElementDefinition>(
+            'ElementDefinition.maxValue[x]', [
+          maxValueX,
+          maxValueDate,
+          maxValueDateTime,
+          maxValueInstant,
+          maxValueTime,
+          maxValueDecimal,
+          maxValueInteger,
+          maxValueInteger64,
+          maxValuePositiveInt,
+          maxValueUnsignedInt,
+          maxValueQuantity
+        ]);
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
   factory ElementDefinition.fromJson(
@@ -852,7 +867,7 @@ class ElementDefinition extends BackboneType {
   factory ElementDefinition.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ElementDefinition.fromJson(json);
     } else {
@@ -3268,7 +3283,7 @@ class ElementDefinitionSlicing extends Element {
   factory ElementDefinitionSlicing.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ElementDefinitionSlicing.fromJson(json);
     } else {
@@ -3597,7 +3612,7 @@ class ElementDefinitionDiscriminator extends Element {
   factory ElementDefinitionDiscriminator.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ElementDefinitionDiscriminator.fromJson(json);
     } else {
@@ -3889,7 +3904,7 @@ class ElementDefinitionBase extends Element {
   factory ElementDefinitionBase.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ElementDefinitionBase.fromJson(json);
     } else {
@@ -4205,7 +4220,7 @@ class ElementDefinitionType extends Element {
   factory ElementDefinitionType.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ElementDefinitionType.fromJson(json);
     } else {
@@ -4615,7 +4630,7 @@ class ElementDefinitionExample extends Element {
   factory ElementDefinitionExample.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ElementDefinitionExample.fromJson(json);
     } else {
@@ -5309,7 +5324,7 @@ class ElementDefinitionConstraint extends Element {
   factory ElementDefinitionConstraint.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ElementDefinitionConstraint.fromJson(json);
     } else {
@@ -5701,7 +5716,7 @@ class ElementDefinitionBinding extends Element {
   factory ElementDefinitionBinding.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ElementDefinitionBinding.fromJson(json);
     } else {
@@ -6056,7 +6071,7 @@ class ElementDefinitionAdditional extends Element {
   factory ElementDefinitionAdditional.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ElementDefinitionAdditional.fromJson(json);
     } else {
@@ -6448,7 +6463,7 @@ class ElementDefinitionMapping extends Element {
   factory ElementDefinitionMapping.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ElementDefinitionMapping.fromJson(json);
     } else {

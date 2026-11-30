@@ -4,6 +4,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         Availability,
         AvailabilityAvailableTime,
         AvailabilityNotAvailableTime,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -124,7 +126,7 @@ class AvailabilityBuilder extends DataTypeBuilder
   factory AvailabilityBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AvailabilityBuilder.fromJson(json);
     } else {
@@ -585,7 +587,7 @@ class AvailabilityAvailableTimeBuilder extends ElementBuilder {
   factory AvailabilityAvailableTimeBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AvailabilityAvailableTimeBuilder.fromJson(json);
     } else {
@@ -1135,7 +1137,7 @@ class AvailabilityNotAvailableTimeBuilder extends ElementBuilder {
   factory AvailabilityNotAvailableTimeBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AvailabilityNotAvailableTimeBuilder.fromJson(json);
     } else {

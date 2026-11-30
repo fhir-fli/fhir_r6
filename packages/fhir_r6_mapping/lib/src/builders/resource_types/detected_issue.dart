@@ -5,6 +5,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         DetectedIssueEvidence,
         DetectedIssueMitigation,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -47,10 +49,13 @@ class DetectedIssueBuilder extends DomainResourceBuilder {
     this.qualityOfEvidence,
     this.managementCode,
     this.mitigation,
-  })  : identifiedX = identifiedX ??
-            identifiedDateTime ??
-            identifiedPeriod ??
-            identifiedTiming,
+  })  : identifiedX = singleChoice<IdentifiedXDetectedIssueBuilder>(
+            'DetectedIssueBuilder.identified[x]', [
+          identifiedX,
+          identifiedDateTime,
+          identifiedPeriod,
+          identifiedTiming
+        ]),
         super(
           objectPath: 'DetectedIssue',
           resourceType: R6ResourceType.DetectedIssue,
@@ -280,7 +285,7 @@ class DetectedIssueBuilder extends DomainResourceBuilder {
   factory DetectedIssueBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DetectedIssueBuilder.fromJson(json);
     } else {
@@ -1282,10 +1287,13 @@ class DetectedIssueBuilder extends DomainResourceBuilder {
       severity: severity ?? this.severity,
       subject: subject ?? this.subject,
       encounter: encounter ?? this.encounter,
-      identifiedX: identifiedX ??
-          identifiedDateTime ??
-          identifiedPeriod ??
-          identifiedTiming ??
+      identifiedX: singleChoice<IdentifiedXDetectedIssueBuilder>(
+              'DetectedIssueBuilder.identified[x]', [
+            identifiedX,
+            identifiedDateTime,
+            identifiedPeriod,
+            identifiedTiming
+          ]) ??
           this.identifiedX,
       author: author ?? this.author,
       implicated: implicated ?? this.implicated,
@@ -1578,7 +1586,7 @@ class DetectedIssueEvidenceBuilder extends BackboneElementBuilder {
   factory DetectedIssueEvidenceBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DetectedIssueEvidenceBuilder.fromJson(json);
     } else {
@@ -2061,7 +2069,7 @@ class DetectedIssueMitigationBuilder extends BackboneElementBuilder {
   factory DetectedIssueMitigationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DetectedIssueMitigationBuilder.fromJson(json);
     } else {

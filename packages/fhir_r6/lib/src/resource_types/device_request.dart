@@ -12,7 +12,7 @@ class DeviceRequest extends DomainResource {
   /// Primary constructor for
   /// [DeviceRequest]
 
-  const DeviceRequest({
+  DeviceRequest({
     super.id,
     super.meta,
     super.implicitRules,
@@ -50,10 +50,13 @@ class DeviceRequest extends DomainResource {
     this.supportingInfo,
     this.note,
     this.relevantHistory,
-  })  : occurrenceX = occurrenceX ??
-            occurrenceDateTime ??
-            occurrencePeriod ??
-            occurrenceTiming,
+  })  : occurrenceX = singleChoice<OccurrenceXDeviceRequest>(
+            'DeviceRequest.occurrence[x]', [
+          occurrenceX,
+          occurrenceDateTime,
+          occurrencePeriod,
+          occurrenceTiming
+        ]),
         super(
           resourceType: R6ResourceType.DeviceRequest,
         );
@@ -293,7 +296,7 @@ class DeviceRequest extends DomainResource {
   factory DeviceRequest.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceRequest.fromJson(json);
     } else {
@@ -1108,7 +1111,7 @@ class DeviceRequestParameter extends BackboneElement {
   /// Primary constructor for
   /// [DeviceRequestParameter]
 
-  const DeviceRequestParameter({
+  DeviceRequestParameter({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -1119,11 +1122,14 @@ class DeviceRequestParameter extends BackboneElement {
     Range? valueRange,
     FhirBoolean? valueBoolean,
     super.disallowExtensions,
-  })  : valueX = valueX ??
-            valueCodeableConcept ??
-            valueQuantity ??
-            valueRange ??
-            valueBoolean,
+  })  : valueX = singleChoice<ValueXDeviceRequestParameter>(
+            'DeviceRequestParameter.value[x]', [
+          valueX,
+          valueCodeableConcept,
+          valueQuantity,
+          valueRange,
+          valueBoolean
+        ]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -1197,7 +1203,7 @@ class DeviceRequestParameter extends BackboneElement {
   factory DeviceRequestParameter.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceRequestParameter.fromJson(json);
     } else {

@@ -1,6 +1,12 @@
 import 'dart:convert';
 import 'package:fhir_r6/fhir_r6.dart'
-    show GuidanceResponse, R6ResourceType, yamlMapToJson, yamlToJson;
+    show
+        GuidanceResponse,
+        R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
+        yamlMapToJson,
+        yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
 import 'package:yaml/yaml.dart';
 
@@ -38,8 +44,9 @@ class GuidanceResponseBuilder extends DomainResourceBuilder {
     this.outputParameters,
     this.result,
     this.dataRequirement,
-  })  : moduleX =
-            moduleX ?? moduleUri ?? moduleCanonical ?? moduleCodeableConcept,
+  })  : moduleX = singleChoice<ModuleXGuidanceResponseBuilder>(
+            'GuidanceResponseBuilder.module[x]',
+            [moduleX, moduleUri, moduleCanonical, moduleCodeableConcept]),
         super(
           objectPath: 'GuidanceResponse',
           resourceType: R6ResourceType.GuidanceResponse,
@@ -258,7 +265,7 @@ class GuidanceResponseBuilder extends DomainResourceBuilder {
   factory GuidanceResponseBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return GuidanceResponseBuilder.fromJson(json);
     } else {
@@ -1200,10 +1207,9 @@ class GuidanceResponseBuilder extends DomainResourceBuilder {
       modifierExtension: modifierExtension ?? this.modifierExtension,
       requestIdentifier: requestIdentifier ?? this.requestIdentifier,
       identifier: identifier ?? this.identifier,
-      moduleX: moduleX ??
-          moduleUri ??
-          moduleCanonical ??
-          moduleCodeableConcept ??
+      moduleX: singleChoice<ModuleXGuidanceResponseBuilder>(
+              'GuidanceResponseBuilder.module[x]',
+              [moduleX, moduleUri, moduleCanonical, moduleCodeableConcept]) ??
           this.moduleX,
       status: status ?? this.status,
       subject: subject ?? this.subject,

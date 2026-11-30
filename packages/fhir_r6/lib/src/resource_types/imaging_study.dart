@@ -238,7 +238,7 @@ class ImagingStudy extends DomainResource {
   factory ImagingStudy.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImagingStudy.fromJson(json);
     } else {
@@ -1008,7 +1008,7 @@ class ImagingStudySeries extends BackboneElement {
   factory ImagingStudySeries.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImagingStudySeries.fromJson(json);
     } else {
@@ -1511,7 +1511,7 @@ class ImagingStudyPerformer extends BackboneElement {
   factory ImagingStudyPerformer.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImagingStudyPerformer.fromJson(json);
     } else {
@@ -1825,7 +1825,7 @@ class ImagingStudyInstance extends BackboneElement {
   factory ImagingStudyInstance.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImagingStudyInstance.fromJson(json);
     } else {

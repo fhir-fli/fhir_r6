@@ -11,7 +11,7 @@ class ProductShelfLife extends BackboneType {
   /// Primary constructor for
   /// [ProductShelfLife]
 
-  const ProductShelfLife({
+  ProductShelfLife({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -21,7 +21,9 @@ class ProductShelfLife extends BackboneType {
     FhirString? periodString,
     this.specialPrecautionsForStorage,
     super.disallowExtensions,
-  }) : periodX = periodX ?? periodDuration ?? periodString;
+  }) : periodX = singleChoice<PeriodXProductShelfLife>(
+            'ProductShelfLife.period[x]',
+            [periodX, periodDuration, periodString]);
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
   factory ProductShelfLife.fromJson(
@@ -100,7 +102,7 @@ class ProductShelfLife extends BackboneType {
   factory ProductShelfLife.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ProductShelfLife.fromJson(json);
     } else {

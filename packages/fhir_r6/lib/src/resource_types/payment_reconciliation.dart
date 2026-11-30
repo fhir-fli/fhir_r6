@@ -288,7 +288,7 @@ class PaymentReconciliation extends DomainResource {
   factory PaymentReconciliation.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PaymentReconciliation.fromJson(json);
     } else {
@@ -1110,7 +1110,7 @@ class PaymentReconciliationAllocation extends BackboneElement {
   /// Primary constructor for
   /// [PaymentReconciliationAllocation]
 
-  const PaymentReconciliationAllocation({
+  PaymentReconciliationAllocation({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -1131,10 +1131,13 @@ class PaymentReconciliationAllocation extends BackboneElement {
     this.payee,
     this.amount,
     super.disallowExtensions,
-  })  : targetItemX = targetItemX ??
-            targetItemString ??
-            targetItemIdentifier ??
-            targetItemPositiveInt,
+  })  : targetItemX = singleChoice<TargetItemXPaymentReconciliationAllocation>(
+            'PaymentReconciliationAllocation.targetItem[x]', [
+          targetItemX,
+          targetItemString,
+          targetItemIdentifier,
+          targetItemPositiveInt
+        ]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -1263,7 +1266,7 @@ class PaymentReconciliationAllocation extends BackboneElement {
   factory PaymentReconciliationAllocation.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PaymentReconciliationAllocation.fromJson(json);
     } else {
@@ -1815,7 +1818,7 @@ class PaymentReconciliationProcessNote extends BackboneElement {
   factory PaymentReconciliationProcessNote.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PaymentReconciliationProcessNote.fromJson(json);
     } else {

@@ -5,6 +5,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         ArtifactAssessmentContent,
         ArtifactAssessmentRelatesTo,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -42,8 +44,9 @@ class ArtifactAssessmentBuilder extends DomainResourceBuilder {
     this.content,
     this.workflowStatus,
     this.disposition,
-  })  : artifactX =
-            artifactX ?? artifactReference ?? artifactCanonical ?? artifactUri,
+  })  : artifactX = singleChoice<ArtifactXArtifactAssessmentBuilder>(
+            'ArtifactAssessmentBuilder.artifact[x]',
+            [artifactX, artifactReference, artifactCanonical, artifactUri]),
         super(
           objectPath: 'ArtifactAssessment',
           resourceType: R6ResourceType.ArtifactAssessment,
@@ -244,7 +247,7 @@ class ArtifactAssessmentBuilder extends DomainResourceBuilder {
   factory ArtifactAssessmentBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ArtifactAssessmentBuilder.fromJson(json);
     } else {
@@ -1180,10 +1183,9 @@ class ArtifactAssessmentBuilder extends DomainResourceBuilder {
       identifier: identifier ?? this.identifier,
       title: title ?? this.title,
       citeAs: citeAs ?? this.citeAs,
-      artifactX: artifactX ??
-          artifactReference ??
-          artifactCanonical ??
-          artifactUri ??
+      artifactX: singleChoice<ArtifactXArtifactAssessmentBuilder>(
+              'ArtifactAssessmentBuilder.artifact[x]',
+              [artifactX, artifactReference, artifactCanonical, artifactUri]) ??
           this.artifactX,
       relatesTo: relatesTo ?? this.relatesTo,
       date: date ?? this.date,
@@ -1362,12 +1364,15 @@ class ArtifactAssessmentRelatesToBuilder extends BackboneElementBuilder {
     ReferenceBuilder? targetReference,
     FhirMarkdownBuilder? targetMarkdown,
     super.disallowExtensions,
-  })  : targetX = targetX ??
-            targetUri ??
-            targetAttachment ??
-            targetCanonical ??
-            targetReference ??
-            targetMarkdown,
+  })  : targetX = singleChoice<TargetXArtifactAssessmentRelatesToBuilder>(
+            'ArtifactAssessmentRelatesToBuilder.target[x]', [
+          targetX,
+          targetUri,
+          targetAttachment,
+          targetCanonical,
+          targetReference,
+          targetMarkdown
+        ]),
         super(
           objectPath: 'ArtifactAssessment.relatesTo',
         );
@@ -1463,7 +1468,7 @@ class ArtifactAssessmentRelatesToBuilder extends BackboneElementBuilder {
   factory ArtifactAssessmentRelatesToBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ArtifactAssessmentRelatesToBuilder.fromJson(json);
     } else {
@@ -1918,12 +1923,15 @@ class ArtifactAssessmentRelatesToBuilder extends BackboneElementBuilder {
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       type: type ?? this.type,
-      targetX: targetX ??
-          targetUri ??
-          targetAttachment ??
-          targetCanonical ??
-          targetReference ??
-          targetMarkdown ??
+      targetX: singleChoice<TargetXArtifactAssessmentRelatesToBuilder>(
+              'ArtifactAssessmentRelatesToBuilder.target[x]', [
+            targetX,
+            targetUri,
+            targetAttachment,
+            targetCanonical,
+            targetReference,
+            targetMarkdown
+          ]) ??
           this.targetX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
@@ -2149,7 +2157,7 @@ class ArtifactAssessmentContentBuilder extends BackboneElementBuilder {
   factory ArtifactAssessmentContentBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ArtifactAssessmentContentBuilder.fromJson(json);
     } else {

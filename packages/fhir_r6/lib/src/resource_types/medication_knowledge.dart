@@ -256,7 +256,7 @@ class MedicationKnowledge extends DomainResource {
   factory MedicationKnowledge.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationKnowledge.fromJson(json);
     } else {
@@ -1006,7 +1006,7 @@ class MedicationKnowledgeRelatedMedicationKnowledge extends BackboneElement {
   factory MedicationKnowledgeRelatedMedicationKnowledge.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationKnowledgeRelatedMedicationKnowledge.fromJson(json);
     } else {
@@ -1308,7 +1308,7 @@ class MedicationKnowledgeMonograph extends BackboneElement {
   factory MedicationKnowledgeMonograph.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationKnowledgeMonograph.fromJson(json);
     } else {
@@ -1629,7 +1629,7 @@ class MedicationKnowledgeCost extends BackboneElement {
   factory MedicationKnowledgeCost.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationKnowledgeCost.fromJson(json);
     } else {
@@ -1987,7 +1987,7 @@ class MedicationKnowledgeMonitoringProgram extends BackboneElement {
   factory MedicationKnowledgeMonitoringProgram.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationKnowledgeMonitoringProgram.fromJson(json);
     } else {
@@ -2297,7 +2297,7 @@ class MedicationKnowledgeIndicationGuideline extends BackboneElement {
   factory MedicationKnowledgeIndicationGuideline.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationKnowledgeIndicationGuideline.fromJson(json);
     } else {
@@ -2619,7 +2619,7 @@ class MedicationKnowledgeDosingGuideline extends BackboneElement {
   factory MedicationKnowledgeDosingGuideline.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationKnowledgeDosingGuideline.fromJson(json);
     } else {
@@ -2967,7 +2967,7 @@ class MedicationKnowledgeDosage extends BackboneElement {
   factory MedicationKnowledgeDosage.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationKnowledgeDosage.fromJson(json);
     } else {
@@ -3192,7 +3192,7 @@ class MedicationKnowledgePatientCharacteristic extends BackboneElement {
   /// Primary constructor for
   /// [MedicationKnowledgePatientCharacteristic]
 
-  const MedicationKnowledgePatientCharacteristic({
+  MedicationKnowledgePatientCharacteristic({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -3202,7 +3202,9 @@ class MedicationKnowledgePatientCharacteristic extends BackboneElement {
     Quantity? valueQuantity,
     Range? valueRange,
     super.disallowExtensions,
-  })  : valueX = valueX ?? valueCodeableConcept ?? valueQuantity ?? valueRange,
+  })  : valueX = singleChoice<ValueXMedicationKnowledgePatientCharacteristic>(
+            'MedicationKnowledgePatientCharacteristic.value[x]',
+            [valueX, valueCodeableConcept, valueQuantity, valueRange]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -3276,7 +3278,7 @@ class MedicationKnowledgePatientCharacteristic extends BackboneElement {
   factory MedicationKnowledgePatientCharacteristic.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationKnowledgePatientCharacteristic.fromJson(json);
     } else {
@@ -3534,7 +3536,7 @@ class MedicationKnowledgeMedicineClassification extends BackboneElement {
   /// Primary constructor for
   /// [MedicationKnowledgeMedicineClassification]
 
-  const MedicationKnowledgeMedicineClassification({
+  MedicationKnowledgeMedicineClassification({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -3544,7 +3546,10 @@ class MedicationKnowledgeMedicineClassification extends BackboneElement {
     FhirUri? sourceUri,
     this.classification,
     super.disallowExtensions,
-  })  : sourceX = sourceX ?? sourceString ?? sourceUri,
+  })  : sourceX =
+            singleChoice<SourceXMedicationKnowledgeMedicineClassification>(
+                'MedicationKnowledgeMedicineClassification.source[x]',
+                [sourceX, sourceString, sourceUri]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -3624,7 +3629,7 @@ class MedicationKnowledgeMedicineClassification extends BackboneElement {
   factory MedicationKnowledgeMedicineClassification.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationKnowledgeMedicineClassification.fromJson(json);
     } else {
@@ -3973,7 +3978,7 @@ class MedicationKnowledgePackaging extends BackboneElement {
   factory MedicationKnowledgePackaging.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationKnowledgePackaging.fromJson(json);
     } else {
@@ -4296,7 +4301,7 @@ class MedicationKnowledgeStorageGuideline extends BackboneElement {
   factory MedicationKnowledgeStorageGuideline.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationKnowledgeStorageGuideline.fromJson(json);
     } else {
@@ -4648,7 +4653,7 @@ class MedicationKnowledgeEnvironmentalSetting extends BackboneElement {
   factory MedicationKnowledgeEnvironmentalSetting.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationKnowledgeEnvironmentalSetting.fromJson(json);
     } else {
@@ -4991,7 +4996,7 @@ class MedicationKnowledgeRegulatory extends BackboneElement {
   factory MedicationKnowledgeRegulatory.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationKnowledgeRegulatory.fromJson(json);
     } else {
@@ -5334,7 +5339,7 @@ class MedicationKnowledgeSubstitution extends BackboneElement {
   factory MedicationKnowledgeSubstitution.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationKnowledgeSubstitution.fromJson(json);
     } else {
@@ -5636,7 +5641,7 @@ class MedicationKnowledgeMaxDispense extends BackboneElement {
   factory MedicationKnowledgeMaxDispense.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationKnowledgeMaxDispense.fromJson(json);
     } else {
@@ -5966,7 +5971,7 @@ class MedicationKnowledgeDefinitional extends BackboneElement {
   factory MedicationKnowledgeDefinitional.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationKnowledgeDefinitional.fromJson(json);
     } else {
@@ -6252,7 +6257,7 @@ class MedicationKnowledgeIngredient extends BackboneElement {
   /// Primary constructor for
   /// [MedicationKnowledgeIngredient]
 
-  const MedicationKnowledgeIngredient({
+  MedicationKnowledgeIngredient({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -6263,10 +6268,13 @@ class MedicationKnowledgeIngredient extends BackboneElement {
     CodeableConcept? strengthCodeableConcept,
     Quantity? strengthQuantity,
     super.disallowExtensions,
-  })  : strengthX = strengthX ??
-            strengthRatio ??
-            strengthCodeableConcept ??
-            strengthQuantity,
+  })  : strengthX = singleChoice<StrengthXMedicationKnowledgeIngredient>(
+            'MedicationKnowledgeIngredient.strength[x]', [
+          strengthX,
+          strengthRatio,
+          strengthCodeableConcept,
+          strengthQuantity
+        ]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -6345,7 +6353,7 @@ class MedicationKnowledgeIngredient extends BackboneElement {
   factory MedicationKnowledgeIngredient.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationKnowledgeIngredient.fromJson(json);
     } else {
@@ -6627,7 +6635,7 @@ class MedicationKnowledgeDrugCharacteristic extends BackboneElement {
   /// Primary constructor for
   /// [MedicationKnowledgeDrugCharacteristic]
 
-  const MedicationKnowledgeDrugCharacteristic({
+  MedicationKnowledgeDrugCharacteristic({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -6639,12 +6647,15 @@ class MedicationKnowledgeDrugCharacteristic extends BackboneElement {
     FhirBase64Binary? valueBase64Binary,
     Attachment? valueAttachment,
     super.disallowExtensions,
-  })  : valueX = valueX ??
-            valueCodeableConcept ??
-            valueString ??
-            valueQuantity ??
-            valueBase64Binary ??
-            valueAttachment,
+  })  : valueX = singleChoice<ValueXMedicationKnowledgeDrugCharacteristic>(
+            'MedicationKnowledgeDrugCharacteristic.value[x]', [
+          valueX,
+          valueCodeableConcept,
+          valueString,
+          valueQuantity,
+          valueBase64Binary,
+          valueAttachment
+        ]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -6720,7 +6731,7 @@ class MedicationKnowledgeDrugCharacteristic extends BackboneElement {
   factory MedicationKnowledgeDrugCharacteristic.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationKnowledgeDrugCharacteristic.fromJson(json);
     } else {

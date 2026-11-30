@@ -5,6 +5,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         ActivityDefinitionDynamicValue,
         ActivityDefinitionParticipant,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -89,20 +91,29 @@ class ActivityDefinitionBuilder extends MetadataResourceBuilder {
     this.observationResultRequirement,
     this.transform,
     this.dynamicValue,
-  })  : versionAlgorithmX = versionAlgorithmX ??
-            versionAlgorithmString ??
-            versionAlgorithmCoding,
-        subjectX = subjectX ??
-            subjectCodeableConcept ??
-            subjectReference ??
-            subjectCanonical,
-        timingX = timingX ??
-            timingTiming ??
-            timingAge ??
-            timingRange ??
-            timingDuration,
-        asNeededX = asNeededX ?? asNeededBoolean ?? asNeededCodeableConcept,
-        productX = productX ?? productReference ?? productCodeableConcept,
+  })  : versionAlgorithmX =
+            singleChoice<VersionAlgorithmXActivityDefinitionBuilder>(
+                'ActivityDefinitionBuilder.versionAlgorithm[x]', [
+          versionAlgorithmX,
+          versionAlgorithmString,
+          versionAlgorithmCoding
+        ]),
+        subjectX = singleChoice<SubjectXActivityDefinitionBuilder>(
+            'ActivityDefinitionBuilder.subject[x]', [
+          subjectX,
+          subjectCodeableConcept,
+          subjectReference,
+          subjectCanonical
+        ]),
+        timingX = singleChoice<TimingXActivityDefinitionBuilder>(
+            'ActivityDefinitionBuilder.timing[x]',
+            [timingX, timingTiming, timingAge, timingRange, timingDuration]),
+        asNeededX = singleChoice<AsNeededXActivityDefinitionBuilder>(
+            'ActivityDefinitionBuilder.asNeeded[x]',
+            [asNeededX, asNeededBoolean, asNeededCodeableConcept]),
+        productX = singleChoice<ProductXActivityDefinitionBuilder>(
+            'ActivityDefinitionBuilder.product[x]',
+            [productX, productReference, productCodeableConcept]),
         super(
           objectPath: 'ActivityDefinition',
           resourceType: R6ResourceType.ActivityDefinition,
@@ -580,7 +591,7 @@ class ActivityDefinitionBuilder extends MetadataResourceBuilder {
   factory ActivityDefinitionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ActivityDefinitionBuilder.fromJson(json);
     } else {
@@ -3186,19 +3197,26 @@ class ActivityDefinitionBuilder extends MetadataResourceBuilder {
       url: url ?? this.url,
       identifier: identifier ?? this.identifier,
       version: version ?? this.version,
-      versionAlgorithmX: versionAlgorithmX ??
-          versionAlgorithmString ??
-          versionAlgorithmCoding ??
-          this.versionAlgorithmX,
+      versionAlgorithmX:
+          singleChoice<VersionAlgorithmXActivityDefinitionBuilder>(
+                  'ActivityDefinitionBuilder.versionAlgorithm[x]', [
+                versionAlgorithmX,
+                versionAlgorithmString,
+                versionAlgorithmCoding
+              ]) ??
+              this.versionAlgorithmX,
       name: name ?? this.name,
       title: title ?? this.title,
       subtitle: subtitle ?? this.subtitle,
       status: status ?? this.status,
       experimental: experimental ?? this.experimental,
-      subjectX: subjectX ??
-          subjectCodeableConcept ??
-          subjectReference ??
-          subjectCanonical ??
+      subjectX: singleChoice<SubjectXActivityDefinitionBuilder>(
+              'ActivityDefinitionBuilder.subject[x]', [
+            subjectX,
+            subjectCodeableConcept,
+            subjectReference,
+            subjectCanonical
+          ]) ??
           this.subjectX,
       date: date ?? this.date,
       publisher: publisher ?? this.publisher,
@@ -3226,21 +3244,24 @@ class ActivityDefinitionBuilder extends MetadataResourceBuilder {
       intent: intent ?? this.intent,
       priority: priority ?? this.priority,
       doNotPerform: doNotPerform ?? this.doNotPerform,
-      timingX: timingX ??
-          timingTiming ??
-          timingAge ??
-          timingRange ??
-          timingDuration ??
+      timingX: singleChoice<TimingXActivityDefinitionBuilder>(
+              'ActivityDefinitionBuilder.timing[x]', [
+            timingX,
+            timingTiming,
+            timingAge,
+            timingRange,
+            timingDuration
+          ]) ??
           this.timingX,
-      asNeededX: asNeededX ??
-          asNeededBoolean ??
-          asNeededCodeableConcept ??
+      asNeededX: singleChoice<AsNeededXActivityDefinitionBuilder>(
+              'ActivityDefinitionBuilder.asNeeded[x]',
+              [asNeededX, asNeededBoolean, asNeededCodeableConcept]) ??
           this.asNeededX,
       location: location ?? this.location,
       participant: participant ?? this.participant,
-      productX: productX ??
-          productReference ??
-          productCodeableConcept ??
+      productX: singleChoice<ProductXActivityDefinitionBuilder>(
+              'ActivityDefinitionBuilder.product[x]',
+              [productX, productReference, productCodeableConcept]) ??
           this.productX,
       quantity: quantity ?? this.quantity,
       dosage: dosage ?? this.dosage,
@@ -3744,7 +3765,7 @@ class ActivityDefinitionParticipantBuilder extends BackboneElementBuilder {
   factory ActivityDefinitionParticipantBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ActivityDefinitionParticipantBuilder.fromJson(json);
     } else {
@@ -4323,7 +4344,7 @@ class ActivityDefinitionDynamicValueBuilder extends BackboneElementBuilder {
   factory ActivityDefinitionDynamicValueBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ActivityDefinitionDynamicValueBuilder.fromJson(json);
     } else {

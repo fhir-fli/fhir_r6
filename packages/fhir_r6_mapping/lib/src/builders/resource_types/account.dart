@@ -8,6 +8,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         AccountGuarantor,
         AccountProcedure,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -298,7 +300,7 @@ class AccountBuilder extends DomainResourceBuilder {
   factory AccountBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AccountBuilder.fromJson(json);
     } else {
@@ -1590,7 +1592,7 @@ class AccountCoverageBuilder extends BackboneElementBuilder {
   factory AccountCoverageBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AccountCoverageBuilder.fromJson(json);
     } else {
@@ -2069,7 +2071,7 @@ class AccountGuarantorBuilder extends BackboneElementBuilder {
   factory AccountGuarantorBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AccountGuarantorBuilder.fromJson(json);
     } else {
@@ -2632,7 +2634,7 @@ class AccountDiagnosisBuilder extends BackboneElementBuilder {
   factory AccountDiagnosisBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AccountDiagnosisBuilder.fromJson(json);
     } else {
@@ -3310,7 +3312,7 @@ class AccountProcedureBuilder extends BackboneElementBuilder {
   factory AccountProcedureBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AccountProcedureBuilder.fromJson(json);
     } else {
@@ -3959,7 +3961,7 @@ class AccountBalanceBuilder extends BackboneElementBuilder {
   factory AccountBalanceBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AccountBalanceBuilder.fromJson(json);
     } else {

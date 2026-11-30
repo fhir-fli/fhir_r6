@@ -9,6 +9,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         SubstancePolymerRepeatUnit,
         SubstancePolymerStartingMaterial,
         SubstancePolymerStructuralRepresentation,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -198,7 +200,7 @@ class SubstancePolymerBuilder extends DomainResourceBuilder {
   factory SubstancePolymerBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstancePolymerBuilder.fromJson(json);
     } else {
@@ -1031,7 +1033,7 @@ class SubstancePolymerMonomerSetBuilder extends BackboneElementBuilder {
   factory SubstancePolymerMonomerSetBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstancePolymerMonomerSetBuilder.fromJson(json);
     } else {
@@ -1500,7 +1502,7 @@ class SubstancePolymerStartingMaterialBuilder extends BackboneElementBuilder {
   factory SubstancePolymerStartingMaterialBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstancePolymerStartingMaterialBuilder.fromJson(json);
     } else {
@@ -2034,7 +2036,7 @@ class SubstancePolymerRepeatBuilder extends BackboneElementBuilder {
   factory SubstancePolymerRepeatBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstancePolymerRepeatBuilder.fromJson(json);
     } else {
@@ -2562,7 +2564,7 @@ class SubstancePolymerRepeatUnitBuilder extends BackboneElementBuilder {
   factory SubstancePolymerRepeatUnitBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstancePolymerRepeatUnitBuilder.fromJson(json);
     } else {
@@ -3176,7 +3178,7 @@ class SubstancePolymerDegreeOfPolymerisationBuilder
   factory SubstancePolymerDegreeOfPolymerisationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstancePolymerDegreeOfPolymerisationBuilder.fromJson(json);
     } else {
@@ -3756,7 +3758,7 @@ class SubstancePolymerStructuralRepresentationBuilder
   factory SubstancePolymerStructuralRepresentationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstancePolymerStructuralRepresentationBuilder.fromJson(json);
     } else {

@@ -11,7 +11,7 @@ class SubscriptionTopic extends CanonicalResource {
   /// Primary constructor for
   /// [SubscriptionTopic]
 
-  const SubscriptionTopic({
+  SubscriptionTopic({
     super.id,
     super.meta,
     super.implicitRules,
@@ -44,9 +44,12 @@ class SubscriptionTopic extends CanonicalResource {
     this.lastReviewDate,
     this.effectivePeriod,
     this.trigger,
-  })  : versionAlgorithmX = versionAlgorithmX ??
-            versionAlgorithmString ??
-            versionAlgorithmCoding,
+  })  : versionAlgorithmX = singleChoice<VersionAlgorithmXSubscriptionTopic>(
+            'SubscriptionTopic.versionAlgorithm[x]', [
+          versionAlgorithmX,
+          versionAlgorithmString,
+          versionAlgorithmCoding
+        ]),
         super(
           resourceType: R6ResourceType.SubscriptionTopic,
         );
@@ -258,7 +261,7 @@ class SubscriptionTopic extends CanonicalResource {
   factory SubscriptionTopic.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubscriptionTopic.fromJson(json);
     } else {
@@ -1067,7 +1070,7 @@ class SubscriptionTopicTrigger extends BackboneElement {
   factory SubscriptionTopicTrigger.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubscriptionTopicTrigger.fromJson(json);
     } else {
@@ -1518,7 +1521,7 @@ class SubscriptionTopicQueryCriteria extends BackboneElement {
   factory SubscriptionTopicQueryCriteria.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubscriptionTopicQueryCriteria.fromJson(json);
     } else {
@@ -1916,7 +1919,7 @@ class SubscriptionTopicCanFilterBy extends BackboneElement {
   factory SubscriptionTopicCanFilterBy.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubscriptionTopicCanFilterBy.fromJson(json);
     } else {
@@ -2318,7 +2321,7 @@ class SubscriptionTopicNotificationShape extends BackboneElement {
   factory SubscriptionTopicNotificationShape.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubscriptionTopicNotificationShape.fromJson(json);
     } else {
@@ -2675,7 +2678,7 @@ class SubscriptionTopicRelatedQuery extends BackboneElement {
   factory SubscriptionTopicRelatedQuery.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubscriptionTopicRelatedQuery.fromJson(json);
     } else {

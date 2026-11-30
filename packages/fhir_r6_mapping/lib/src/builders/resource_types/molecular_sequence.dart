@@ -10,6 +10,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         MolecularSequenceRepeated,
         MolecularSequenceSequenceElement,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -219,7 +221,7 @@ class MolecularSequenceBuilder extends DomainResourceBuilder {
   factory MolecularSequenceBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MolecularSequenceBuilder.fromJson(json);
     } else {
@@ -1103,7 +1105,7 @@ class MolecularSequenceLiteralBuilder extends BackboneElementBuilder {
   factory MolecularSequenceLiteralBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MolecularSequenceLiteralBuilder.fromJson(json);
     } else {
@@ -1533,7 +1535,7 @@ class MolecularSequenceRelativeBuilder extends BackboneElementBuilder {
   factory MolecularSequenceRelativeBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MolecularSequenceRelativeBuilder.fromJson(json);
     } else {
@@ -2018,7 +2020,7 @@ class MolecularSequenceEditBuilder extends BackboneElementBuilder {
   factory MolecularSequenceEditBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MolecularSequenceEditBuilder.fromJson(json);
     } else {
@@ -2675,7 +2677,7 @@ class MolecularSequenceExtractedBuilder extends BackboneElementBuilder {
   factory MolecularSequenceExtractedBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MolecularSequenceExtractedBuilder.fromJson(json);
     } else {
@@ -3273,7 +3275,7 @@ class MolecularSequenceRepeatedBuilder extends BackboneElementBuilder {
   factory MolecularSequenceRepeatedBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MolecularSequenceRepeatedBuilder.fromJson(json);
     } else {
@@ -3734,7 +3736,7 @@ class MolecularSequenceConcatenatedBuilder extends BackboneElementBuilder {
   factory MolecularSequenceConcatenatedBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MolecularSequenceConcatenatedBuilder.fromJson(json);
     } else {
@@ -4156,7 +4158,7 @@ class MolecularSequenceSequenceElementBuilder extends BackboneElementBuilder {
   factory MolecularSequenceSequenceElementBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MolecularSequenceSequenceElementBuilder.fromJson(json);
     } else {

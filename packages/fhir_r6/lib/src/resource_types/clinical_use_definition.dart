@@ -191,7 +191,7 @@ class ClinicalUseDefinition extends DomainResource {
   factory ClinicalUseDefinition.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ClinicalUseDefinition.fromJson(json);
     } else {
@@ -797,7 +797,7 @@ class ClinicalUseDefinitionContraindication extends BackboneElement {
   factory ClinicalUseDefinitionContraindication.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ClinicalUseDefinitionContraindication.fromJson(json);
     } else {
@@ -1184,7 +1184,7 @@ class ClinicalUseDefinitionOtherTherapy extends BackboneElement {
   factory ClinicalUseDefinitionOtherTherapy.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ClinicalUseDefinitionOtherTherapy.fromJson(json);
     } else {
@@ -1411,7 +1411,7 @@ class ClinicalUseDefinitionIndication extends BackboneElement {
   /// Primary constructor for
   /// [ClinicalUseDefinitionIndication]
 
-  const ClinicalUseDefinitionIndication({
+  ClinicalUseDefinitionIndication({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -1426,7 +1426,9 @@ class ClinicalUseDefinitionIndication extends BackboneElement {
     this.applicability,
     this.otherTherapy,
     super.disallowExtensions,
-  })  : durationX = durationX ?? durationRange ?? durationString,
+  })  : durationX = singleChoice<DurationXClinicalUseDefinitionIndication>(
+            'ClinicalUseDefinitionIndication.duration[x]',
+            [durationX, durationRange, durationString]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -1535,7 +1537,7 @@ class ClinicalUseDefinitionIndication extends BackboneElement {
   factory ClinicalUseDefinitionIndication.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ClinicalUseDefinitionIndication.fromJson(json);
     } else {
@@ -2006,7 +2008,7 @@ class ClinicalUseDefinitionInteraction extends BackboneElement {
   factory ClinicalUseDefinitionInteraction.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ClinicalUseDefinitionInteraction.fromJson(json);
     } else {
@@ -2367,7 +2369,7 @@ class ClinicalUseDefinitionInteractant extends BackboneElement {
   factory ClinicalUseDefinitionInteractant.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ClinicalUseDefinitionInteractant.fromJson(json);
     } else {
@@ -2676,7 +2678,7 @@ class ClinicalUseDefinitionUndesirableEffect extends BackboneElement {
   factory ClinicalUseDefinitionUndesirableEffect.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ClinicalUseDefinitionUndesirableEffect.fromJson(json);
     } else {
@@ -3003,7 +3005,7 @@ class ClinicalUseDefinitionWarning extends BackboneElement {
   factory ClinicalUseDefinitionWarning.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ClinicalUseDefinitionWarning.fromJson(json);
     } else {

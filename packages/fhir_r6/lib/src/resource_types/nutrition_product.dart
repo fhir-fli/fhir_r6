@@ -187,7 +187,7 @@ class NutritionProduct extends DomainResource {
   factory NutritionProduct.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NutritionProduct.fromJson(json);
     } else {
@@ -671,7 +671,7 @@ class NutritionProductNutrient extends BackboneElement {
   /// Primary constructor for
   /// [NutritionProductNutrient]
 
-  const NutritionProductNutrient({
+  NutritionProductNutrient({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -680,7 +680,9 @@ class NutritionProductNutrient extends BackboneElement {
     Ratio? amountRatio,
     Quantity? amountQuantity,
     super.disallowExtensions,
-  })  : amountX = amountX ?? amountRatio ?? amountQuantity,
+  })  : amountX = singleChoice<AmountXNutritionProductNutrient>(
+            'NutritionProductNutrient.amount[x]',
+            [amountX, amountRatio, amountQuantity]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -752,7 +754,7 @@ class NutritionProductNutrient extends BackboneElement {
   factory NutritionProductNutrient.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NutritionProductNutrient.fromJson(json);
     } else {
@@ -1000,7 +1002,7 @@ class NutritionProductIngredient extends BackboneElement {
   /// Primary constructor for
   /// [NutritionProductIngredient]
 
-  const NutritionProductIngredient({
+  NutritionProductIngredient({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -1010,7 +1012,9 @@ class NutritionProductIngredient extends BackboneElement {
     Quantity? amountQuantity,
     this.allergen,
     super.disallowExtensions,
-  })  : amountX = amountX ?? amountRatio ?? amountQuantity,
+  })  : amountX = singleChoice<AmountXNutritionProductIngredient>(
+            'NutritionProductIngredient.amount[x]',
+            [amountX, amountRatio, amountQuantity]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -1087,7 +1091,7 @@ class NutritionProductIngredient extends BackboneElement {
   factory NutritionProductIngredient.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NutritionProductIngredient.fromJson(json);
     } else {
@@ -1437,7 +1441,7 @@ class NutritionProductCharacteristic extends BackboneElement {
   factory NutritionProductCharacteristic.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NutritionProductCharacteristic.fromJson(json);
     } else {
@@ -1817,7 +1821,7 @@ class NutritionProductInstance extends BackboneElement {
   factory NutritionProductInstance.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NutritionProductInstance.fromJson(json);
     } else {

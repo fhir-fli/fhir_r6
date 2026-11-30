@@ -5,6 +5,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         DeviceAlertCondition,
         DeviceAlertSignal,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -220,7 +222,7 @@ class DeviceAlertBuilder extends DomainResourceBuilder {
   factory DeviceAlertBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceAlertBuilder.fromJson(json);
     } else {
@@ -1221,7 +1223,7 @@ class DeviceAlertConditionBuilder extends BackboneElementBuilder {
   factory DeviceAlertConditionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceAlertConditionBuilder.fromJson(json);
     } else {
@@ -1826,7 +1828,7 @@ class DeviceAlertSignalBuilder extends BackboneElementBuilder {
   factory DeviceAlertSignalBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceAlertSignalBuilder.fromJson(json);
     } else {

@@ -140,7 +140,7 @@ class SubstanceProtein extends DomainResource {
   factory SubstanceProtein.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceProtein.fromJson(json);
     } else {
@@ -617,7 +617,7 @@ class SubstanceProteinSubunit extends BackboneElement {
   factory SubstanceProteinSubunit.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceProteinSubunit.fromJson(json);
     } else {

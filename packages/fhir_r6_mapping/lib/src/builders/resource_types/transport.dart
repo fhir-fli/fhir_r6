@@ -6,6 +6,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         TransportInput,
         TransportOutput,
         TransportRestriction,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -376,7 +378,7 @@ class TransportBuilder extends DomainResourceBuilder {
   factory TransportBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TransportBuilder.fromJson(json);
     } else {
@@ -2079,7 +2081,7 @@ class TransportRestrictionBuilder extends BackboneElementBuilder {
   factory TransportRestrictionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TransportRestrictionBuilder.fromJson(json);
     } else {
@@ -2550,61 +2552,64 @@ class TransportInputBuilder extends BackboneElementBuilder {
     DosageBuilder? valueDosage,
     FhirMetaBuilder? valueMeta,
     super.disallowExtensions,
-  })  : valueX = valueX ??
-            valueBase64Binary ??
-            valueBoolean ??
-            valueCanonical ??
-            valueCode ??
-            valueDate ??
-            valueDateTime ??
-            valueDecimal ??
-            valueId ??
-            valueInstant ??
-            valueInteger ??
-            valueInteger64 ??
-            valueMarkdown ??
-            valueOid ??
-            valuePositiveInt ??
-            valueString ??
-            valueTime ??
-            valueUnsignedInt ??
-            valueUri ??
-            valueUrl ??
-            valueUuid ??
-            valueAddress ??
-            valueAge ??
-            valueAnnotation ??
-            valueAttachment ??
-            valueCodeableConcept ??
-            valueCodeableReference ??
-            valueCoding ??
-            valueContactPoint ??
-            valueCount ??
-            valueDistance ??
-            valueDuration ??
-            valueHumanName ??
-            valueIdentifier ??
-            valueMoney ??
-            valuePeriod ??
-            valueQuantity ??
-            valueRange ??
-            valueRatio ??
-            valueRatioRange ??
-            valueReference ??
-            valueSampledData ??
-            valueSignature ??
-            valueTiming ??
-            valueContactDetail ??
-            valueDataRequirement ??
-            valueExpression ??
-            valueParameterDefinition ??
-            valueRelatedArtifact ??
-            valueTriggerDefinition ??
-            valueUsageContext ??
-            valueAvailability ??
-            valueExtendedContactDetail ??
-            valueDosage ??
-            valueMeta,
+  })  : valueX = singleChoice<ValueXTransportInputBuilder>(
+            'TransportInputBuilder.value[x]', [
+          valueX,
+          valueBase64Binary,
+          valueBoolean,
+          valueCanonical,
+          valueCode,
+          valueDate,
+          valueDateTime,
+          valueDecimal,
+          valueId,
+          valueInstant,
+          valueInteger,
+          valueInteger64,
+          valueMarkdown,
+          valueOid,
+          valuePositiveInt,
+          valueString,
+          valueTime,
+          valueUnsignedInt,
+          valueUri,
+          valueUrl,
+          valueUuid,
+          valueAddress,
+          valueAge,
+          valueAnnotation,
+          valueAttachment,
+          valueCodeableConcept,
+          valueCodeableReference,
+          valueCoding,
+          valueContactPoint,
+          valueCount,
+          valueDistance,
+          valueDuration,
+          valueHumanName,
+          valueIdentifier,
+          valueMoney,
+          valuePeriod,
+          valueQuantity,
+          valueRange,
+          valueRatio,
+          valueRatioRange,
+          valueReference,
+          valueSampledData,
+          valueSignature,
+          valueTiming,
+          valueContactDetail,
+          valueDataRequirement,
+          valueExpression,
+          valueParameterDefinition,
+          valueRelatedArtifact,
+          valueTriggerDefinition,
+          valueUsageContext,
+          valueAvailability,
+          valueExtendedContactDetail,
+          valueDosage,
+          valueMeta
+        ]),
         super(
           objectPath: 'Transport.input',
         );
@@ -2747,7 +2752,7 @@ class TransportInputBuilder extends BackboneElementBuilder {
   factory TransportInputBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TransportInputBuilder.fromJson(json);
     } else {
@@ -4624,61 +4629,64 @@ class TransportInputBuilder extends BackboneElementBuilder {
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       type: type ?? this.type,
-      valueX: valueX ??
-          valueBase64Binary ??
-          valueBoolean ??
-          valueCanonical ??
-          valueCode ??
-          valueDate ??
-          valueDateTime ??
-          valueDecimal ??
-          valueId ??
-          valueInstant ??
-          valueInteger ??
-          valueInteger64 ??
-          valueMarkdown ??
-          valueOid ??
-          valuePositiveInt ??
-          valueString ??
-          valueTime ??
-          valueUnsignedInt ??
-          valueUri ??
-          valueUrl ??
-          valueUuid ??
-          valueAddress ??
-          valueAge ??
-          valueAnnotation ??
-          valueAttachment ??
-          valueCodeableConcept ??
-          valueCodeableReference ??
-          valueCoding ??
-          valueContactPoint ??
-          valueCount ??
-          valueDistance ??
-          valueDuration ??
-          valueHumanName ??
-          valueIdentifier ??
-          valueMoney ??
-          valuePeriod ??
-          valueQuantity ??
-          valueRange ??
-          valueRatio ??
-          valueRatioRange ??
-          valueReference ??
-          valueSampledData ??
-          valueSignature ??
-          valueTiming ??
-          valueContactDetail ??
-          valueDataRequirement ??
-          valueExpression ??
-          valueParameterDefinition ??
-          valueRelatedArtifact ??
-          valueTriggerDefinition ??
-          valueUsageContext ??
-          valueAvailability ??
-          valueExtendedContactDetail ??
-          valueDosage ??
-          valueMeta ??
+      valueX: singleChoice<ValueXTransportInputBuilder>(
+              'TransportInputBuilder.value[x]', [
+            valueX,
+            valueBase64Binary,
+            valueBoolean,
+            valueCanonical,
+            valueCode,
+            valueDate,
+            valueDateTime,
+            valueDecimal,
+            valueId,
+            valueInstant,
+            valueInteger,
+            valueInteger64,
+            valueMarkdown,
+            valueOid,
+            valuePositiveInt,
+            valueString,
+            valueTime,
+            valueUnsignedInt,
+            valueUri,
+            valueUrl,
+            valueUuid,
+            valueAddress,
+            valueAge,
+            valueAnnotation,
+            valueAttachment,
+            valueCodeableConcept,
+            valueCodeableReference,
+            valueCoding,
+            valueContactPoint,
+            valueCount,
+            valueDistance,
+            valueDuration,
+            valueHumanName,
+            valueIdentifier,
+            valueMoney,
+            valuePeriod,
+            valueQuantity,
+            valueRange,
+            valueRatio,
+            valueRatioRange,
+            valueReference,
+            valueSampledData,
+            valueSignature,
+            valueTiming,
+            valueContactDetail,
+            valueDataRequirement,
+            valueExpression,
+            valueParameterDefinition,
+            valueRelatedArtifact,
+            valueTriggerDefinition,
+            valueUsageContext,
+            valueAvailability,
+            valueExtendedContactDetail,
+            valueDosage,
+            valueMeta
+          ]) ??
           this.valueX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
@@ -4807,61 +4815,64 @@ class TransportOutputBuilder extends BackboneElementBuilder {
     DosageBuilder? valueDosage,
     FhirMetaBuilder? valueMeta,
     super.disallowExtensions,
-  })  : valueX = valueX ??
-            valueBase64Binary ??
-            valueBoolean ??
-            valueCanonical ??
-            valueCode ??
-            valueDate ??
-            valueDateTime ??
-            valueDecimal ??
-            valueId ??
-            valueInstant ??
-            valueInteger ??
-            valueInteger64 ??
-            valueMarkdown ??
-            valueOid ??
-            valuePositiveInt ??
-            valueString ??
-            valueTime ??
-            valueUnsignedInt ??
-            valueUri ??
-            valueUrl ??
-            valueUuid ??
-            valueAddress ??
-            valueAge ??
-            valueAnnotation ??
-            valueAttachment ??
-            valueCodeableConcept ??
-            valueCodeableReference ??
-            valueCoding ??
-            valueContactPoint ??
-            valueCount ??
-            valueDistance ??
-            valueDuration ??
-            valueHumanName ??
-            valueIdentifier ??
-            valueMoney ??
-            valuePeriod ??
-            valueQuantity ??
-            valueRange ??
-            valueRatio ??
-            valueRatioRange ??
-            valueReference ??
-            valueSampledData ??
-            valueSignature ??
-            valueTiming ??
-            valueContactDetail ??
-            valueDataRequirement ??
-            valueExpression ??
-            valueParameterDefinition ??
-            valueRelatedArtifact ??
-            valueTriggerDefinition ??
-            valueUsageContext ??
-            valueAvailability ??
-            valueExtendedContactDetail ??
-            valueDosage ??
-            valueMeta,
+  })  : valueX = singleChoice<ValueXTransportOutputBuilder>(
+            'TransportOutputBuilder.value[x]', [
+          valueX,
+          valueBase64Binary,
+          valueBoolean,
+          valueCanonical,
+          valueCode,
+          valueDate,
+          valueDateTime,
+          valueDecimal,
+          valueId,
+          valueInstant,
+          valueInteger,
+          valueInteger64,
+          valueMarkdown,
+          valueOid,
+          valuePositiveInt,
+          valueString,
+          valueTime,
+          valueUnsignedInt,
+          valueUri,
+          valueUrl,
+          valueUuid,
+          valueAddress,
+          valueAge,
+          valueAnnotation,
+          valueAttachment,
+          valueCodeableConcept,
+          valueCodeableReference,
+          valueCoding,
+          valueContactPoint,
+          valueCount,
+          valueDistance,
+          valueDuration,
+          valueHumanName,
+          valueIdentifier,
+          valueMoney,
+          valuePeriod,
+          valueQuantity,
+          valueRange,
+          valueRatio,
+          valueRatioRange,
+          valueReference,
+          valueSampledData,
+          valueSignature,
+          valueTiming,
+          valueContactDetail,
+          valueDataRequirement,
+          valueExpression,
+          valueParameterDefinition,
+          valueRelatedArtifact,
+          valueTriggerDefinition,
+          valueUsageContext,
+          valueAvailability,
+          valueExtendedContactDetail,
+          valueDosage,
+          valueMeta
+        ]),
         super(
           objectPath: 'Transport.output',
         );
@@ -5004,7 +5015,7 @@ class TransportOutputBuilder extends BackboneElementBuilder {
   factory TransportOutputBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TransportOutputBuilder.fromJson(json);
     } else {
@@ -6880,61 +6891,64 @@ class TransportOutputBuilder extends BackboneElementBuilder {
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       type: type ?? this.type,
-      valueX: valueX ??
-          valueBase64Binary ??
-          valueBoolean ??
-          valueCanonical ??
-          valueCode ??
-          valueDate ??
-          valueDateTime ??
-          valueDecimal ??
-          valueId ??
-          valueInstant ??
-          valueInteger ??
-          valueInteger64 ??
-          valueMarkdown ??
-          valueOid ??
-          valuePositiveInt ??
-          valueString ??
-          valueTime ??
-          valueUnsignedInt ??
-          valueUri ??
-          valueUrl ??
-          valueUuid ??
-          valueAddress ??
-          valueAge ??
-          valueAnnotation ??
-          valueAttachment ??
-          valueCodeableConcept ??
-          valueCodeableReference ??
-          valueCoding ??
-          valueContactPoint ??
-          valueCount ??
-          valueDistance ??
-          valueDuration ??
-          valueHumanName ??
-          valueIdentifier ??
-          valueMoney ??
-          valuePeriod ??
-          valueQuantity ??
-          valueRange ??
-          valueRatio ??
-          valueRatioRange ??
-          valueReference ??
-          valueSampledData ??
-          valueSignature ??
-          valueTiming ??
-          valueContactDetail ??
-          valueDataRequirement ??
-          valueExpression ??
-          valueParameterDefinition ??
-          valueRelatedArtifact ??
-          valueTriggerDefinition ??
-          valueUsageContext ??
-          valueAvailability ??
-          valueExtendedContactDetail ??
-          valueDosage ??
-          valueMeta ??
+      valueX: singleChoice<ValueXTransportOutputBuilder>(
+              'TransportOutputBuilder.value[x]', [
+            valueX,
+            valueBase64Binary,
+            valueBoolean,
+            valueCanonical,
+            valueCode,
+            valueDate,
+            valueDateTime,
+            valueDecimal,
+            valueId,
+            valueInstant,
+            valueInteger,
+            valueInteger64,
+            valueMarkdown,
+            valueOid,
+            valuePositiveInt,
+            valueString,
+            valueTime,
+            valueUnsignedInt,
+            valueUri,
+            valueUrl,
+            valueUuid,
+            valueAddress,
+            valueAge,
+            valueAnnotation,
+            valueAttachment,
+            valueCodeableConcept,
+            valueCodeableReference,
+            valueCoding,
+            valueContactPoint,
+            valueCount,
+            valueDistance,
+            valueDuration,
+            valueHumanName,
+            valueIdentifier,
+            valueMoney,
+            valuePeriod,
+            valueQuantity,
+            valueRange,
+            valueRatio,
+            valueRatioRange,
+            valueReference,
+            valueSampledData,
+            valueSignature,
+            valueTiming,
+            valueContactDetail,
+            valueDataRequirement,
+            valueExpression,
+            valueParameterDefinition,
+            valueRelatedArtifact,
+            valueTriggerDefinition,
+            valueUsageContext,
+            valueAvailability,
+            valueExtendedContactDetail,
+            valueDosage,
+            valueMeta
+          ]) ??
           this.valueX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations

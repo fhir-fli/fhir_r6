@@ -212,7 +212,7 @@ class GenomicStudy extends DomainResource {
   factory GenomicStudy.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return GenomicStudy.fromJson(json);
     } else {
@@ -958,7 +958,7 @@ class GenomicStudyAnalysis extends BackboneElement {
   factory GenomicStudyAnalysis.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return GenomicStudyAnalysis.fromJson(json);
     } else {
@@ -1498,7 +1498,7 @@ class GenomicStudyInput extends BackboneElement {
   /// Primary constructor for
   /// [GenomicStudyInput]
 
-  const GenomicStudyInput({
+  GenomicStudyInput({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -1508,8 +1508,9 @@ class GenomicStudyInput extends BackboneElement {
     Identifier? generatedByIdentifier,
     Reference? generatedByReference,
     super.disallowExtensions,
-  })  : generatedByX =
-            generatedByX ?? generatedByIdentifier ?? generatedByReference,
+  })  : generatedByX = singleChoice<GeneratedByXGenomicStudyInput>(
+            'GenomicStudyInput.generatedBy[x]',
+            [generatedByX, generatedByIdentifier, generatedByReference]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -1586,7 +1587,7 @@ class GenomicStudyInput extends BackboneElement {
   factory GenomicStudyInput.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return GenomicStudyInput.fromJson(json);
     } else {
@@ -1931,7 +1932,7 @@ class GenomicStudyOutput extends BackboneElement {
   factory GenomicStudyOutput.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return GenomicStudyOutput.fromJson(json);
     } else {
@@ -2234,7 +2235,7 @@ class GenomicStudyPerformer extends BackboneElement {
   factory GenomicStudyPerformer.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return GenomicStudyPerformer.fromJson(json);
     } else {
@@ -2539,7 +2540,7 @@ class GenomicStudyDevice extends BackboneElement {
   factory GenomicStudyDevice.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return GenomicStudyDevice.fromJson(json);
     } else {

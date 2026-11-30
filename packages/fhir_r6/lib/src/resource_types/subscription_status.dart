@@ -154,7 +154,7 @@ class SubscriptionStatus extends DomainResource {
   factory SubscriptionStatus.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubscriptionStatus.fromJson(json);
     } else {
@@ -662,7 +662,7 @@ class SubscriptionStatusNotificationEvent extends BackboneElement {
   factory SubscriptionStatusNotificationEvent.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubscriptionStatusNotificationEvent.fromJson(json);
     } else {
@@ -1052,7 +1052,7 @@ class SubscriptionStatusRelatedQuery extends BackboneElement {
   factory SubscriptionStatusRelatedQuery.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubscriptionStatusRelatedQuery.fromJson(json);
     } else {

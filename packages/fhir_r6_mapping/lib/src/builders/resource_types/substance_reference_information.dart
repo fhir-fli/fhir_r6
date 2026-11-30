@@ -6,6 +6,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         SubstanceReferenceInformationGene,
         SubstanceReferenceInformationGeneElement,
         SubstanceReferenceInformationTarget,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -175,7 +177,7 @@ class SubstanceReferenceInformationBuilder extends DomainResourceBuilder {
   factory SubstanceReferenceInformationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceReferenceInformationBuilder.fromJson(json);
     } else {
@@ -912,7 +914,7 @@ class SubstanceReferenceInformationGeneBuilder extends BackboneElementBuilder {
   factory SubstanceReferenceInformationGeneBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceReferenceInformationGeneBuilder.fromJson(json);
     } else {
@@ -1410,7 +1412,7 @@ class SubstanceReferenceInformationGeneElementBuilder
   factory SubstanceReferenceInformationGeneElementBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceReferenceInformationGeneElementBuilder.fromJson(json);
     } else {
@@ -1820,7 +1822,10 @@ class SubstanceReferenceInformationTargetBuilder
     this.amountType,
     this.source,
     super.disallowExtensions,
-  })  : amountX = amountX ?? amountQuantity ?? amountRange ?? amountString,
+  })  : amountX =
+            singleChoice<AmountXSubstanceReferenceInformationTargetBuilder>(
+                'SubstanceReferenceInformationTargetBuilder.amount[x]',
+                [amountX, amountQuantity, amountRange, amountString]),
         super(
           objectPath: 'SubstanceReferenceInformation.target',
         );
@@ -1951,7 +1956,7 @@ class SubstanceReferenceInformationTargetBuilder
   factory SubstanceReferenceInformationTargetBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceReferenceInformationTargetBuilder.fromJson(json);
     } else {
@@ -2500,10 +2505,9 @@ class SubstanceReferenceInformationTargetBuilder
       interaction: interaction ?? this.interaction,
       organism: organism ?? this.organism,
       organismType: organismType ?? this.organismType,
-      amountX: amountX ??
-          amountQuantity ??
-          amountRange ??
-          amountString ??
+      amountX: singleChoice<AmountXSubstanceReferenceInformationTargetBuilder>(
+              'SubstanceReferenceInformationTargetBuilder.amount[x]',
+              [amountX, amountQuantity, amountRange, amountString]) ??
           this.amountX,
       amountType: amountType ?? this.amountType,
       source: source ?? this.source,

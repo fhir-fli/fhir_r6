@@ -11,7 +11,7 @@ class ObservationDefinition extends MetadataResource {
   /// Primary constructor for
   /// [ObservationDefinition]
 
-  const ObservationDefinition({
+  ObservationDefinition({
     super.id,
     super.meta,
     super.implicitRules,
@@ -59,9 +59,13 @@ class ObservationDefinition extends MetadataResource {
     this.qualifiedValue,
     this.hasMember,
     this.component,
-  })  : versionAlgorithmX = versionAlgorithmX ??
-            versionAlgorithmString ??
-            versionAlgorithmCoding,
+  })  : versionAlgorithmX =
+            singleChoice<VersionAlgorithmXObservationDefinition>(
+                'ObservationDefinition.versionAlgorithm[x]', [
+          versionAlgorithmX,
+          versionAlgorithmString,
+          versionAlgorithmCoding
+        ]),
         super(
           resourceType: R6ResourceType.ObservationDefinition,
         );
@@ -360,7 +364,7 @@ class ObservationDefinition extends MetadataResource {
   factory ObservationDefinition.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ObservationDefinition.fromJson(json);
     } else {
@@ -1474,7 +1478,7 @@ class ObservationDefinitionQualifiedValue extends BackboneElement {
   factory ObservationDefinitionQualifiedValue.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ObservationDefinitionQualifiedValue.fromJson(json);
     } else {
@@ -2013,7 +2017,7 @@ class ObservationDefinitionComponent extends BackboneElement {
   factory ObservationDefinitionComponent.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ObservationDefinitionComponent.fromJson(json);
     } else {

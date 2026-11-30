@@ -11,7 +11,7 @@ class StructureMap extends CanonicalResource {
   /// Primary constructor for
   /// [StructureMap]
 
-  const StructureMap({
+  StructureMap({
     super.id,
     super.meta,
     super.implicitRules,
@@ -43,9 +43,12 @@ class StructureMap extends CanonicalResource {
     this.import_,
     this.const_,
     required this.group,
-  })  : versionAlgorithmX = versionAlgorithmX ??
-            versionAlgorithmString ??
-            versionAlgorithmCoding,
+  })  : versionAlgorithmX = singleChoice<VersionAlgorithmXStructureMap>(
+            'StructureMap.versionAlgorithm[x]', [
+          versionAlgorithmX,
+          versionAlgorithmString,
+          versionAlgorithmCoding
+        ]),
         super(
           resourceType: R6ResourceType.StructureMap,
         );
@@ -256,7 +259,7 @@ class StructureMap extends CanonicalResource {
   factory StructureMap.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return StructureMap.fromJson(json);
     } else {
@@ -1003,7 +1006,7 @@ class StructureMapStructure extends BackboneElement {
   factory StructureMapStructure.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return StructureMapStructure.fromJson(json);
     } else {
@@ -1340,7 +1343,7 @@ class StructureMapConst extends BackboneElement {
   factory StructureMapConst.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return StructureMapConst.fromJson(json);
     } else {
@@ -1672,7 +1675,7 @@ class StructureMapGroup extends BackboneElement {
   factory StructureMapGroup.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return StructureMapGroup.fromJson(json);
     } else {
@@ -2063,7 +2066,7 @@ class StructureMapInput extends BackboneElement {
   factory StructureMapInput.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return StructureMapInput.fromJson(json);
     } else {
@@ -2432,7 +2435,7 @@ class StructureMapRule extends BackboneElement {
   factory StructureMapRule.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return StructureMapRule.fromJson(json);
     } else {
@@ -2863,7 +2866,7 @@ class StructureMapSource extends BackboneElement {
   factory StructureMapSource.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return StructureMapSource.fromJson(json);
     } else {
@@ -3373,7 +3376,7 @@ class StructureMapTarget extends BackboneElement {
   factory StructureMapTarget.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return StructureMapTarget.fromJson(json);
     } else {
@@ -3773,7 +3776,7 @@ class StructureMapParameter extends BackboneElement {
   factory StructureMapParameter.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return StructureMapParameter.fromJson(json);
     } else {
@@ -4117,7 +4120,7 @@ class StructureMapDependent extends BackboneElement {
   factory StructureMapDependent.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return StructureMapDependent.fromJson(json);
     } else {

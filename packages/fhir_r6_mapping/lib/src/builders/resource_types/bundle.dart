@@ -8,6 +8,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         BundleResponse,
         BundleSearch,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -162,7 +164,7 @@ class BundleBuilder extends ResourceBuilder {
   factory BundleBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return BundleBuilder.fromJson(json);
     } else {
@@ -913,7 +915,7 @@ class BundleLinkBuilder extends BackboneElementBuilder {
   factory BundleLinkBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return BundleLinkBuilder.fromJson(json);
     } else {
@@ -1416,7 +1418,7 @@ class BundleEntryBuilder extends BackboneElementBuilder {
   factory BundleEntryBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return BundleEntryBuilder.fromJson(json);
     } else {
@@ -2033,7 +2035,7 @@ class BundleSearchBuilder extends BackboneElementBuilder {
   factory BundleSearchBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return BundleSearchBuilder.fromJson(json);
     } else {
@@ -2542,7 +2544,7 @@ class BundleRequestBuilder extends BackboneElementBuilder {
   factory BundleRequestBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return BundleRequestBuilder.fromJson(json);
     } else {
@@ -3226,7 +3228,7 @@ class BundleResponseBuilder extends BackboneElementBuilder {
   factory BundleResponseBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return BundleResponseBuilder.fromJson(json);
     } else {
