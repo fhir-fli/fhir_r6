@@ -1,5 +1,10 @@
 # fhir_r6_bulk
 
+## [0.15.0]
+
+- NDJSON is read and written with `Resource.fromJsonString` / `toJsonString` (fhir_bulk 0.13.1), so a decimal keeps its exact text (`1.50`). https://build.fhir.org/datatypes.html#decimal: "Implementations SHALL handle decimal values in ways that preserve and respect the precision of the value as represented for presentation purposes".
+- Requires fhir_r6 0.15.0.
+
 ## [0.14.1]
 
 - README: install with `dart pub add`, which picks the current version. The README pinned ^0.6.x.
