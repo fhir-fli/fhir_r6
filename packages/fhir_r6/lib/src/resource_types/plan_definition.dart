@@ -14,7 +14,7 @@ class PlanDefinition extends MetadataResource {
   /// Primary constructor for
   /// [PlanDefinition]
 
-  const PlanDefinition({
+  PlanDefinition({
     super.id,
     super.meta,
     super.implicitRules,
@@ -65,14 +65,22 @@ class PlanDefinition extends MetadataResource {
     AsNeededXPlanDefinition? asNeededX,
     FhirBoolean? asNeededBoolean,
     CodeableConcept? asNeededCodeableConcept,
-  })  : versionAlgorithmX = versionAlgorithmX ??
-            versionAlgorithmString ??
-            versionAlgorithmCoding,
-        subjectX = subjectX ??
-            subjectCodeableConcept ??
-            subjectReference ??
-            subjectCanonical,
-        asNeededX = asNeededX ?? asNeededBoolean ?? asNeededCodeableConcept,
+  })  : versionAlgorithmX = singleChoice<VersionAlgorithmXPlanDefinition>(
+            'PlanDefinition.versionAlgorithm[x]', [
+          versionAlgorithmX,
+          versionAlgorithmString,
+          versionAlgorithmCoding
+        ]),
+        subjectX = singleChoice<SubjectXPlanDefinition>(
+            'PlanDefinition.subject[x]', [
+          subjectX,
+          subjectCodeableConcept,
+          subjectReference,
+          subjectCanonical
+        ]),
+        asNeededX = singleChoice<AsNeededXPlanDefinition>(
+            'PlanDefinition.asNeeded[x]',
+            [asNeededX, asNeededBoolean, asNeededCodeableConcept]),
         super(
           resourceType: R6ResourceType.PlanDefinition,
         );
@@ -370,7 +378,7 @@ class PlanDefinition extends MetadataResource {
   factory PlanDefinition.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PlanDefinition.fromJson(json);
     } else {
@@ -1442,7 +1450,7 @@ class PlanDefinitionGoal extends BackboneElement {
   factory PlanDefinitionGoal.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PlanDefinitionGoal.fromJson(json);
     } else {
@@ -1769,7 +1777,7 @@ class PlanDefinitionTarget extends BackboneElement {
   /// Primary constructor for
   /// [PlanDefinitionTarget]
 
-  const PlanDefinitionTarget({
+  PlanDefinitionTarget({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -1784,14 +1792,17 @@ class PlanDefinitionTarget extends BackboneElement {
     Ratio? detailRatio,
     this.due,
     super.disallowExtensions,
-  })  : detailX = detailX ??
-            detailQuantity ??
-            detailRange ??
-            detailCodeableConcept ??
-            detailString ??
-            detailBoolean ??
-            detailInteger ??
-            detailRatio,
+  })  : detailX = singleChoice<DetailXPlanDefinitionTarget>(
+            'PlanDefinitionTarget.detail[x]', [
+          detailX,
+          detailQuantity,
+          detailRange,
+          detailCodeableConcept,
+          detailString,
+          detailBoolean,
+          detailInteger,
+          detailRatio
+        ]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -1873,7 +1884,7 @@ class PlanDefinitionTarget extends BackboneElement {
   factory PlanDefinitionTarget.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PlanDefinitionTarget.fromJson(json);
     } else {
@@ -2270,7 +2281,7 @@ class PlanDefinitionActor extends BackboneElement {
   factory PlanDefinitionActor.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PlanDefinitionActor.fromJson(json);
     } else {
@@ -2603,7 +2614,7 @@ class PlanDefinitionOption extends BackboneElement {
   factory PlanDefinitionOption.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PlanDefinitionOption.fromJson(json);
     } else {
@@ -2873,7 +2884,7 @@ class PlanDefinitionAction extends BackboneElement {
   /// Primary constructor for
   /// [PlanDefinitionAction]
 
-  const PlanDefinitionAction({
+  PlanDefinitionAction({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -2916,16 +2927,19 @@ class PlanDefinitionAction extends BackboneElement {
     this.dynamicValue,
     this.action,
     super.disallowExtensions,
-  })  : subjectX = subjectX ??
-            subjectCodeableConcept ??
-            subjectReference ??
-            subjectCanonical,
-        timingX = timingX ??
-            timingAge ??
-            timingDuration ??
-            timingRange ??
-            timingTiming,
-        definitionX = definitionX ?? definitionCanonical ?? definitionUri,
+  })  : subjectX = singleChoice<SubjectXPlanDefinitionAction>(
+            'PlanDefinitionAction.subject[x]', [
+          subjectX,
+          subjectCodeableConcept,
+          subjectReference,
+          subjectCanonical
+        ]),
+        timingX = singleChoice<TimingXPlanDefinitionAction>(
+            'PlanDefinitionAction.timing[x]',
+            [timingX, timingAge, timingDuration, timingRange, timingTiming]),
+        definitionX = singleChoice<DefinitionXPlanDefinitionAction>(
+            'PlanDefinitionAction.definition[x]',
+            [definitionX, definitionCanonical, definitionUri]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -3159,7 +3173,7 @@ class PlanDefinitionAction extends BackboneElement {
   factory PlanDefinitionAction.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PlanDefinitionAction.fromJson(json);
     } else {
@@ -4107,7 +4121,7 @@ class PlanDefinitionCondition extends BackboneElement {
   factory PlanDefinitionCondition.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PlanDefinitionCondition.fromJson(json);
     } else {
@@ -4415,7 +4429,7 @@ class PlanDefinitionInput extends BackboneElement {
   factory PlanDefinitionInput.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PlanDefinitionInput.fromJson(json);
     } else {
@@ -4747,7 +4761,7 @@ class PlanDefinitionOutput extends BackboneElement {
   factory PlanDefinitionOutput.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PlanDefinitionOutput.fromJson(json);
     } else {
@@ -4998,7 +5012,7 @@ class PlanDefinitionRelatedAction extends BackboneElement {
   /// Primary constructor for
   /// [PlanDefinitionRelatedAction]
 
-  const PlanDefinitionRelatedAction({
+  PlanDefinitionRelatedAction({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -5009,7 +5023,9 @@ class PlanDefinitionRelatedAction extends BackboneElement {
     FhirDuration? offsetDuration,
     Range? offsetRange,
     super.disallowExtensions,
-  })  : offsetX = offsetX ?? offsetDuration ?? offsetRange,
+  })  : offsetX = singleChoice<OffsetXPlanDefinitionRelatedAction>(
+            'PlanDefinitionRelatedAction.offset[x]',
+            [offsetX, offsetDuration, offsetRange]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -5091,7 +5107,7 @@ class PlanDefinitionRelatedAction extends BackboneElement {
   factory PlanDefinitionRelatedAction.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PlanDefinitionRelatedAction.fromJson(json);
     } else {
@@ -5476,7 +5492,7 @@ class PlanDefinitionParticipant extends BackboneElement {
   factory PlanDefinitionParticipant.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PlanDefinitionParticipant.fromJson(json);
     } else {
@@ -5862,7 +5878,7 @@ class PlanDefinitionDynamicValue extends BackboneElement {
   factory PlanDefinitionDynamicValue.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PlanDefinitionDynamicValue.fromJson(json);
     } else {

@@ -11,7 +11,7 @@ class Invoice extends DomainResource {
   /// Primary constructor for
   /// [Invoice]
 
-  const Invoice({
+  Invoice({
     super.id,
     super.meta,
     super.implicitRules,
@@ -40,7 +40,8 @@ class Invoice extends DomainResource {
     this.totalGross,
     this.paymentTerms,
     this.note,
-  })  : periodX = periodX ?? periodDate ?? periodPeriod,
+  })  : periodX = singleChoice<PeriodXInvoice>(
+            'Invoice.period[x]', [periodX, periodDate, periodPeriod]),
         super(
           resourceType: R6ResourceType.Invoice,
         );
@@ -231,7 +232,7 @@ class Invoice extends DomainResource {
   factory Invoice.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Invoice.fromJson(json);
     } else {
@@ -945,7 +946,7 @@ class InvoiceParticipant extends BackboneElement {
   factory InvoiceParticipant.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return InvoiceParticipant.fromJson(json);
     } else {
@@ -1175,7 +1176,7 @@ class InvoiceLineItem extends BackboneElement {
   /// Primary constructor for
   /// [InvoiceLineItem]
 
-  const InvoiceLineItem({
+  InvoiceLineItem({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -1186,7 +1187,9 @@ class InvoiceLineItem extends BackboneElement {
     required this.chargeItemX,
     this.priceComponent,
     super.disallowExtensions,
-  })  : servicedX = servicedX ?? servicedDate ?? servicedPeriod,
+  })  : servicedX = singleChoice<ServicedXInvoiceLineItem>(
+            'InvoiceLineItem.serviced[x]',
+            [servicedX, servicedDate, servicedPeriod]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -1272,7 +1275,7 @@ class InvoiceLineItem extends BackboneElement {
   factory InvoiceLineItem.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return InvoiceLineItem.fromJson(json);
     } else {

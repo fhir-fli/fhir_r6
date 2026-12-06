@@ -4,6 +4,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         Organization,
         OrganizationQualification,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -223,7 +225,7 @@ class OrganizationBuilder extends DomainResourceBuilder {
   factory OrganizationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return OrganizationBuilder.fromJson(json);
     } else {
@@ -1269,7 +1271,7 @@ class OrganizationQualificationBuilder extends BackboneElementBuilder {
   factory OrganizationQualificationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return OrganizationQualificationBuilder.fromJson(json);
     } else {

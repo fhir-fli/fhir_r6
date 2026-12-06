@@ -14,6 +14,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         ImplementationGuideResource1,
         ImplementationGuideTemplate,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -64,9 +66,13 @@ class ImplementationGuideBuilder extends CanonicalResourceBuilder {
     this.global,
     this.definition,
     this.manifest,
-  })  : versionAlgorithmX = versionAlgorithmX ??
-            versionAlgorithmString ??
-            versionAlgorithmCoding,
+  })  : versionAlgorithmX =
+            singleChoice<VersionAlgorithmXImplementationGuideBuilder>(
+                'ImplementationGuideBuilder.versionAlgorithm[x]', [
+          versionAlgorithmX,
+          versionAlgorithmString,
+          versionAlgorithmCoding
+        ]),
         super(
           objectPath: 'ImplementationGuide',
           resourceType: R6ResourceType.ImplementationGuide,
@@ -352,7 +358,7 @@ class ImplementationGuideBuilder extends CanonicalResourceBuilder {
   factory ImplementationGuideBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImplementationGuideBuilder.fromJson(json);
     } else {
@@ -1683,10 +1689,14 @@ class ImplementationGuideBuilder extends CanonicalResourceBuilder {
       url: url ?? this.url,
       identifier: identifier ?? this.identifier,
       version: version ?? this.version,
-      versionAlgorithmX: versionAlgorithmX ??
-          versionAlgorithmString ??
-          versionAlgorithmCoding ??
-          this.versionAlgorithmX,
+      versionAlgorithmX:
+          singleChoice<VersionAlgorithmXImplementationGuideBuilder>(
+                  'ImplementationGuideBuilder.versionAlgorithm[x]', [
+                versionAlgorithmX,
+                versionAlgorithmString,
+                versionAlgorithmCoding
+              ]) ??
+              this.versionAlgorithmX,
       name: name ?? this.name,
       title: title ?? this.title,
       status: status ?? this.status,
@@ -2046,7 +2056,7 @@ class ImplementationGuideDependsOnBuilder extends BackboneElementBuilder {
   factory ImplementationGuideDependsOnBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImplementationGuideDependsOnBuilder.fromJson(json);
     } else {
@@ -2610,7 +2620,7 @@ class ImplementationGuideGlobalBuilder extends BackboneElementBuilder {
   factory ImplementationGuideGlobalBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImplementationGuideGlobalBuilder.fromJson(json);
     } else {
@@ -3116,7 +3126,7 @@ class ImplementationGuideDefinitionBuilder extends BackboneElementBuilder {
   factory ImplementationGuideDefinitionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImplementationGuideDefinitionBuilder.fromJson(json);
     } else {
@@ -3701,7 +3711,7 @@ class ImplementationGuideGroupingBuilder extends BackboneElementBuilder {
   factory ImplementationGuideGroupingBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImplementationGuideGroupingBuilder.fromJson(json);
     } else {
@@ -4210,7 +4220,7 @@ class ImplementationGuideResourceBuilder extends BackboneElementBuilder {
   factory ImplementationGuideResourceBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImplementationGuideResourceBuilder.fromJson(json);
     } else {
@@ -4881,7 +4891,9 @@ class ImplementationGuidePageBuilder extends BackboneElementBuilder {
     this.generation,
     this.page,
     super.disallowExtensions,
-  })  : sourceX = sourceX ?? sourceUrl ?? sourceString ?? sourceMarkdown,
+  })  : sourceX = singleChoice<SourceXImplementationGuidePageBuilder>(
+            'ImplementationGuidePageBuilder.source[x]',
+            [sourceX, sourceUrl, sourceString, sourceMarkdown]),
         super(
           objectPath: 'ImplementationGuide.definition.page',
         );
@@ -4998,7 +5010,7 @@ class ImplementationGuidePageBuilder extends BackboneElementBuilder {
   factory ImplementationGuidePageBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImplementationGuidePageBuilder.fromJson(json);
     } else {
@@ -5503,10 +5515,9 @@ class ImplementationGuidePageBuilder extends BackboneElementBuilder {
       id: id ?? this.id,
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
-      sourceX: sourceX ??
-          sourceUrl ??
-          sourceString ??
-          sourceMarkdown ??
+      sourceX: singleChoice<SourceXImplementationGuidePageBuilder>(
+              'ImplementationGuidePageBuilder.source[x]',
+              [sourceX, sourceUrl, sourceString, sourceMarkdown]) ??
           this.sourceX,
       name: name ?? this.name,
       title: title ?? this.title,
@@ -5694,7 +5705,7 @@ class ImplementationGuideParameterBuilder extends BackboneElementBuilder {
   factory ImplementationGuideParameterBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImplementationGuideParameterBuilder.fromJson(json);
     } else {
@@ -6160,7 +6171,7 @@ class ImplementationGuideTemplateBuilder extends BackboneElementBuilder {
   factory ImplementationGuideTemplateBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImplementationGuideTemplateBuilder.fromJson(json);
     } else {
@@ -6705,7 +6716,7 @@ class ImplementationGuideManifestBuilder extends BackboneElementBuilder {
   factory ImplementationGuideManifestBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImplementationGuideManifestBuilder.fromJson(json);
     } else {
@@ -7383,7 +7394,7 @@ class ImplementationGuideResource1Builder extends BackboneElementBuilder {
   factory ImplementationGuideResource1Builder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImplementationGuideResource1Builder.fromJson(json);
     } else {
@@ -7967,7 +7978,7 @@ class ImplementationGuidePage1Builder extends BackboneElementBuilder {
   factory ImplementationGuidePage1Builder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImplementationGuidePage1Builder.fromJson(json);
     } else {

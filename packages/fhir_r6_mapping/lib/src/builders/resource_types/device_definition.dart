@@ -19,6 +19,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         DeviceDefinitionRegulatoryIdentifier,
         DeviceDefinitionUdiDeviceIdentifier,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -81,9 +83,13 @@ class DeviceDefinitionBuilder extends DomainResourceBuilder {
     this.guideline,
     this.correctiveAction,
     this.chargeItem,
-  })  : versionAlgorithmX = versionAlgorithmX ??
-            versionAlgorithmString ??
-            versionAlgorithmCoding,
+  })  : versionAlgorithmX =
+            singleChoice<VersionAlgorithmXDeviceDefinitionBuilder>(
+                'DeviceDefinitionBuilder.versionAlgorithm[x]', [
+          versionAlgorithmX,
+          versionAlgorithmString,
+          versionAlgorithmCoding
+        ]),
         super(
           objectPath: 'DeviceDefinition',
           resourceType: R6ResourceType.DeviceDefinition,
@@ -507,7 +513,7 @@ class DeviceDefinitionBuilder extends DomainResourceBuilder {
   factory DeviceDefinitionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceDefinitionBuilder.fromJson(json);
     } else {
@@ -2370,9 +2376,12 @@ class DeviceDefinitionBuilder extends DomainResourceBuilder {
       url: url ?? this.url,
       identifier: identifier ?? this.identifier,
       version: version ?? this.version,
-      versionAlgorithmX: versionAlgorithmX ??
-          versionAlgorithmString ??
-          versionAlgorithmCoding ??
+      versionAlgorithmX: singleChoice<VersionAlgorithmXDeviceDefinitionBuilder>(
+              'DeviceDefinitionBuilder.versionAlgorithm[x]', [
+            versionAlgorithmX,
+            versionAlgorithmString,
+            versionAlgorithmCoding
+          ]) ??
           this.versionAlgorithmX,
       name: name ?? this.name,
       title: title ?? this.title,
@@ -2840,7 +2849,7 @@ class DeviceDefinitionUdiDeviceIdentifierBuilder
   factory DeviceDefinitionUdiDeviceIdentifierBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceDefinitionUdiDeviceIdentifierBuilder.fromJson(json);
     } else {
@@ -3401,7 +3410,7 @@ class DeviceDefinitionMarketDistributionBuilder extends BackboneElementBuilder {
   factory DeviceDefinitionMarketDistributionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceDefinitionMarketDistributionBuilder.fromJson(json);
     } else {
@@ -3884,7 +3893,7 @@ class DeviceDefinitionRegulatoryIdentifierBuilder
   factory DeviceDefinitionRegulatoryIdentifierBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceDefinitionRegulatoryIdentifierBuilder.fromJson(json);
     } else {
@@ -4452,7 +4461,7 @@ class DeviceDefinitionDeviceNameBuilder extends BackboneElementBuilder {
   factory DeviceDefinitionDeviceNameBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceDefinitionDeviceNameBuilder.fromJson(json);
     } else {
@@ -4917,7 +4926,7 @@ class DeviceDefinitionClassificationBuilder extends BackboneElementBuilder {
   factory DeviceDefinitionClassificationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceDefinitionClassificationBuilder.fromJson(json);
     } else {
@@ -5392,7 +5401,7 @@ class DeviceDefinitionConformsToBuilder extends BackboneElementBuilder {
   factory DeviceDefinitionConformsToBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceDefinitionConformsToBuilder.fromJson(json);
     } else {
@@ -5958,7 +5967,7 @@ class DeviceDefinitionHasPartBuilder extends BackboneElementBuilder {
   factory DeviceDefinitionHasPartBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceDefinitionHasPartBuilder.fromJson(json);
     } else {
@@ -6459,7 +6468,7 @@ class DeviceDefinitionPackagingBuilder extends BackboneElementBuilder {
   factory DeviceDefinitionPackagingBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceDefinitionPackagingBuilder.fromJson(json);
     } else {
@@ -7080,7 +7089,7 @@ class DeviceDefinitionDistributorBuilder extends BackboneElementBuilder {
   factory DeviceDefinitionDistributorBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceDefinitionDistributorBuilder.fromJson(json);
     } else {
@@ -7554,7 +7563,7 @@ class DeviceDefinitionDeviceVersionBuilder extends BackboneElementBuilder {
   factory DeviceDefinitionDeviceVersionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceDefinitionDeviceVersionBuilder.fromJson(json);
     } else {
@@ -7968,14 +7977,17 @@ class DeviceDefinitionPropertyBuilder extends BackboneElementBuilder {
     RangeBuilder? valueRange,
     AttachmentBuilder? valueAttachment,
     super.disallowExtensions,
-  })  : valueX = valueX ??
-            valueQuantity ??
-            valueCodeableConcept ??
-            valueString ??
-            valueBoolean ??
-            valueInteger ??
-            valueRange ??
-            valueAttachment,
+  })  : valueX = singleChoice<ValueXDeviceDefinitionPropertyBuilder>(
+            'DeviceDefinitionPropertyBuilder.value[x]', [
+          valueX,
+          valueQuantity,
+          valueCodeableConcept,
+          valueString,
+          valueBoolean,
+          valueInteger,
+          valueRange,
+          valueAttachment
+        ]),
         super(
           objectPath: 'DeviceDefinition.property',
         );
@@ -8073,7 +8085,7 @@ class DeviceDefinitionPropertyBuilder extends BackboneElementBuilder {
   factory DeviceDefinitionPropertyBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceDefinitionPropertyBuilder.fromJson(json);
     } else {
@@ -8572,14 +8584,17 @@ class DeviceDefinitionPropertyBuilder extends BackboneElementBuilder {
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       type: type ?? this.type,
-      valueX: valueX ??
-          valueQuantity ??
-          valueCodeableConcept ??
-          valueString ??
-          valueBoolean ??
-          valueInteger ??
-          valueRange ??
-          valueAttachment ??
+      valueX: singleChoice<ValueXDeviceDefinitionPropertyBuilder>(
+              'DeviceDefinitionPropertyBuilder.value[x]', [
+            valueX,
+            valueQuantity,
+            valueCodeableConcept,
+            valueString,
+            valueBoolean,
+            valueInteger,
+            valueRange,
+            valueAttachment
+          ]) ??
           this.valueX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
@@ -8743,7 +8758,7 @@ class DeviceDefinitionLinkBuilder extends BackboneElementBuilder {
   factory DeviceDefinitionLinkBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceDefinitionLinkBuilder.fromJson(json);
     } else {
@@ -9196,7 +9211,7 @@ class DeviceDefinitionMaterialBuilder extends BackboneElementBuilder {
   factory DeviceDefinitionMaterialBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceDefinitionMaterialBuilder.fromJson(json);
     } else {
@@ -9756,7 +9771,7 @@ class DeviceDefinitionGuidelineBuilder extends BackboneElementBuilder {
   factory DeviceDefinitionGuidelineBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceDefinitionGuidelineBuilder.fromJson(json);
     } else {
@@ -10443,7 +10458,7 @@ class DeviceDefinitionCorrectiveActionBuilder extends BackboneElementBuilder {
   factory DeviceDefinitionCorrectiveActionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceDefinitionCorrectiveActionBuilder.fromJson(json);
     } else {
@@ -10972,7 +10987,7 @@ class DeviceDefinitionChargeItemBuilder extends BackboneElementBuilder {
   factory DeviceDefinitionChargeItemBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceDefinitionChargeItemBuilder.fromJson(json);
     } else {

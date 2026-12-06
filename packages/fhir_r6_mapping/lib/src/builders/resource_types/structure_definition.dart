@@ -7,6 +7,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         StructureDefinitionDifferential,
         StructureDefinitionMapping,
         StructureDefinitionSnapshot,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -60,9 +62,13 @@ class StructureDefinitionBuilder extends CanonicalResourceBuilder {
     this.derivation,
     this.snapshot,
     this.differential,
-  })  : versionAlgorithmX = versionAlgorithmX ??
-            versionAlgorithmString ??
-            versionAlgorithmCoding,
+  })  : versionAlgorithmX =
+            singleChoice<VersionAlgorithmXStructureDefinitionBuilder>(
+                'StructureDefinitionBuilder.versionAlgorithm[x]', [
+          versionAlgorithmX,
+          versionAlgorithmString,
+          versionAlgorithmCoding
+        ]),
         super(
           objectPath: 'StructureDefinition',
           resourceType: R6ResourceType.StructureDefinition,
@@ -384,7 +390,7 @@ class StructureDefinitionBuilder extends CanonicalResourceBuilder {
   factory StructureDefinitionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return StructureDefinitionBuilder.fromJson(json);
     } else {
@@ -1916,10 +1922,14 @@ class StructureDefinitionBuilder extends CanonicalResourceBuilder {
       url: url ?? this.url,
       identifier: identifier ?? this.identifier,
       version: version ?? this.version,
-      versionAlgorithmX: versionAlgorithmX ??
-          versionAlgorithmString ??
-          versionAlgorithmCoding ??
-          this.versionAlgorithmX,
+      versionAlgorithmX:
+          singleChoice<VersionAlgorithmXStructureDefinitionBuilder>(
+                  'StructureDefinitionBuilder.versionAlgorithm[x]', [
+                versionAlgorithmX,
+                versionAlgorithmString,
+                versionAlgorithmCoding
+              ]) ??
+              this.versionAlgorithmX,
       name: name ?? this.name,
       title: title ?? this.title,
       status: status ?? this.status,
@@ -2312,7 +2322,7 @@ class StructureDefinitionMappingBuilder extends BackboneElementBuilder {
   factory StructureDefinitionMappingBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return StructureDefinitionMappingBuilder.fromJson(json);
     } else {
@@ -2879,7 +2889,7 @@ class StructureDefinitionContextBuilder extends BackboneElementBuilder {
   factory StructureDefinitionContextBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return StructureDefinitionContextBuilder.fromJson(json);
     } else {
@@ -3351,7 +3361,7 @@ class StructureDefinitionSnapshotBuilder extends BackboneElementBuilder {
   factory StructureDefinitionSnapshotBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return StructureDefinitionSnapshotBuilder.fromJson(json);
     } else {
@@ -3770,7 +3780,7 @@ class StructureDefinitionDifferentialBuilder extends BackboneElementBuilder {
   factory StructureDefinitionDifferentialBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return StructureDefinitionDifferentialBuilder.fromJson(json);
     } else {

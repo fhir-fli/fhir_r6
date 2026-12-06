@@ -209,7 +209,7 @@ class InventoryItem extends DomainResource {
   factory InventoryItem.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return InventoryItem.fromJson(json);
     } else {
@@ -825,7 +825,7 @@ class InventoryItemName extends BackboneElement {
   factory InventoryItemName.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return InventoryItemName.fromJson(json);
     } else {
@@ -1141,7 +1141,7 @@ class InventoryItemResponsibleOrganization extends BackboneElement {
   factory InventoryItemResponsibleOrganization.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return InventoryItemResponsibleOrganization.fromJson(json);
     } else {
@@ -1443,7 +1443,7 @@ class InventoryItemDescription extends BackboneElement {
   factory InventoryItemDescription.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return InventoryItemDescription.fromJson(json);
     } else {
@@ -1754,7 +1754,7 @@ class InventoryItemAssociation extends BackboneElement {
   factory InventoryItemAssociation.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return InventoryItemAssociation.fromJson(json);
     } else {
@@ -2090,7 +2090,7 @@ class InventoryItemCharacteristic extends BackboneElement {
   factory InventoryItemCharacteristic.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return InventoryItemCharacteristic.fromJson(json);
     } else {
@@ -2505,7 +2505,7 @@ class InventoryItemInstance extends BackboneElement {
   factory InventoryItemInstance.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return InventoryItemInstance.fromJson(json);
     } else {

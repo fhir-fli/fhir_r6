@@ -9,6 +9,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         InventoryItemName,
         InventoryItemResponsibleOrganization,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -271,7 +273,7 @@ class InventoryItemBuilder extends DomainResourceBuilder {
   factory InventoryItemBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return InventoryItemBuilder.fromJson(json);
     } else {
@@ -1386,7 +1388,7 @@ class InventoryItemNameBuilder extends BackboneElementBuilder {
   factory InventoryItemNameBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return InventoryItemNameBuilder.fromJson(json);
     } else {
@@ -1893,7 +1895,7 @@ class InventoryItemResponsibleOrganizationBuilder
   factory InventoryItemResponsibleOrganizationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return InventoryItemResponsibleOrganizationBuilder.fromJson(json);
     } else {
@@ -2339,7 +2341,7 @@ class InventoryItemDescriptionBuilder extends BackboneElementBuilder {
   factory InventoryItemDescriptionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return InventoryItemDescriptionBuilder.fromJson(json);
     } else {
@@ -2823,7 +2825,7 @@ class InventoryItemAssociationBuilder extends BackboneElementBuilder {
   factory InventoryItemAssociationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return InventoryItemAssociationBuilder.fromJson(json);
     } else {
@@ -3234,20 +3236,23 @@ class InventoryItemCharacteristicBuilder extends BackboneElementBuilder {
     FhirDurationBuilder? valueDuration,
     CodeableConceptBuilder? valueCodeableConcept,
     super.disallowExtensions,
-  })  : valueX = valueX ??
-            valueString ??
-            valueInteger ??
-            valueDecimal ??
-            valueBoolean ??
-            valueUrl ??
-            valueDateTime ??
-            valueQuantity ??
-            valueRange ??
-            valueRatio ??
-            valueAnnotation ??
-            valueAddress ??
-            valueDuration ??
-            valueCodeableConcept,
+  })  : valueX = singleChoice<ValueXInventoryItemCharacteristicBuilder>(
+            'InventoryItemCharacteristicBuilder.value[x]', [
+          valueX,
+          valueString,
+          valueInteger,
+          valueDecimal,
+          valueBoolean,
+          valueUrl,
+          valueDateTime,
+          valueQuantity,
+          valueRange,
+          valueRatio,
+          valueAnnotation,
+          valueAddress,
+          valueDuration,
+          valueCodeableConcept
+        ]),
         super(
           objectPath: 'InventoryItem.characteristic',
         );
@@ -3351,7 +3356,7 @@ class InventoryItemCharacteristicBuilder extends BackboneElementBuilder {
   factory InventoryItemCharacteristicBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return InventoryItemCharacteristicBuilder.fromJson(json);
     } else {
@@ -4022,20 +4027,23 @@ class InventoryItemCharacteristicBuilder extends BackboneElementBuilder {
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       characteristicType: characteristicType ?? this.characteristicType,
-      valueX: valueX ??
-          valueString ??
-          valueInteger ??
-          valueDecimal ??
-          valueBoolean ??
-          valueUrl ??
-          valueDateTime ??
-          valueQuantity ??
-          valueRange ??
-          valueRatio ??
-          valueAnnotation ??
-          valueAddress ??
-          valueDuration ??
-          valueCodeableConcept ??
+      valueX: singleChoice<ValueXInventoryItemCharacteristicBuilder>(
+              'InventoryItemCharacteristicBuilder.value[x]', [
+            valueX,
+            valueString,
+            valueInteger,
+            valueDecimal,
+            valueBoolean,
+            valueUrl,
+            valueDateTime,
+            valueQuantity,
+            valueRange,
+            valueRatio,
+            valueAnnotation,
+            valueAddress,
+            valueDuration,
+            valueCodeableConcept
+          ]) ??
           this.valueX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
@@ -4221,7 +4229,7 @@ class InventoryItemInstanceBuilder extends BackboneElementBuilder {
   factory InventoryItemInstanceBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return InventoryItemInstanceBuilder.fromJson(json);
     } else {

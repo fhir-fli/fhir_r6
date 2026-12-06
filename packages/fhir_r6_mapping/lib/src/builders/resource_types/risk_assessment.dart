@@ -4,6 +4,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         R6ResourceType,
         RiskAssessment,
         RiskAssessmentPrediction,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -43,7 +45,9 @@ class RiskAssessmentBuilder extends DomainResourceBuilder {
     this.prediction,
     this.mitigation,
     this.note,
-  })  : occurrenceX = occurrenceX ?? occurrenceDateTime ?? occurrencePeriod,
+  })  : occurrenceX = singleChoice<OccurrenceXRiskAssessmentBuilder>(
+            'RiskAssessmentBuilder.occurrence[x]',
+            [occurrenceX, occurrenceDateTime, occurrencePeriod]),
         super(
           objectPath: 'RiskAssessment',
           resourceType: R6ResourceType.RiskAssessment,
@@ -274,7 +278,7 @@ class RiskAssessmentBuilder extends DomainResourceBuilder {
   factory RiskAssessmentBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return RiskAssessmentBuilder.fromJson(json);
     } else {
@@ -1219,9 +1223,9 @@ class RiskAssessmentBuilder extends DomainResourceBuilder {
       code: code ?? this.code,
       subject: subject ?? this.subject,
       encounter: encounter ?? this.encounter,
-      occurrenceX: occurrenceX ??
-          occurrenceDateTime ??
-          occurrencePeriod ??
+      occurrenceX: singleChoice<OccurrenceXRiskAssessmentBuilder>(
+              'RiskAssessmentBuilder.occurrence[x]',
+              [occurrenceX, occurrenceDateTime, occurrencePeriod]) ??
           this.occurrenceX,
       condition: condition ?? this.condition,
       performer: performer ?? this.performer,
@@ -1425,8 +1429,13 @@ class RiskAssessmentPredictionBuilder extends BackboneElementBuilder {
     RangeBuilder? whenRange,
     this.rationale,
     super.disallowExtensions,
-  })  : probabilityX = probabilityX ?? probabilityDecimal ?? probabilityRange,
-        whenX = whenX ?? whenPeriod ?? whenRange,
+  })  : probabilityX =
+            singleChoice<ProbabilityXRiskAssessmentPredictionBuilder>(
+                'RiskAssessmentPredictionBuilder.probability[x]',
+                [probabilityX, probabilityDecimal, probabilityRange]),
+        whenX = singleChoice<WhenXRiskAssessmentPredictionBuilder>(
+            'RiskAssessmentPredictionBuilder.when[x]',
+            [whenX, whenPeriod, whenRange]),
         super(
           objectPath: 'RiskAssessment.prediction',
         );
@@ -1542,7 +1551,7 @@ class RiskAssessmentPredictionBuilder extends BackboneElementBuilder {
   factory RiskAssessmentPredictionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return RiskAssessmentPredictionBuilder.fromJson(json);
     } else {
@@ -2100,13 +2109,16 @@ class RiskAssessmentPredictionBuilder extends BackboneElementBuilder {
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       outcome: outcome ?? this.outcome,
-      probabilityX: probabilityX ??
-          probabilityDecimal ??
-          probabilityRange ??
+      probabilityX: singleChoice<ProbabilityXRiskAssessmentPredictionBuilder>(
+              'RiskAssessmentPredictionBuilder.probability[x]',
+              [probabilityX, probabilityDecimal, probabilityRange]) ??
           this.probabilityX,
       qualitativeRisk: qualitativeRisk ?? this.qualitativeRisk,
       relativeRisk: relativeRisk ?? this.relativeRisk,
-      whenX: whenX ?? whenPeriod ?? whenRange ?? this.whenX,
+      whenX: singleChoice<WhenXRiskAssessmentPredictionBuilder>(
+              'RiskAssessmentPredictionBuilder.when[x]',
+              [whenX, whenPeriod, whenRange]) ??
+          this.whenX,
       rationale: rationale ?? this.rationale,
     )..objectPath = newObjectPath;
     // Copy user data and annotations

@@ -339,7 +339,7 @@ class ResearchStudy extends DomainResource {
   factory ResearchStudy.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ResearchStudy.fromJson(json);
     } else {
@@ -1321,7 +1321,7 @@ class ResearchStudyLabel extends BackboneElement {
   factory ResearchStudyLabel.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ResearchStudyLabel.fromJson(json);
     } else {
@@ -1630,7 +1630,7 @@ class ResearchStudyRelatesTo extends BackboneElement {
   factory ResearchStudyRelatesTo.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ResearchStudyRelatesTo.fromJson(json);
     } else {
@@ -1990,7 +1990,7 @@ class ResearchStudyAssociatedParty extends BackboneElement {
   factory ResearchStudyAssociatedParty.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ResearchStudyAssociatedParty.fromJson(json);
     } else {
@@ -2357,7 +2357,7 @@ class ResearchStudyProgressStatus extends BackboneElement {
   factory ResearchStudyProgressStatus.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ResearchStudyProgressStatus.fromJson(json);
     } else {
@@ -2692,7 +2692,7 @@ class ResearchStudyRecruitment extends BackboneElement {
   factory ResearchStudyRecruitment.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ResearchStudyRecruitment.fromJson(json);
     } else {
@@ -3052,7 +3052,7 @@ class ResearchStudyComparisonGroup extends BackboneElement {
   factory ResearchStudyComparisonGroup.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ResearchStudyComparisonGroup.fromJson(json);
     } else {
@@ -3416,7 +3416,7 @@ class ResearchStudyObjective extends BackboneElement {
   factory ResearchStudyObjective.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ResearchStudyObjective.fromJson(json);
     } else {
@@ -3811,7 +3811,7 @@ class ResearchStudyOutcomeMeasure extends BackboneElement {
   factory ResearchStudyOutcomeMeasure.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ResearchStudyOutcomeMeasure.fromJson(json);
     } else {
@@ -4258,7 +4258,7 @@ class ResearchStudyEventHandling extends BackboneElement {
   factory ResearchStudyEventHandling.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ResearchStudyEventHandling.fromJson(json);
     } else {

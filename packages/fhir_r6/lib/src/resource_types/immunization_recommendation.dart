@@ -143,7 +143,7 @@ class ImmunizationRecommendation extends DomainResource {
   factory ImmunizationRecommendation.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImmunizationRecommendation.fromJson(json);
     } else {
@@ -651,7 +651,7 @@ class ImmunizationRecommendationRecommendation extends BackboneElement {
   factory ImmunizationRecommendationRecommendation.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImmunizationRecommendationRecommendation.fromJson(json);
     } else {
@@ -1156,7 +1156,7 @@ class ImmunizationRecommendationDateCriterion extends BackboneElement {
   factory ImmunizationRecommendationDateCriterion.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImmunizationRecommendationDateCriterion.fromJson(json);
     } else {

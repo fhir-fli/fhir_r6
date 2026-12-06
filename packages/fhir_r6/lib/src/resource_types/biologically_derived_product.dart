@@ -200,7 +200,7 @@ class BiologicallyDerivedProduct extends DomainResource {
   factory BiologicallyDerivedProduct.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return BiologicallyDerivedProduct.fromJson(json);
     } else {
@@ -726,7 +726,7 @@ class BiologicallyDerivedProductCollection extends BackboneElement {
   /// Primary constructor for
   /// [BiologicallyDerivedProductCollection]
 
-  const BiologicallyDerivedProductCollection({
+  BiologicallyDerivedProductCollection({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -737,7 +737,10 @@ class BiologicallyDerivedProductCollection extends BackboneElement {
     Period? collectedPeriod,
     this.procedure,
     super.disallowExtensions,
-  })  : collectedX = collectedX ?? collectedDateTime ?? collectedPeriod,
+  })  : collectedX =
+            singleChoice<CollectedXBiologicallyDerivedProductCollection>(
+                'BiologicallyDerivedProductCollection.collected[x]',
+                [collectedX, collectedDateTime, collectedPeriod]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -820,7 +823,7 @@ class BiologicallyDerivedProductCollection extends BackboneElement {
   factory BiologicallyDerivedProductCollection.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return BiologicallyDerivedProductCollection.fromJson(json);
     } else {
@@ -1197,7 +1200,7 @@ class BiologicallyDerivedProductProperty extends BackboneElement {
   factory BiologicallyDerivedProductProperty.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return BiologicallyDerivedProductProperty.fromJson(json);
     } else {

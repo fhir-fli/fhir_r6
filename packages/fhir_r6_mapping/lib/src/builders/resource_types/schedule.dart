@@ -1,6 +1,12 @@
 import 'dart:convert';
 import 'package:fhir_r6/fhir_r6.dart'
-    show R6ResourceType, Schedule, yamlMapToJson, yamlToJson;
+    show
+        R6ResourceType,
+        Schedule,
+        fhirJsonDecode,
+        singleChoice,
+        yamlMapToJson,
+        yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
 import 'package:yaml/yaml.dart';
 
@@ -213,7 +219,7 @@ class ScheduleBuilder extends DomainResourceBuilder {
   factory ScheduleBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ScheduleBuilder.fromJson(json);
     } else {

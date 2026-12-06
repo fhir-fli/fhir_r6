@@ -7,6 +7,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         DocumentReferenceProfile,
         DocumentReferenceRelatesTo,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -366,7 +368,7 @@ class DocumentReferenceBuilder extends DomainResourceBuilder {
   factory DocumentReferenceBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DocumentReferenceBuilder.fromJson(json);
     } else {
@@ -1929,7 +1931,7 @@ class DocumentReferenceAttesterBuilder extends BackboneElementBuilder {
   factory DocumentReferenceAttesterBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DocumentReferenceAttesterBuilder.fromJson(json);
     } else {
@@ -2422,7 +2424,7 @@ class DocumentReferenceRelatesToBuilder extends BackboneElementBuilder {
   factory DocumentReferenceRelatesToBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DocumentReferenceRelatesToBuilder.fromJson(json);
     } else {
@@ -2874,7 +2876,7 @@ class DocumentReferenceContentBuilder extends BackboneElementBuilder {
   factory DocumentReferenceContentBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DocumentReferenceContentBuilder.fromJson(json);
     } else {
@@ -3247,7 +3249,9 @@ class DocumentReferenceProfileBuilder extends BackboneElementBuilder {
     FhirUriBuilder? valueUri,
     FhirCanonicalBuilder? valueCanonical,
     super.disallowExtensions,
-  })  : valueX = valueX ?? valueCoding ?? valueUri ?? valueCanonical,
+  })  : valueX = singleChoice<ValueXDocumentReferenceProfileBuilder>(
+            'DocumentReferenceProfileBuilder.value[x]',
+            [valueX, valueCoding, valueUri, valueCanonical]),
         super(
           objectPath: 'DocumentReference.content.profile',
         );
@@ -3334,7 +3338,7 @@ class DocumentReferenceProfileBuilder extends BackboneElementBuilder {
   factory DocumentReferenceProfileBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DocumentReferenceProfileBuilder.fromJson(json);
     } else {
@@ -3688,8 +3692,10 @@ class DocumentReferenceProfileBuilder extends BackboneElementBuilder {
       id: id ?? this.id,
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
-      valueX:
-          valueX ?? valueCoding ?? valueUri ?? valueCanonical ?? this.valueX,
+      valueX: singleChoice<ValueXDocumentReferenceProfileBuilder>(
+              'DocumentReferenceProfileBuilder.value[x]',
+              [valueX, valueCoding, valueUri, valueCanonical]) ??
+          this.valueX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
     if (userData != null) {

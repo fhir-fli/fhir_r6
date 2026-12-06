@@ -7,6 +7,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         ConditionDefinitionPrecondition,
         ConditionDefinitionQuestionnaire,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -58,9 +60,13 @@ class ConditionDefinitionBuilder extends MetadataResourceBuilder {
     this.team,
     this.questionnaire,
     this.plan,
-  })  : versionAlgorithmX = versionAlgorithmX ??
-            versionAlgorithmString ??
-            versionAlgorithmCoding,
+  })  : versionAlgorithmX =
+            singleChoice<VersionAlgorithmXConditionDefinitionBuilder>(
+                'ConditionDefinitionBuilder.versionAlgorithm[x]', [
+          versionAlgorithmX,
+          versionAlgorithmString,
+          versionAlgorithmCoding
+        ]),
         super(
           objectPath: 'ConditionDefinition',
           resourceType: R6ResourceType.ConditionDefinition,
@@ -385,7 +391,7 @@ class ConditionDefinitionBuilder extends MetadataResourceBuilder {
   factory ConditionDefinitionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ConditionDefinitionBuilder.fromJson(json);
     } else {
@@ -1876,10 +1882,14 @@ class ConditionDefinitionBuilder extends MetadataResourceBuilder {
       url: url ?? this.url,
       identifier: identifier ?? this.identifier,
       version: version ?? this.version,
-      versionAlgorithmX: versionAlgorithmX ??
-          versionAlgorithmString ??
-          versionAlgorithmCoding ??
-          this.versionAlgorithmX,
+      versionAlgorithmX:
+          singleChoice<VersionAlgorithmXConditionDefinitionBuilder>(
+                  'ConditionDefinitionBuilder.versionAlgorithm[x]', [
+                versionAlgorithmX,
+                versionAlgorithmString,
+                versionAlgorithmCoding
+              ]) ??
+              this.versionAlgorithmX,
       name: name ?? this.name,
       title: title ?? this.title,
       subtitle: subtitle ?? this.subtitle,
@@ -2256,7 +2266,7 @@ class ConditionDefinitionMedicationBuilder extends BackboneElementBuilder {
   factory ConditionDefinitionMedicationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ConditionDefinitionMedicationBuilder.fromJson(json);
     } else {
@@ -2617,7 +2627,9 @@ class ConditionDefinitionPreconditionBuilder extends BackboneElementBuilder {
     CodeableConceptBuilder? valueCodeableConcept,
     QuantityBuilder? valueQuantity,
     super.disallowExtensions,
-  })  : valueX = valueX ?? valueCodeableConcept ?? valueQuantity,
+  })  : valueX = singleChoice<ValueXConditionDefinitionPreconditionBuilder>(
+            'ConditionDefinitionPreconditionBuilder.value[x]',
+            [valueX, valueCodeableConcept, valueQuantity]),
         super(
           objectPath: 'ConditionDefinition.precondition',
         );
@@ -2716,7 +2728,7 @@ class ConditionDefinitionPreconditionBuilder extends BackboneElementBuilder {
   factory ConditionDefinitionPreconditionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ConditionDefinitionPreconditionBuilder.fromJson(json);
     } else {
@@ -3110,7 +3122,10 @@ class ConditionDefinitionPreconditionBuilder extends BackboneElementBuilder {
       modifierExtension: modifierExtension ?? this.modifierExtension,
       type: type ?? this.type,
       code: code ?? this.code,
-      valueX: valueX ?? valueCodeableConcept ?? valueQuantity ?? this.valueX,
+      valueX: singleChoice<ValueXConditionDefinitionPreconditionBuilder>(
+              'ConditionDefinitionPreconditionBuilder.value[x]',
+              [valueX, valueCodeableConcept, valueQuantity]) ??
+          this.valueX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
     if (userData != null) {
@@ -3279,7 +3294,7 @@ class ConditionDefinitionQuestionnaireBuilder extends BackboneElementBuilder {
   factory ConditionDefinitionQuestionnaireBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ConditionDefinitionQuestionnaireBuilder.fromJson(json);
     } else {
@@ -3741,7 +3756,7 @@ class ConditionDefinitionPlanBuilder extends BackboneElementBuilder {
   factory ConditionDefinitionPlanBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ConditionDefinitionPlanBuilder.fromJson(json);
     } else {

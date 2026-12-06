@@ -12,7 +12,7 @@ class ActivityDefinition extends MetadataResource {
   /// Primary constructor for
   /// [ActivityDefinition]
 
-  const ActivityDefinition({
+  ActivityDefinition({
     super.id,
     super.meta,
     super.implicitRules,
@@ -83,20 +83,28 @@ class ActivityDefinition extends MetadataResource {
     this.observationResultRequirement,
     this.transform,
     this.dynamicValue,
-  })  : versionAlgorithmX = versionAlgorithmX ??
-            versionAlgorithmString ??
-            versionAlgorithmCoding,
-        subjectX = subjectX ??
-            subjectCodeableConcept ??
-            subjectReference ??
-            subjectCanonical,
-        timingX = timingX ??
-            timingTiming ??
-            timingAge ??
-            timingRange ??
-            timingDuration,
-        asNeededX = asNeededX ?? asNeededBoolean ?? asNeededCodeableConcept,
-        productX = productX ?? productReference ?? productCodeableConcept,
+  })  : versionAlgorithmX = singleChoice<VersionAlgorithmXActivityDefinition>(
+            'ActivityDefinition.versionAlgorithm[x]', [
+          versionAlgorithmX,
+          versionAlgorithmString,
+          versionAlgorithmCoding
+        ]),
+        subjectX = singleChoice<SubjectXActivityDefinition>(
+            'ActivityDefinition.subject[x]', [
+          subjectX,
+          subjectCodeableConcept,
+          subjectReference,
+          subjectCanonical
+        ]),
+        timingX = singleChoice<TimingXActivityDefinition>(
+            'ActivityDefinition.timing[x]',
+            [timingX, timingTiming, timingAge, timingRange, timingDuration]),
+        asNeededX = singleChoice<AsNeededXActivityDefinition>(
+            'ActivityDefinition.asNeeded[x]',
+            [asNeededX, asNeededBoolean, asNeededCodeableConcept]),
+        productX = singleChoice<ProductXActivityDefinition>(
+            'ActivityDefinition.product[x]',
+            [productX, productReference, productCodeableConcept]),
         super(
           resourceType: R6ResourceType.ActivityDefinition,
         );
@@ -473,7 +481,7 @@ class ActivityDefinition extends MetadataResource {
   factory ActivityDefinition.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ActivityDefinition.fromJson(json);
     } else {
@@ -1862,7 +1870,7 @@ class ActivityDefinitionParticipant extends BackboneElement {
   factory ActivityDefinitionParticipant.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ActivityDefinitionParticipant.fromJson(json);
     } else {
@@ -2229,7 +2237,7 @@ class ActivityDefinitionDynamicValue extends BackboneElement {
   factory ActivityDefinitionDynamicValue.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ActivityDefinitionDynamicValue.fromJson(json);
     } else {

@@ -260,7 +260,7 @@ class NutritionOrder extends DomainResource {
   factory NutritionOrder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NutritionOrder.fromJson(json);
     } else {
@@ -1087,7 +1087,7 @@ class NutritionOrderOralDiet extends BackboneElement {
   factory NutritionOrderOralDiet.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NutritionOrderOralDiet.fromJson(json);
     } else {
@@ -1481,7 +1481,7 @@ class NutritionOrderSchedule extends BackboneElement {
   factory NutritionOrderSchedule.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NutritionOrderSchedule.fromJson(json);
     } else {
@@ -1808,7 +1808,7 @@ class NutritionOrderNutrient extends BackboneElement {
   factory NutritionOrderNutrient.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NutritionOrderNutrient.fromJson(json);
     } else {
@@ -2113,7 +2113,7 @@ class NutritionOrderTexture extends BackboneElement {
   factory NutritionOrderTexture.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NutritionOrderTexture.fromJson(json);
     } else {
@@ -2443,7 +2443,7 @@ class NutritionOrderSupplement extends BackboneElement {
   factory NutritionOrderSupplement.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NutritionOrderSupplement.fromJson(json);
     } else {
@@ -2836,7 +2836,7 @@ class NutritionOrderSchedule1 extends BackboneElement {
   factory NutritionOrderSchedule1.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NutritionOrderSchedule1.fromJson(json);
     } else {
@@ -3205,7 +3205,7 @@ class NutritionOrderEnteralFormula extends BackboneElement {
   factory NutritionOrderEnteralFormula.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NutritionOrderEnteralFormula.fromJson(json);
     } else {
@@ -3565,7 +3565,7 @@ class NutritionOrderAdministration extends BackboneElement {
   /// Primary constructor for
   /// [NutritionOrderAdministration]
 
-  const NutritionOrderAdministration({
+  NutritionOrderAdministration({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -3575,7 +3575,9 @@ class NutritionOrderAdministration extends BackboneElement {
     Quantity? rateQuantity,
     Ratio? rateRatio,
     super.disallowExtensions,
-  })  : rateX = rateX ?? rateQuantity ?? rateRatio,
+  })  : rateX = singleChoice<RateXNutritionOrderAdministration>(
+            'NutritionOrderAdministration.rate[x]',
+            [rateX, rateQuantity, rateRatio]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -3652,7 +3654,7 @@ class NutritionOrderAdministration extends BackboneElement {
   factory NutritionOrderAdministration.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NutritionOrderAdministration.fromJson(json);
     } else {
@@ -4007,7 +4009,7 @@ class NutritionOrderSchedule2 extends BackboneElement {
   factory NutritionOrderSchedule2.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NutritionOrderSchedule2.fromJson(json);
     } else {
@@ -4348,7 +4350,7 @@ class NutritionOrderAdditive extends BackboneElement {
   factory NutritionOrderAdditive.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NutritionOrderAdditive.fromJson(json);
     } else {

@@ -189,7 +189,7 @@ class CareTeam extends DomainResource {
   factory CareTeam.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CareTeam.fromJson(json);
     } else {
@@ -672,7 +672,7 @@ class CareTeamParticipant extends BackboneElement {
   /// Primary constructor for
   /// [CareTeamParticipant]
 
-  const CareTeamParticipant({
+  CareTeamParticipant({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -683,7 +683,9 @@ class CareTeamParticipant extends BackboneElement {
     Period? effectivePeriod,
     Timing? effectiveTiming,
     super.disallowExtensions,
-  })  : effectiveX = effectiveX ?? effectivePeriod ?? effectiveTiming,
+  })  : effectiveX = singleChoice<EffectiveXCareTeamParticipant>(
+            'CareTeamParticipant.effective[x]',
+            [effectiveX, effectivePeriod, effectiveTiming]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -765,7 +767,7 @@ class CareTeamParticipant extends BackboneElement {
   factory CareTeamParticipant.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CareTeamParticipant.fromJson(json);
     } else {

@@ -18,6 +18,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         ContractTerm,
         ContractValuedItem,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -76,10 +78,14 @@ class ContractBuilder extends DomainResourceBuilder {
     LegallyBindingXContractBuilder? legallyBindingX,
     AttachmentBuilder? legallyBindingAttachment,
     ReferenceBuilder? legallyBindingReference,
-  })  : topicX = topicX ?? topicCodeableConcept ?? topicReference,
-        legallyBindingX = legallyBindingX ??
-            legallyBindingAttachment ??
-            legallyBindingReference,
+  })  : topicX = singleChoice<TopicXContractBuilder>('ContractBuilder.topic[x]',
+            [topicX, topicCodeableConcept, topicReference]),
+        legallyBindingX = singleChoice<LegallyBindingXContractBuilder>(
+            'ContractBuilder.legallyBinding[x]', [
+          legallyBindingX,
+          legallyBindingAttachment,
+          legallyBindingReference
+        ]),
         super(
           objectPath: 'Contract',
           resourceType: R6ResourceType.Contract,
@@ -444,7 +450,7 @@ class ContractBuilder extends DomainResourceBuilder {
   factory ContractBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ContractBuilder.fromJson(json);
     } else {
@@ -2147,7 +2153,9 @@ class ContractBuilder extends DomainResourceBuilder {
       alias: alias ?? this.alias,
       author: author ?? this.author,
       scope: scope ?? this.scope,
-      topicX: topicX ?? topicCodeableConcept ?? topicReference ?? this.topicX,
+      topicX: singleChoice<TopicXContractBuilder>('ContractBuilder.topic[x]',
+              [topicX, topicCodeableConcept, topicReference]) ??
+          this.topicX,
       type: type ?? this.type,
       subType: subType ?? this.subType,
       contentDefinition: contentDefinition ?? this.contentDefinition,
@@ -2158,9 +2166,12 @@ class ContractBuilder extends DomainResourceBuilder {
       friendly: friendly ?? this.friendly,
       legal: legal ?? this.legal,
       rule: rule ?? this.rule,
-      legallyBindingX: legallyBindingX ??
-          legallyBindingAttachment ??
-          legallyBindingReference ??
+      legallyBindingX: singleChoice<LegallyBindingXContractBuilder>(
+              'ContractBuilder.legallyBinding[x]', [
+            legallyBindingX,
+            legallyBindingAttachment,
+            legallyBindingReference
+          ]) ??
           this.legallyBindingX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
@@ -2572,7 +2583,7 @@ class ContractContentDefinitionBuilder extends BackboneElementBuilder {
   factory ContractContentDefinitionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ContractContentDefinitionBuilder.fromJson(json);
     } else {
@@ -3125,7 +3136,9 @@ class ContractTermBuilder extends BackboneElementBuilder {
     this.action,
     this.group,
     super.disallowExtensions,
-  })  : topicX = topicX ?? topicCodeableConcept ?? topicReference,
+  })  : topicX = singleChoice<TopicXContractTermBuilder>(
+            'ContractTermBuilder.topic[x]',
+            [topicX, topicCodeableConcept, topicReference]),
         super(
           objectPath: 'Contract.term',
         );
@@ -3291,7 +3304,7 @@ class ContractTermBuilder extends BackboneElementBuilder {
   factory ContractTermBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ContractTermBuilder.fromJson(json);
     } else {
@@ -3967,7 +3980,10 @@ class ContractTermBuilder extends BackboneElementBuilder {
       identifier: identifier ?? this.identifier,
       issued: issued ?? this.issued,
       applies: applies ?? this.applies,
-      topicX: topicX ?? topicCodeableConcept ?? topicReference ?? this.topicX,
+      topicX: singleChoice<TopicXContractTermBuilder>(
+              'ContractTermBuilder.topic[x]',
+              [topicX, topicCodeableConcept, topicReference]) ??
+          this.topicX,
       type: type ?? this.type,
       subType: subType ?? this.subType,
       text: text ?? this.text,
@@ -4219,7 +4235,7 @@ class ContractSecurityLabelBuilder extends BackboneElementBuilder {
   factory ContractSecurityLabelBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ContractSecurityLabelBuilder.fromJson(json);
     } else {
@@ -4871,7 +4887,7 @@ class ContractOfferBuilder extends BackboneElementBuilder {
   factory ContractOfferBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ContractOfferBuilder.fromJson(json);
     } else {
@@ -5725,7 +5741,7 @@ class ContractPartyBuilder extends BackboneElementBuilder {
   factory ContractPartyBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ContractPartyBuilder.fromJson(json);
     } else {
@@ -6101,19 +6117,22 @@ class ContractAnswerBuilder extends BackboneElementBuilder {
     QuantityBuilder? valueQuantity,
     ReferenceBuilder? valueReference,
     super.disallowExtensions,
-  })  : valueX = valueX ??
-            valueBoolean ??
-            valueDecimal ??
-            valueInteger ??
-            valueDate ??
-            valueDateTime ??
-            valueTime ??
-            valueString ??
-            valueUri ??
-            valueAttachment ??
-            valueCoding ??
-            valueQuantity ??
-            valueReference,
+  })  : valueX = singleChoice<ValueXContractAnswerBuilder>(
+            'ContractAnswerBuilder.value[x]', [
+          valueX,
+          valueBoolean,
+          valueDecimal,
+          valueInteger,
+          valueDate,
+          valueDateTime,
+          valueTime,
+          valueString,
+          valueUri,
+          valueAttachment,
+          valueCoding,
+          valueQuantity,
+          valueReference
+        ]),
         super(
           objectPath: 'Contract.term.offer.answer',
         );
@@ -6207,7 +6226,7 @@ class ContractAnswerBuilder extends BackboneElementBuilder {
   factory ContractAnswerBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ContractAnswerBuilder.fromJson(json);
     } else {
@@ -6823,19 +6842,22 @@ class ContractAnswerBuilder extends BackboneElementBuilder {
       id: id ?? this.id,
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
-      valueX: valueX ??
-          valueBoolean ??
-          valueDecimal ??
-          valueInteger ??
-          valueDate ??
-          valueDateTime ??
-          valueTime ??
-          valueString ??
-          valueUri ??
-          valueAttachment ??
-          valueCoding ??
-          valueQuantity ??
-          valueReference ??
+      valueX: singleChoice<ValueXContractAnswerBuilder>(
+              'ContractAnswerBuilder.value[x]', [
+            valueX,
+            valueBoolean,
+            valueDecimal,
+            valueInteger,
+            valueDate,
+            valueDateTime,
+            valueTime,
+            valueString,
+            valueUri,
+            valueAttachment,
+            valueCoding,
+            valueQuantity,
+            valueReference
+          ]) ??
           this.valueX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
@@ -7117,7 +7139,7 @@ class ContractAssetBuilder extends BackboneElementBuilder {
   factory ContractAssetBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ContractAssetBuilder.fromJson(json);
     } else {
@@ -8193,7 +8215,7 @@ class ContractContextBuilder extends BackboneElementBuilder {
   factory ContractContextBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ContractContextBuilder.fromJson(json);
     } else {
@@ -8620,7 +8642,9 @@ class ContractValuedItemBuilder extends BackboneElementBuilder {
     this.linkId,
     this.securityLabelNumber,
     super.disallowExtensions,
-  })  : entityX = entityX ?? entityCodeableConcept ?? entityReference,
+  })  : entityX = singleChoice<EntityXContractValuedItemBuilder>(
+            'ContractValuedItemBuilder.entity[x]',
+            [entityX, entityCodeableConcept, entityReference]),
         super(
           objectPath: 'Contract.term.asset.valuedItem',
         );
@@ -8781,7 +8805,7 @@ class ContractValuedItemBuilder extends BackboneElementBuilder {
   factory ContractValuedItemBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ContractValuedItemBuilder.fromJson(json);
     } else {
@@ -9620,8 +9644,10 @@ class ContractValuedItemBuilder extends BackboneElementBuilder {
       id: id ?? this.id,
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
-      entityX:
-          entityX ?? entityCodeableConcept ?? entityReference ?? this.entityX,
+      entityX: singleChoice<EntityXContractValuedItemBuilder>(
+              'ContractValuedItemBuilder.entity[x]',
+              [entityX, entityCodeableConcept, entityReference]) ??
+          this.entityX,
       identifier: identifier ?? this.identifier,
       effectiveTime: effectiveTime ?? this.effectiveTime,
       quantity: quantity ?? this.quantity,
@@ -9801,10 +9827,13 @@ class ContractActionBuilder extends BackboneElementBuilder {
     this.note,
     this.securityLabelNumber,
     super.disallowExtensions,
-  })  : occurrenceX = occurrenceX ??
-            occurrenceDateTime ??
-            occurrencePeriod ??
-            occurrenceTiming,
+  })  : occurrenceX = singleChoice<OccurrenceXContractActionBuilder>(
+            'ContractActionBuilder.occurrence[x]', [
+          occurrenceX,
+          occurrenceDateTime,
+          occurrencePeriod,
+          occurrenceTiming
+        ]),
         super(
           objectPath: 'Contract.term.action',
         );
@@ -10021,7 +10050,7 @@ class ContractActionBuilder extends BackboneElementBuilder {
   factory ContractActionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ContractActionBuilder.fromJson(json);
     } else {
@@ -11177,10 +11206,13 @@ class ContractActionBuilder extends BackboneElementBuilder {
       status: status ?? this.status,
       context: context ?? this.context,
       contextLinkId: contextLinkId ?? this.contextLinkId,
-      occurrenceX: occurrenceX ??
-          occurrenceDateTime ??
-          occurrencePeriod ??
-          occurrenceTiming ??
+      occurrenceX: singleChoice<OccurrenceXContractActionBuilder>(
+              'ContractActionBuilder.occurrence[x]', [
+            occurrenceX,
+            occurrenceDateTime,
+            occurrencePeriod,
+            occurrenceTiming
+          ]) ??
           this.occurrenceX,
       requester: requester ?? this.requester,
       requesterLinkId: requesterLinkId ?? this.requesterLinkId,
@@ -11458,7 +11490,7 @@ class ContractSubjectBuilder extends BackboneElementBuilder {
   factory ContractSubjectBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ContractSubjectBuilder.fromJson(json);
     } else {
@@ -11926,7 +11958,7 @@ class ContractSignerBuilder extends BackboneElementBuilder {
   factory ContractSignerBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ContractSignerBuilder.fromJson(json);
     } else {
@@ -12331,7 +12363,9 @@ class ContractFriendlyBuilder extends BackboneElementBuilder {
     AttachmentBuilder? contentAttachment,
     ReferenceBuilder? contentReference,
     super.disallowExtensions,
-  })  : contentX = contentX ?? contentAttachment ?? contentReference,
+  })  : contentX = singleChoice<ContentXContractFriendlyBuilder>(
+            'ContractFriendlyBuilder.content[x]',
+            [contentX, contentAttachment, contentReference]),
         super(
           objectPath: 'Contract.friendly',
         );
@@ -12415,7 +12449,7 @@ class ContractFriendlyBuilder extends BackboneElementBuilder {
   factory ContractFriendlyBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ContractFriendlyBuilder.fromJson(json);
     } else {
@@ -12741,8 +12775,10 @@ class ContractFriendlyBuilder extends BackboneElementBuilder {
       id: id ?? this.id,
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
-      contentX:
-          contentX ?? contentAttachment ?? contentReference ?? this.contentX,
+      contentX: singleChoice<ContentXContractFriendlyBuilder>(
+              'ContractFriendlyBuilder.content[x]',
+              [contentX, contentAttachment, contentReference]) ??
+          this.contentX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
     if (userData != null) {
@@ -12811,7 +12847,9 @@ class ContractLegalBuilder extends BackboneElementBuilder {
     AttachmentBuilder? contentAttachment,
     ReferenceBuilder? contentReference,
     super.disallowExtensions,
-  })  : contentX = contentX ?? contentAttachment ?? contentReference,
+  })  : contentX = singleChoice<ContentXContractLegalBuilder>(
+            'ContractLegalBuilder.content[x]',
+            [contentX, contentAttachment, contentReference]),
         super(
           objectPath: 'Contract.legal',
         );
@@ -12895,7 +12933,7 @@ class ContractLegalBuilder extends BackboneElementBuilder {
   factory ContractLegalBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ContractLegalBuilder.fromJson(json);
     } else {
@@ -13219,8 +13257,10 @@ class ContractLegalBuilder extends BackboneElementBuilder {
       id: id ?? this.id,
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
-      contentX:
-          contentX ?? contentAttachment ?? contentReference ?? this.contentX,
+      contentX: singleChoice<ContentXContractLegalBuilder>(
+              'ContractLegalBuilder.content[x]',
+              [contentX, contentAttachment, contentReference]) ??
+          this.contentX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
     if (userData != null) {
@@ -13290,7 +13330,9 @@ class ContractRuleBuilder extends BackboneElementBuilder {
     AttachmentBuilder? contentAttachment,
     ReferenceBuilder? contentReference,
     super.disallowExtensions,
-  })  : contentX = contentX ?? contentAttachment ?? contentReference,
+  })  : contentX = singleChoice<ContentXContractRuleBuilder>(
+            'ContractRuleBuilder.content[x]',
+            [contentX, contentAttachment, contentReference]),
         super(
           objectPath: 'Contract.rule',
         );
@@ -13374,7 +13416,7 @@ class ContractRuleBuilder extends BackboneElementBuilder {
   factory ContractRuleBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ContractRuleBuilder.fromJson(json);
     } else {
@@ -13699,8 +13741,10 @@ class ContractRuleBuilder extends BackboneElementBuilder {
       id: id ?? this.id,
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
-      contentX:
-          contentX ?? contentAttachment ?? contentReference ?? this.contentX,
+      contentX: singleChoice<ContentXContractRuleBuilder>(
+              'ContractRuleBuilder.content[x]',
+              [contentX, contentAttachment, contentReference]) ??
+          this.contentX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
     if (userData != null) {

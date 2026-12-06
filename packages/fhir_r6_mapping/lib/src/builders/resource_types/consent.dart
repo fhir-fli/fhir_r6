@@ -8,6 +8,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         ConsentProvision,
         ConsentVerification,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -326,7 +328,7 @@ class ConsentBuilder extends DomainResourceBuilder {
   factory ConsentBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ConsentBuilder.fromJson(json);
     } else {
@@ -1676,7 +1678,7 @@ class ConsentPolicyBasisBuilder extends BackboneElementBuilder {
   factory ConsentPolicyBasisBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ConsentPolicyBasisBuilder.fromJson(json);
     } else {
@@ -2157,7 +2159,7 @@ class ConsentVerificationBuilder extends BackboneElementBuilder {
   factory ConsentVerificationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ConsentVerificationBuilder.fromJson(json);
     } else {
@@ -2861,7 +2863,7 @@ class ConsentProvisionBuilder extends BackboneElementBuilder {
   factory ConsentProvisionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ConsentProvisionBuilder.fromJson(json);
     } else {
@@ -3717,7 +3719,7 @@ class ConsentActorBuilder extends BackboneElementBuilder {
   factory ConsentActorBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ConsentActorBuilder.fromJson(json);
     } else {
@@ -4166,7 +4168,7 @@ class ConsentDataBuilder extends BackboneElementBuilder {
   factory ConsentDataBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ConsentDataBuilder.fromJson(json);
     } else {

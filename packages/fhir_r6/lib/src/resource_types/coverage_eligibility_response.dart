@@ -11,7 +11,7 @@ class CoverageEligibilityResponse extends DomainResource {
   /// Primary constructor for
   /// [CoverageEligibilityResponse]
 
-  const CoverageEligibilityResponse({
+  CoverageEligibilityResponse({
     super.id,
     super.meta,
     super.implicitRules,
@@ -38,7 +38,9 @@ class CoverageEligibilityResponse extends DomainResource {
     this.preAuthRef,
     this.form,
     this.error,
-  })  : servicedX = servicedX ?? servicedDate ?? servicedPeriod,
+  })  : servicedX = singleChoice<ServicedXCoverageEligibilityResponse>(
+            'CoverageEligibilityResponse.serviced[x]',
+            [servicedX, servicedDate, servicedPeriod]),
         super(
           resourceType: R6ResourceType.CoverageEligibilityResponse,
         );
@@ -218,7 +220,7 @@ class CoverageEligibilityResponse extends DomainResource {
   factory CoverageEligibilityResponse.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CoverageEligibilityResponse.fromJson(json);
     } else {
@@ -883,7 +885,7 @@ class CoverageEligibilityResponseEvent extends BackboneElement {
   factory CoverageEligibilityResponseEvent.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CoverageEligibilityResponseEvent.fromJson(json);
     } else {
@@ -1217,7 +1219,7 @@ class CoverageEligibilityResponseInsurance extends BackboneElement {
   factory CoverageEligibilityResponseInsurance.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CoverageEligibilityResponseInsurance.fromJson(json);
     } else {
@@ -1644,7 +1646,7 @@ class CoverageEligibilityResponseItem extends BackboneElement {
   factory CoverageEligibilityResponseItem.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CoverageEligibilityResponseItem.fromJson(json);
     } else {
@@ -2111,7 +2113,7 @@ class CoverageEligibilityResponseBenefit extends BackboneElement {
   /// Primary constructor for
   /// [CoverageEligibilityResponseBenefit]
 
-  const CoverageEligibilityResponseBenefit({
+  CoverageEligibilityResponseBenefit({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -2125,9 +2127,12 @@ class CoverageEligibilityResponseBenefit extends BackboneElement {
     FhirString? usedString,
     Money? usedMoney,
     super.disallowExtensions,
-  })  : allowedX =
-            allowedX ?? allowedUnsignedInt ?? allowedString ?? allowedMoney,
-        usedX = usedX ?? usedUnsignedInt ?? usedString ?? usedMoney,
+  })  : allowedX = singleChoice<AllowedXCoverageEligibilityResponseBenefit>(
+            'CoverageEligibilityResponseBenefit.allowed[x]',
+            [allowedX, allowedUnsignedInt, allowedString, allowedMoney]),
+        usedX = singleChoice<UsedXCoverageEligibilityResponseBenefit>(
+            'CoverageEligibilityResponseBenefit.used[x]',
+            [usedX, usedUnsignedInt, usedString, usedMoney]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -2210,7 +2215,7 @@ class CoverageEligibilityResponseBenefit extends BackboneElement {
   factory CoverageEligibilityResponseBenefit.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CoverageEligibilityResponseBenefit.fromJson(json);
     } else {
@@ -2590,7 +2595,7 @@ class CoverageEligibilityResponseError extends BackboneElement {
   factory CoverageEligibilityResponseError.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CoverageEligibilityResponseError.fromJson(json);
     } else {

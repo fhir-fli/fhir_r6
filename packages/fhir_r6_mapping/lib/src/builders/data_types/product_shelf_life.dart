@@ -1,6 +1,11 @@
 import 'dart:convert';
 import 'package:fhir_r6/fhir_r6.dart'
-    show ProductShelfLife, yamlMapToJson, yamlToJson;
+    show
+        ProductShelfLife,
+        fhirJsonDecode,
+        singleChoice,
+        yamlMapToJson,
+        yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
 import 'package:yaml/yaml.dart';
 
@@ -22,7 +27,9 @@ class ProductShelfLifeBuilder extends BackboneTypeBuilder {
     this.specialPrecautionsForStorage,
     super.disallowExtensions,
     super.objectPath = 'ProductShelfLifeBuilder',
-  }) : periodX = periodX ?? periodDuration ?? periodString;
+  }) : periodX = singleChoice<PeriodXProductShelfLifeBuilder>(
+            'ProductShelfLifeBuilder.period[x]',
+            [periodX, periodDuration, periodString]);
 
   /// An empty constructor for partial usage.
   /// For Builder classes, no fields are required
@@ -118,7 +125,7 @@ class ProductShelfLifeBuilder extends BackboneTypeBuilder {
   factory ProductShelfLifeBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ProductShelfLifeBuilder.fromJson(json);
     } else {
@@ -514,7 +521,10 @@ class ProductShelfLifeBuilder extends BackboneTypeBuilder {
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       type: type ?? this.type,
-      periodX: periodX ?? periodDuration ?? periodString ?? this.periodX,
+      periodX: singleChoice<PeriodXProductShelfLifeBuilder>(
+              'ProductShelfLifeBuilder.period[x]',
+              [periodX, periodDuration, periodString]) ??
+          this.periodX,
       specialPrecautionsForStorage:
           specialPrecautionsForStorage ?? this.specialPrecautionsForStorage,
     )..objectPath = newObjectPath;

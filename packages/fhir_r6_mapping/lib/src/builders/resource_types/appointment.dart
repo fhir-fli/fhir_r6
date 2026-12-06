@@ -8,6 +8,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         AppointmentWeeklyTemplate,
         AppointmentYearlyTemplate,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -433,7 +435,7 @@ class AppointmentBuilder extends DomainResourceBuilder {
   factory AppointmentBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AppointmentBuilder.fromJson(json);
     } else {
@@ -2381,7 +2383,7 @@ class AppointmentParticipantBuilder extends BackboneElementBuilder {
   factory AppointmentParticipantBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AppointmentParticipantBuilder.fromJson(json);
     } else {
@@ -3021,7 +3023,7 @@ class AppointmentRecurrenceTemplateBuilder extends BackboneElementBuilder {
   factory AppointmentRecurrenceTemplateBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AppointmentRecurrenceTemplateBuilder.fromJson(json);
     } else {
@@ -3936,7 +3938,7 @@ class AppointmentWeeklyTemplateBuilder extends BackboneElementBuilder {
   factory AppointmentWeeklyTemplateBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AppointmentWeeklyTemplateBuilder.fromJson(json);
     } else {
@@ -4698,7 +4700,7 @@ class AppointmentMonthlyTemplateBuilder extends BackboneElementBuilder {
   factory AppointmentMonthlyTemplateBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AppointmentMonthlyTemplateBuilder.fromJson(json);
     } else {
@@ -5240,7 +5242,7 @@ class AppointmentYearlyTemplateBuilder extends BackboneElementBuilder {
   factory AppointmentYearlyTemplateBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AppointmentYearlyTemplateBuilder.fromJson(json);
     } else {

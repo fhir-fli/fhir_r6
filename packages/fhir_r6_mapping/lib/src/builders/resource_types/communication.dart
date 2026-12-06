@@ -4,6 +4,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         Communication,
         CommunicationPayload,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -321,7 +323,7 @@ class CommunicationBuilder extends DomainResourceBuilder {
   factory CommunicationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CommunicationBuilder.fromJson(json);
     } else {
@@ -1610,10 +1612,13 @@ class CommunicationPayloadBuilder extends BackboneElementBuilder {
     ReferenceBuilder? contentReference,
     CodeableConceptBuilder? contentCodeableConcept,
     super.disallowExtensions,
-  })  : contentX = contentX ??
-            contentAttachment ??
-            contentReference ??
-            contentCodeableConcept,
+  })  : contentX = singleChoice<ContentXCommunicationPayloadBuilder>(
+            'CommunicationPayloadBuilder.content[x]', [
+          contentX,
+          contentAttachment,
+          contentReference,
+          contentCodeableConcept
+        ]),
         super(
           objectPath: 'Communication.payload',
         );
@@ -1699,7 +1704,7 @@ class CommunicationPayloadBuilder extends BackboneElementBuilder {
   factory CommunicationPayloadBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CommunicationPayloadBuilder.fromJson(json);
     } else {
@@ -2054,10 +2059,13 @@ class CommunicationPayloadBuilder extends BackboneElementBuilder {
       id: id ?? this.id,
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
-      contentX: contentX ??
-          contentAttachment ??
-          contentReference ??
-          contentCodeableConcept ??
+      contentX: singleChoice<ContentXCommunicationPayloadBuilder>(
+              'CommunicationPayloadBuilder.content[x]', [
+            contentX,
+            contentAttachment,
+            contentReference,
+            contentCodeableConcept
+          ]) ??
           this.contentX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations

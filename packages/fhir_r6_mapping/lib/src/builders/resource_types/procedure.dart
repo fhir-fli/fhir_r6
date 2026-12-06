@@ -5,6 +5,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         ProcedureFocalDevice,
         ProcedurePerformer,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -65,14 +67,19 @@ class ProcedureBuilder extends DomainResourceBuilder {
     this.focalDevice,
     this.used,
     this.supportingInfo,
-  })  : occurrenceX = occurrenceX ??
-            occurrenceDateTime ??
-            occurrencePeriod ??
-            occurrenceString ??
-            occurrenceAge ??
-            occurrenceRange ??
-            occurrenceTiming,
-        reportedX = reportedX ?? reportedBoolean ?? reportedReference,
+  })  : occurrenceX = singleChoice<OccurrenceXProcedureBuilder>(
+            'ProcedureBuilder.occurrence[x]', [
+          occurrenceX,
+          occurrenceDateTime,
+          occurrencePeriod,
+          occurrenceString,
+          occurrenceAge,
+          occurrenceRange,
+          occurrenceTiming
+        ]),
+        reportedX = singleChoice<ReportedXProcedureBuilder>(
+            'ProcedureBuilder.reported[x]',
+            [reportedX, reportedBoolean, reportedReference]),
         super(
           objectPath: 'Procedure',
           resourceType: R6ResourceType.Procedure,
@@ -418,7 +425,7 @@ class ProcedureBuilder extends DomainResourceBuilder {
   factory ProcedureBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ProcedureBuilder.fromJson(json);
     } else {
@@ -1974,18 +1981,23 @@ class ProcedureBuilder extends DomainResourceBuilder {
       subject: subject ?? this.subject,
       focus: focus ?? this.focus,
       encounter: encounter ?? this.encounter,
-      occurrenceX: occurrenceX ??
-          occurrenceDateTime ??
-          occurrencePeriod ??
-          occurrenceString ??
-          occurrenceAge ??
-          occurrenceRange ??
-          occurrenceTiming ??
+      occurrenceX: singleChoice<OccurrenceXProcedureBuilder>(
+              'ProcedureBuilder.occurrence[x]', [
+            occurrenceX,
+            occurrenceDateTime,
+            occurrencePeriod,
+            occurrenceString,
+            occurrenceAge,
+            occurrenceRange,
+            occurrenceTiming
+          ]) ??
           this.occurrenceX,
       recorded: recorded ?? this.recorded,
       recorder: recorder ?? this.recorder,
-      reportedX:
-          reportedX ?? reportedBoolean ?? reportedReference ?? this.reportedX,
+      reportedX: singleChoice<ReportedXProcedureBuilder>(
+              'ProcedureBuilder.reported[x]',
+              [reportedX, reportedBoolean, reportedReference]) ??
+          this.reportedX,
       performer: performer ?? this.performer,
       location: location ?? this.location,
       reason: reason ?? this.reason,
@@ -2354,7 +2366,7 @@ class ProcedurePerformerBuilder extends BackboneElementBuilder {
   factory ProcedurePerformerBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ProcedurePerformerBuilder.fromJson(json);
     } else {
@@ -2868,7 +2880,7 @@ class ProcedureFocalDeviceBuilder extends BackboneElementBuilder {
   factory ProcedureFocalDeviceBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ProcedureFocalDeviceBuilder.fromJson(json);
     } else {

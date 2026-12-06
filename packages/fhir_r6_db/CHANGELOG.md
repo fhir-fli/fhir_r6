@@ -1,5 +1,10 @@
 # fhir_r6_db
 
+## [0.15.0]
+
+- The text kept for a Period or Timing in the search index is written with `toJsonString`, so a decimal (`Timing.repeat.duration`) keeps its exact text. Resources were already stored that way. https://build.fhir.org/datatypes.html#decimal: "Implementations SHALL handle decimal values in ways that preserve and respect the precision of the value as represented for presentation purposes".
+- Requires fhir_r6 0.15.0.
+
 ## [0.14.2]
 
 - README: install with `dart pub add`, which picks the current version. The README pinned ^0.6.x.

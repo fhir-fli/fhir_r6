@@ -6,6 +6,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         ManufacturedItemDefinitionConstituent,
         ManufacturedItemDefinitionProperty,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -234,7 +236,7 @@ class ManufacturedItemDefinitionBuilder extends DomainResourceBuilder {
   factory ManufacturedItemDefinitionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ManufacturedItemDefinitionBuilder.fromJson(json);
     } else {
@@ -1126,14 +1128,17 @@ class ManufacturedItemDefinitionPropertyBuilder extends BackboneElementBuilder {
     AttachmentBuilder? valueAttachment,
     ReferenceBuilder? valueReference,
     super.disallowExtensions,
-  })  : valueX = valueX ??
-            valueCodeableConcept ??
-            valueQuantity ??
-            valueDate ??
-            valueBoolean ??
-            valueMarkdown ??
-            valueAttachment ??
-            valueReference,
+  })  : valueX = singleChoice<ValueXManufacturedItemDefinitionPropertyBuilder>(
+            'ManufacturedItemDefinitionPropertyBuilder.value[x]', [
+          valueX,
+          valueCodeableConcept,
+          valueQuantity,
+          valueDate,
+          valueBoolean,
+          valueMarkdown,
+          valueAttachment,
+          valueReference
+        ]),
         super(
           objectPath: 'ManufacturedItemDefinition.property',
         );
@@ -1230,7 +1235,7 @@ class ManufacturedItemDefinitionPropertyBuilder extends BackboneElementBuilder {
   factory ManufacturedItemDefinitionPropertyBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ManufacturedItemDefinitionPropertyBuilder.fromJson(json);
     } else {
@@ -1728,14 +1733,17 @@ class ManufacturedItemDefinitionPropertyBuilder extends BackboneElementBuilder {
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       type: type ?? this.type,
-      valueX: valueX ??
-          valueCodeableConcept ??
-          valueQuantity ??
-          valueDate ??
-          valueBoolean ??
-          valueMarkdown ??
-          valueAttachment ??
-          valueReference ??
+      valueX: singleChoice<ValueXManufacturedItemDefinitionPropertyBuilder>(
+              'ManufacturedItemDefinitionPropertyBuilder.value[x]', [
+            valueX,
+            valueCodeableConcept,
+            valueQuantity,
+            valueDate,
+            valueBoolean,
+            valueMarkdown,
+            valueAttachment,
+            valueReference
+          ]) ??
           this.valueX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
@@ -1949,7 +1957,7 @@ class ManufacturedItemDefinitionComponentBuilder
   factory ManufacturedItemDefinitionComponentBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ManufacturedItemDefinitionComponentBuilder.fromJson(json);
     } else {
@@ -2607,7 +2615,7 @@ class ManufacturedItemDefinitionConstituentBuilder
   factory ManufacturedItemDefinitionConstituentBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ManufacturedItemDefinitionConstituentBuilder.fromJson(json);
     } else {

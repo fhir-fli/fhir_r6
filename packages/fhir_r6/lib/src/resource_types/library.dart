@@ -13,7 +13,7 @@ class Library extends MetadataResource {
   /// Primary constructor for
   /// [Library]
 
-  const Library({
+  Library({
     super.id,
     super.meta,
     super.implicitRules,
@@ -59,10 +59,14 @@ class Library extends MetadataResource {
     this.parameter,
     this.dataRequirement,
     this.content,
-  })  : versionAlgorithmX = versionAlgorithmX ??
-            versionAlgorithmString ??
-            versionAlgorithmCoding,
-        subjectX = subjectX ?? subjectCodeableConcept ?? subjectReference,
+  })  : versionAlgorithmX = singleChoice<VersionAlgorithmXLibrary>(
+            'Library.versionAlgorithm[x]', [
+          versionAlgorithmX,
+          versionAlgorithmString,
+          versionAlgorithmCoding
+        ]),
+        subjectX = singleChoice<SubjectXLibrary>('Library.subject[x]',
+            [subjectX, subjectCodeableConcept, subjectReference]),
         super(
           resourceType: R6ResourceType.Library,
         );
@@ -346,7 +350,7 @@ class Library extends MetadataResource {
   factory Library.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Library.fromJson(json);
     } else {

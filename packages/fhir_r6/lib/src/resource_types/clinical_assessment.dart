@@ -17,7 +17,7 @@ class ClinicalAssessment extends DomainResource {
   /// Primary constructor for
   /// [ClinicalAssessment]
 
-  const ClinicalAssessment({
+  ClinicalAssessment({
     super.id,
     super.meta,
     super.implicitRules,
@@ -47,7 +47,9 @@ class ClinicalAssessment extends DomainResource {
     this.prognosisReference,
     this.supportingInfo,
     this.note,
-  })  : effectiveX = effectiveX ?? effectiveDateTime ?? effectivePeriod,
+  })  : effectiveX = singleChoice<EffectiveXClinicalAssessment>(
+            'ClinicalAssessment.effective[x]',
+            [effectiveX, effectiveDateTime, effectivePeriod]),
         super(
           resourceType: R6ResourceType.ClinicalAssessment,
         );
@@ -248,7 +250,7 @@ class ClinicalAssessment extends DomainResource {
   factory ClinicalAssessment.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ClinicalAssessment.fromJson(json);
     } else {
@@ -984,7 +986,7 @@ class ClinicalAssessmentFinding extends BackboneElement {
   factory ClinicalAssessmentFinding.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ClinicalAssessmentFinding.fromJson(json);
     } else {

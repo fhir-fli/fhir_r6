@@ -13,7 +13,7 @@ class GraphDefinition extends CanonicalResource {
   /// Primary constructor for
   /// [GraphDefinition]
 
-  const GraphDefinition({
+  GraphDefinition({
     super.id,
     super.meta,
     super.implicitRules,
@@ -44,9 +44,12 @@ class GraphDefinition extends CanonicalResource {
     this.start,
     this.node,
     this.link,
-  })  : versionAlgorithmX = versionAlgorithmX ??
-            versionAlgorithmString ??
-            versionAlgorithmCoding,
+  })  : versionAlgorithmX = singleChoice<VersionAlgorithmXGraphDefinition>(
+            'GraphDefinition.versionAlgorithm[x]', [
+          versionAlgorithmX,
+          versionAlgorithmString,
+          versionAlgorithmCoding
+        ]),
         super(
           resourceType: R6ResourceType.GraphDefinition,
         );
@@ -250,7 +253,7 @@ class GraphDefinition extends CanonicalResource {
   factory GraphDefinition.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return GraphDefinition.fromJson(json);
     } else {
@@ -976,7 +979,7 @@ class GraphDefinitionNode extends BackboneElement {
   factory GraphDefinitionNode.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return GraphDefinitionNode.fromJson(json);
     } else {
@@ -1358,7 +1361,7 @@ class GraphDefinitionLink extends BackboneElement {
   factory GraphDefinitionLink.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return GraphDefinitionLink.fromJson(json);
     } else {
@@ -1810,7 +1813,7 @@ class GraphDefinitionCompartment extends BackboneElement {
   factory GraphDefinitionCompartment.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return GraphDefinitionCompartment.fromJson(json);
     } else {

@@ -1,5 +1,9 @@
 # fhir_r6_path
 
+## [0.15.0]
+
+- Requires fhir_r6 0.15.0. No code change.
+
 ## [0.14.2]
 
 - README: install with `dart pub add`, which picks the current version. The README pinned ^0.6.x.

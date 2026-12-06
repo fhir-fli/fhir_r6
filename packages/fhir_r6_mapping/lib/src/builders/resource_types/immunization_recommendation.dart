@@ -5,6 +5,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         ImmunizationRecommendationDateCriterion,
         ImmunizationRecommendationRecommendation,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -183,7 +185,7 @@ class ImmunizationRecommendationBuilder extends DomainResourceBuilder {
   factory ImmunizationRecommendationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImmunizationRecommendationBuilder.fromJson(json);
     } else {
@@ -1038,7 +1040,7 @@ class ImmunizationRecommendationRecommendationBuilder
   factory ImmunizationRecommendationRecommendationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImmunizationRecommendationRecommendationBuilder.fromJson(json);
     } else {
@@ -1913,7 +1915,7 @@ class ImmunizationRecommendationDateCriterionBuilder
   factory ImmunizationRecommendationDateCriterionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImmunizationRecommendationDateCriterionBuilder.fromJson(json);
     } else {

@@ -332,7 +332,7 @@ class Task extends DomainResource {
   factory Task.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Task.fromJson(json);
     } else {
@@ -1327,7 +1327,7 @@ class TaskPerformer extends BackboneElement {
   factory TaskPerformer.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TaskPerformer.fromJson(json);
     } else {
@@ -1639,7 +1639,7 @@ class TaskRestriction extends BackboneElement {
   factory TaskRestriction.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TaskRestriction.fromJson(json);
     } else {
@@ -2018,7 +2018,7 @@ class TaskInput extends BackboneElement {
   factory TaskInput.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TaskInput.fromJson(json);
     } else {
@@ -2757,7 +2757,7 @@ class TaskOutput extends BackboneElement {
   factory TaskOutput.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TaskOutput.fromJson(json);
     } else {

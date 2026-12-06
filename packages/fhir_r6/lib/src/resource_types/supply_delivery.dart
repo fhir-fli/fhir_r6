@@ -10,7 +10,7 @@ class SupplyDelivery extends DomainResource {
   /// Primary constructor for
   /// [SupplyDelivery]
 
-  const SupplyDelivery({
+  SupplyDelivery({
     super.id,
     super.meta,
     super.implicitRules,
@@ -34,10 +34,13 @@ class SupplyDelivery extends DomainResource {
     this.supplier,
     this.destination,
     this.receiver,
-  })  : occurrenceX = occurrenceX ??
-            occurrenceDateTime ??
-            occurrencePeriod ??
-            occurrenceTiming,
+  })  : occurrenceX = singleChoice<OccurrenceXSupplyDelivery>(
+            'SupplyDelivery.occurrence[x]', [
+          occurrenceX,
+          occurrenceDateTime,
+          occurrencePeriod,
+          occurrenceTiming
+        ]),
         super(
           resourceType: R6ResourceType.SupplyDelivery,
         );
@@ -199,7 +202,7 @@ class SupplyDelivery extends DomainResource {
   factory SupplyDelivery.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SupplyDelivery.fromJson(json);
     } else {
@@ -725,7 +728,7 @@ class SupplyDeliverySuppliedItem extends BackboneElement {
   /// Primary constructor for
   /// [SupplyDeliverySuppliedItem]
 
-  const SupplyDeliverySuppliedItem({
+  SupplyDeliverySuppliedItem({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -735,7 +738,9 @@ class SupplyDeliverySuppliedItem extends BackboneElement {
     CodeableConcept? itemCodeableConcept,
     Reference? itemReference,
     super.disallowExtensions,
-  })  : itemX = itemX ?? itemCodeableConcept ?? itemReference,
+  })  : itemX = singleChoice<ItemXSupplyDeliverySuppliedItem>(
+            'SupplyDeliverySuppliedItem.item[x]',
+            [itemX, itemCodeableConcept, itemReference]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -812,7 +817,7 @@ class SupplyDeliverySuppliedItem extends BackboneElement {
   factory SupplyDeliverySuppliedItem.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SupplyDeliverySuppliedItem.fromJson(json);
     } else {

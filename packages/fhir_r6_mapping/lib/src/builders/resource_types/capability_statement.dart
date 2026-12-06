@@ -16,6 +16,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         CapabilityStatementSoftware,
         CapabilityStatementSupportedMessage,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -72,9 +74,13 @@ class CapabilityStatementBuilder extends CanonicalResourceBuilder {
     this.rest,
     this.messaging,
     this.document,
-  })  : versionAlgorithmX = versionAlgorithmX ??
-            versionAlgorithmString ??
-            versionAlgorithmCoding,
+  })  : versionAlgorithmX =
+            singleChoice<VersionAlgorithmXCapabilityStatementBuilder>(
+                'CapabilityStatementBuilder.versionAlgorithm[x]', [
+          versionAlgorithmX,
+          versionAlgorithmString,
+          versionAlgorithmCoding
+        ]),
         super(
           objectPath: 'CapabilityStatement',
           resourceType: R6ResourceType.CapabilityStatement,
@@ -407,7 +413,7 @@ class CapabilityStatementBuilder extends CanonicalResourceBuilder {
   factory CapabilityStatementBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CapabilityStatementBuilder.fromJson(json);
     } else {
@@ -2201,10 +2207,14 @@ class CapabilityStatementBuilder extends CanonicalResourceBuilder {
       url: url ?? this.url,
       identifier: identifier ?? this.identifier,
       version: version ?? this.version,
-      versionAlgorithmX: versionAlgorithmX ??
-          versionAlgorithmString ??
-          versionAlgorithmCoding ??
-          this.versionAlgorithmX,
+      versionAlgorithmX:
+          singleChoice<VersionAlgorithmXCapabilityStatementBuilder>(
+                  'CapabilityStatementBuilder.versionAlgorithm[x]', [
+                versionAlgorithmX,
+                versionAlgorithmString,
+                versionAlgorithmCoding
+              ]) ??
+              this.versionAlgorithmX,
       name: name ?? this.name,
       title: title ?? this.title,
       status: status ?? this.status,
@@ -2606,7 +2616,7 @@ class CapabilityStatementSoftwareBuilder extends BackboneElementBuilder {
   factory CapabilityStatementSoftwareBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CapabilityStatementSoftwareBuilder.fromJson(json);
     } else {
@@ -3130,7 +3140,7 @@ class CapabilityStatementImplementationBuilder extends BackboneElementBuilder {
   factory CapabilityStatementImplementationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CapabilityStatementImplementationBuilder.fromJson(json);
     } else {
@@ -3695,7 +3705,7 @@ class CapabilityStatementRestBuilder extends BackboneElementBuilder {
   factory CapabilityStatementRestBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CapabilityStatementRestBuilder.fromJson(json);
     } else {
@@ -4459,7 +4469,7 @@ class CapabilityStatementSecurityBuilder extends BackboneElementBuilder {
   factory CapabilityStatementSecurityBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CapabilityStatementSecurityBuilder.fromJson(json);
     } else {
@@ -5105,7 +5115,7 @@ class CapabilityStatementResourceBuilder extends BackboneElementBuilder {
   factory CapabilityStatementResourceBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CapabilityStatementResourceBuilder.fromJson(json);
     } else {
@@ -6493,7 +6503,7 @@ class CapabilityStatementInteractionBuilder extends BackboneElementBuilder {
   factory CapabilityStatementInteractionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CapabilityStatementInteractionBuilder.fromJson(json);
     } else {
@@ -6985,7 +6995,7 @@ class CapabilityStatementSearchParamBuilder extends BackboneElementBuilder {
   factory CapabilityStatementSearchParamBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CapabilityStatementSearchParamBuilder.fromJson(json);
     } else {
@@ -7572,7 +7582,7 @@ class CapabilityStatementOperationBuilder extends BackboneElementBuilder {
   factory CapabilityStatementOperationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CapabilityStatementOperationBuilder.fromJson(json);
     } else {
@@ -8103,7 +8113,7 @@ class CapabilityStatementInteraction1Builder extends BackboneElementBuilder {
   factory CapabilityStatementInteraction1Builder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CapabilityStatementInteraction1Builder.fromJson(json);
     } else {
@@ -8598,7 +8608,7 @@ class CapabilityStatementMessagingBuilder extends BackboneElementBuilder {
   factory CapabilityStatementMessagingBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CapabilityStatementMessagingBuilder.fromJson(json);
     } else {
@@ -9164,7 +9174,7 @@ class CapabilityStatementEndpointBuilder extends BackboneElementBuilder {
   factory CapabilityStatementEndpointBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CapabilityStatementEndpointBuilder.fromJson(json);
     } else {
@@ -9627,7 +9637,7 @@ class CapabilityStatementSupportedMessageBuilder
   factory CapabilityStatementSupportedMessageBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CapabilityStatementSupportedMessageBuilder.fromJson(json);
     } else {
@@ -10111,7 +10121,7 @@ class CapabilityStatementDocumentBuilder extends BackboneElementBuilder {
   factory CapabilityStatementDocumentBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CapabilityStatementDocumentBuilder.fromJson(json);
     } else {

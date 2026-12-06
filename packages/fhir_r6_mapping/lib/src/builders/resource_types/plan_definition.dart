@@ -14,6 +14,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         PlanDefinitionRelatedAction,
         PlanDefinitionTarget,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -80,14 +82,23 @@ class PlanDefinitionBuilder extends MetadataResourceBuilder {
     AsNeededXPlanDefinitionBuilder? asNeededX,
     FhirBooleanBuilder? asNeededBoolean,
     CodeableConceptBuilder? asNeededCodeableConcept,
-  })  : versionAlgorithmX = versionAlgorithmX ??
-            versionAlgorithmString ??
-            versionAlgorithmCoding,
-        subjectX = subjectX ??
-            subjectCodeableConcept ??
-            subjectReference ??
-            subjectCanonical,
-        asNeededX = asNeededX ?? asNeededBoolean ?? asNeededCodeableConcept,
+  })  : versionAlgorithmX =
+            singleChoice<VersionAlgorithmXPlanDefinitionBuilder>(
+                'PlanDefinitionBuilder.versionAlgorithm[x]', [
+          versionAlgorithmX,
+          versionAlgorithmString,
+          versionAlgorithmCoding
+        ]),
+        subjectX = singleChoice<SubjectXPlanDefinitionBuilder>(
+            'PlanDefinitionBuilder.subject[x]', [
+          subjectX,
+          subjectCodeableConcept,
+          subjectReference,
+          subjectCanonical
+        ]),
+        asNeededX = singleChoice<AsNeededXPlanDefinitionBuilder>(
+            'PlanDefinitionBuilder.asNeeded[x]',
+            [asNeededX, asNeededBoolean, asNeededCodeableConcept]),
         super(
           objectPath: 'PlanDefinition',
           resourceType: R6ResourceType.PlanDefinition,
@@ -468,7 +479,7 @@ class PlanDefinitionBuilder extends MetadataResourceBuilder {
   factory PlanDefinitionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PlanDefinitionBuilder.fromJson(json);
     } else {
@@ -2290,9 +2301,12 @@ class PlanDefinitionBuilder extends MetadataResourceBuilder {
       url: url ?? this.url,
       identifier: identifier ?? this.identifier,
       version: version ?? this.version,
-      versionAlgorithmX: versionAlgorithmX ??
-          versionAlgorithmString ??
-          versionAlgorithmCoding ??
+      versionAlgorithmX: singleChoice<VersionAlgorithmXPlanDefinitionBuilder>(
+              'PlanDefinitionBuilder.versionAlgorithm[x]', [
+            versionAlgorithmX,
+            versionAlgorithmString,
+            versionAlgorithmCoding
+          ]) ??
           this.versionAlgorithmX,
       name: name ?? this.name,
       title: title ?? this.title,
@@ -2300,10 +2314,13 @@ class PlanDefinitionBuilder extends MetadataResourceBuilder {
       type: type ?? this.type,
       status: status ?? this.status,
       experimental: experimental ?? this.experimental,
-      subjectX: subjectX ??
-          subjectCodeableConcept ??
-          subjectReference ??
-          subjectCanonical ??
+      subjectX: singleChoice<SubjectXPlanDefinitionBuilder>(
+              'PlanDefinitionBuilder.subject[x]', [
+            subjectX,
+            subjectCodeableConcept,
+            subjectReference,
+            subjectCanonical
+          ]) ??
           this.subjectX,
       date: date ?? this.date,
       publisher: publisher ?? this.publisher,
@@ -2328,9 +2345,9 @@ class PlanDefinitionBuilder extends MetadataResourceBuilder {
       goal: goal ?? this.goal,
       actor: actor ?? this.actor,
       action: action ?? this.action,
-      asNeededX: asNeededX ??
-          asNeededBoolean ??
-          asNeededCodeableConcept ??
+      asNeededX: singleChoice<AsNeededXPlanDefinitionBuilder>(
+              'PlanDefinitionBuilder.asNeeded[x]',
+              [asNeededX, asNeededBoolean, asNeededCodeableConcept]) ??
           this.asNeededX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
@@ -2771,7 +2788,7 @@ class PlanDefinitionGoalBuilder extends BackboneElementBuilder {
   factory PlanDefinitionGoalBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PlanDefinitionGoalBuilder.fromJson(json);
     } else {
@@ -3332,14 +3349,17 @@ class PlanDefinitionTargetBuilder extends BackboneElementBuilder {
     RatioBuilder? detailRatio,
     this.due,
     super.disallowExtensions,
-  })  : detailX = detailX ??
-            detailQuantity ??
-            detailRange ??
-            detailCodeableConcept ??
-            detailString ??
-            detailBoolean ??
-            detailInteger ??
-            detailRatio,
+  })  : detailX = singleChoice<DetailXPlanDefinitionTargetBuilder>(
+            'PlanDefinitionTargetBuilder.detail[x]', [
+          detailX,
+          detailQuantity,
+          detailRange,
+          detailCodeableConcept,
+          detailString,
+          detailBoolean,
+          detailInteger,
+          detailRatio
+        ]),
         super(
           objectPath: 'PlanDefinition.goal.target',
         );
@@ -3438,7 +3458,7 @@ class PlanDefinitionTargetBuilder extends BackboneElementBuilder {
   factory PlanDefinitionTargetBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PlanDefinitionTargetBuilder.fromJson(json);
     } else {
@@ -3968,14 +3988,17 @@ class PlanDefinitionTargetBuilder extends BackboneElementBuilder {
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       measure: measure ?? this.measure,
-      detailX: detailX ??
-          detailQuantity ??
-          detailRange ??
-          detailCodeableConcept ??
-          detailString ??
-          detailBoolean ??
-          detailInteger ??
-          detailRatio ??
+      detailX: singleChoice<DetailXPlanDefinitionTargetBuilder>(
+              'PlanDefinitionTargetBuilder.detail[x]', [
+            detailX,
+            detailQuantity,
+            detailRange,
+            detailCodeableConcept,
+            detailString,
+            detailBoolean,
+            detailInteger,
+            detailRatio
+          ]) ??
           this.detailX,
       due: due ?? this.due,
     )..objectPath = newObjectPath;
@@ -4156,7 +4179,7 @@ class PlanDefinitionActorBuilder extends BackboneElementBuilder {
   factory PlanDefinitionActorBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PlanDefinitionActorBuilder.fromJson(json);
     } else {
@@ -4678,7 +4701,7 @@ class PlanDefinitionOptionBuilder extends BackboneElementBuilder {
   factory PlanDefinitionOptionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PlanDefinitionOptionBuilder.fromJson(json);
     } else {
@@ -5169,16 +5192,19 @@ class PlanDefinitionActionBuilder extends BackboneElementBuilder {
     this.dynamicValue,
     this.action,
     super.disallowExtensions,
-  })  : subjectX = subjectX ??
-            subjectCodeableConcept ??
-            subjectReference ??
-            subjectCanonical,
-        timingX = timingX ??
-            timingAge ??
-            timingDuration ??
-            timingRange ??
-            timingTiming,
-        definitionX = definitionX ?? definitionCanonical ?? definitionUri,
+  })  : subjectX = singleChoice<SubjectXPlanDefinitionActionBuilder>(
+            'PlanDefinitionActionBuilder.subject[x]', [
+          subjectX,
+          subjectCodeableConcept,
+          subjectReference,
+          subjectCanonical
+        ]),
+        timingX = singleChoice<TimingXPlanDefinitionActionBuilder>(
+            'PlanDefinitionActionBuilder.timing[x]',
+            [timingX, timingAge, timingDuration, timingRange, timingTiming]),
+        definitionX = singleChoice<DefinitionXPlanDefinitionActionBuilder>(
+            'PlanDefinitionActionBuilder.definition[x]',
+            [definitionX, definitionCanonical, definitionUri]),
         super(
           objectPath: 'PlanDefinition.action',
         );
@@ -5482,7 +5508,7 @@ class PlanDefinitionActionBuilder extends BackboneElementBuilder {
   factory PlanDefinitionActionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PlanDefinitionActionBuilder.fromJson(json);
     } else {
@@ -7094,21 +7120,27 @@ class PlanDefinitionActionBuilder extends BackboneElementBuilder {
       reason: reason ?? this.reason,
       documentation: documentation ?? this.documentation,
       goalId: goalId ?? this.goalId,
-      subjectX: subjectX ??
-          subjectCodeableConcept ??
-          subjectReference ??
-          subjectCanonical ??
+      subjectX: singleChoice<SubjectXPlanDefinitionActionBuilder>(
+              'PlanDefinitionActionBuilder.subject[x]', [
+            subjectX,
+            subjectCodeableConcept,
+            subjectReference,
+            subjectCanonical
+          ]) ??
           this.subjectX,
       trigger: trigger ?? this.trigger,
       condition: condition ?? this.condition,
       input: input ?? this.input,
       output: output ?? this.output,
       relatedAction: relatedAction ?? this.relatedAction,
-      timingX: timingX ??
-          timingAge ??
-          timingDuration ??
-          timingRange ??
-          timingTiming ??
+      timingX: singleChoice<TimingXPlanDefinitionActionBuilder>(
+              'PlanDefinitionActionBuilder.timing[x]', [
+            timingX,
+            timingAge,
+            timingDuration,
+            timingRange,
+            timingTiming
+          ]) ??
           this.timingX,
       location: location ?? this.location,
       participant: participant ?? this.participant,
@@ -7118,9 +7150,9 @@ class PlanDefinitionActionBuilder extends BackboneElementBuilder {
       requiredBehavior: requiredBehavior ?? this.requiredBehavior,
       precheckBehavior: precheckBehavior ?? this.precheckBehavior,
       cardinalityBehavior: cardinalityBehavior ?? this.cardinalityBehavior,
-      definitionX: definitionX ??
-          definitionCanonical ??
-          definitionUri ??
+      definitionX: singleChoice<DefinitionXPlanDefinitionActionBuilder>(
+              'PlanDefinitionActionBuilder.definition[x]',
+              [definitionX, definitionCanonical, definitionUri]) ??
           this.definitionX,
       transform: transform ?? this.transform,
       dynamicValue: dynamicValue ?? this.dynamicValue,
@@ -7449,7 +7481,7 @@ class PlanDefinitionConditionBuilder extends BackboneElementBuilder {
   factory PlanDefinitionConditionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PlanDefinitionConditionBuilder.fromJson(json);
     } else {
@@ -7914,7 +7946,7 @@ class PlanDefinitionInputBuilder extends BackboneElementBuilder {
   factory PlanDefinitionInputBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PlanDefinitionInputBuilder.fromJson(json);
     } else {
@@ -8424,7 +8456,7 @@ class PlanDefinitionOutputBuilder extends BackboneElementBuilder {
   factory PlanDefinitionOutputBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PlanDefinitionOutputBuilder.fromJson(json);
     } else {
@@ -8847,7 +8879,9 @@ class PlanDefinitionRelatedActionBuilder extends BackboneElementBuilder {
     FhirDurationBuilder? offsetDuration,
     RangeBuilder? offsetRange,
     super.disallowExtensions,
-  })  : offsetX = offsetX ?? offsetDuration ?? offsetRange,
+  })  : offsetX = singleChoice<OffsetXPlanDefinitionRelatedActionBuilder>(
+            'PlanDefinitionRelatedActionBuilder.offset[x]',
+            [offsetX, offsetDuration, offsetRange]),
         super(
           objectPath: 'PlanDefinition.action.relatedAction',
         );
@@ -8952,7 +8986,7 @@ class PlanDefinitionRelatedActionBuilder extends BackboneElementBuilder {
   factory PlanDefinitionRelatedActionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PlanDefinitionRelatedActionBuilder.fromJson(json);
     } else {
@@ -9401,7 +9435,10 @@ class PlanDefinitionRelatedActionBuilder extends BackboneElementBuilder {
       targetId: targetId ?? this.targetId,
       relationship: relationship ?? this.relationship,
       endRelationship: endRelationship ?? this.endRelationship,
-      offsetX: offsetX ?? offsetDuration ?? offsetRange ?? this.offsetX,
+      offsetX: singleChoice<OffsetXPlanDefinitionRelatedActionBuilder>(
+              'PlanDefinitionRelatedActionBuilder.offset[x]',
+              [offsetX, offsetDuration, offsetRange]) ??
+          this.offsetX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
     if (userData != null) {
@@ -9601,7 +9638,7 @@ class PlanDefinitionParticipantBuilder extends BackboneElementBuilder {
   factory PlanDefinitionParticipantBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PlanDefinitionParticipantBuilder.fromJson(json);
     } else {
@@ -10223,7 +10260,7 @@ class PlanDefinitionDynamicValueBuilder extends BackboneElementBuilder {
   factory PlanDefinitionDynamicValueBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PlanDefinitionDynamicValueBuilder.fromJson(json);
     } else {

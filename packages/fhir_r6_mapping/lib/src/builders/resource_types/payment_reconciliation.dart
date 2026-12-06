@@ -5,6 +5,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         PaymentReconciliationAllocation,
         PaymentReconciliationProcessNote,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -355,7 +357,7 @@ class PaymentReconciliationBuilder extends DomainResourceBuilder {
   factory PaymentReconciliationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PaymentReconciliationBuilder.fromJson(json);
     } else {
@@ -1976,10 +1978,14 @@ class PaymentReconciliationAllocationBuilder extends BackboneElementBuilder {
     this.payee,
     this.amount,
     super.disallowExtensions,
-  })  : targetItemX = targetItemX ??
-            targetItemString ??
-            targetItemIdentifier ??
-            targetItemPositiveInt,
+  })  : targetItemX =
+            singleChoice<TargetItemXPaymentReconciliationAllocationBuilder>(
+                'PaymentReconciliationAllocationBuilder.targetItem[x]', [
+          targetItemX,
+          targetItemString,
+          targetItemIdentifier,
+          targetItemPositiveInt
+        ]),
         super(
           objectPath: 'PaymentReconciliation.allocation',
         );
@@ -2136,7 +2142,7 @@ class PaymentReconciliationAllocationBuilder extends BackboneElementBuilder {
   factory PaymentReconciliationAllocationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PaymentReconciliationAllocationBuilder.fromJson(json);
     } else {
@@ -2827,11 +2833,15 @@ class PaymentReconciliationAllocationBuilder extends BackboneElementBuilder {
       identifier: identifier ?? this.identifier,
       predecessor: predecessor ?? this.predecessor,
       target: target ?? this.target,
-      targetItemX: targetItemX ??
-          targetItemString ??
-          targetItemIdentifier ??
-          targetItemPositiveInt ??
-          this.targetItemX,
+      targetItemX:
+          singleChoice<TargetItemXPaymentReconciliationAllocationBuilder>(
+                  'PaymentReconciliationAllocationBuilder.targetItem[x]', [
+                targetItemX,
+                targetItemString,
+                targetItemIdentifier,
+                targetItemPositiveInt
+              ]) ??
+              this.targetItemX,
       encounter: encounter ?? this.encounter,
       account: account ?? this.account,
       type: type ?? this.type,
@@ -3067,7 +3077,7 @@ class PaymentReconciliationProcessNoteBuilder extends BackboneElementBuilder {
   factory PaymentReconciliationProcessNoteBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PaymentReconciliationProcessNoteBuilder.fromJson(json);
     } else {

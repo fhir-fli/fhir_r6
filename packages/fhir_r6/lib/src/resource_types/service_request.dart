@@ -12,7 +12,7 @@ class ServiceRequest extends DomainResource {
   /// Primary constructor for
   /// [ServiceRequest]
 
-  const ServiceRequest({
+  ServiceRequest({
     super.id,
     super.meta,
     super.implicitRules,
@@ -61,12 +61,16 @@ class ServiceRequest extends DomainResource {
     this.note,
     this.patientInstruction,
     this.relevantHistory,
-  })  : quantityX =
-            quantityX ?? quantityQuantity ?? quantityRatio ?? quantityRange,
-        occurrenceX = occurrenceX ??
-            occurrenceDateTime ??
-            occurrencePeriod ??
-            occurrenceTiming,
+  })  : quantityX = singleChoice<QuantityXServiceRequest>(
+            'ServiceRequest.quantity[x]',
+            [quantityX, quantityQuantity, quantityRatio, quantityRange]),
+        occurrenceX = singleChoice<OccurrenceXServiceRequest>(
+            'ServiceRequest.occurrence[x]', [
+          occurrenceX,
+          occurrenceDateTime,
+          occurrencePeriod,
+          occurrenceTiming
+        ]),
         super(
           resourceType: R6ResourceType.ServiceRequest,
         );
@@ -365,7 +369,7 @@ class ServiceRequest extends DomainResource {
   factory ServiceRequest.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ServiceRequest.fromJson(json);
     } else {
@@ -1457,7 +1461,7 @@ class ServiceRequestOrderDetail extends BackboneElement {
   factory ServiceRequestOrderDetail.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ServiceRequestOrderDetail.fromJson(json);
     } else {
@@ -1765,7 +1769,7 @@ class ServiceRequestParameter extends BackboneElement {
   factory ServiceRequestParameter.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ServiceRequestParameter.fromJson(json);
     } else {
@@ -2043,7 +2047,7 @@ class ServiceRequestPatientInstruction extends BackboneElement {
   /// Primary constructor for
   /// [ServiceRequestPatientInstruction]
 
-  const ServiceRequestPatientInstruction({
+  ServiceRequestPatientInstruction({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -2052,7 +2056,9 @@ class ServiceRequestPatientInstruction extends BackboneElement {
     Reference? instructionReference,
     super.disallowExtensions,
   })  : instructionX =
-            instructionX ?? instructionMarkdown ?? instructionReference,
+            singleChoice<InstructionXServiceRequestPatientInstruction>(
+                'ServiceRequestPatientInstruction.instruction[x]',
+                [instructionX, instructionMarkdown, instructionReference]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -2120,7 +2126,7 @@ class ServiceRequestPatientInstruction extends BackboneElement {
   factory ServiceRequestPatientInstruction.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ServiceRequestPatientInstruction.fromJson(json);
     } else {

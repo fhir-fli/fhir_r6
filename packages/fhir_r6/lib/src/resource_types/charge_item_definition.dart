@@ -14,7 +14,7 @@ class ChargeItemDefinition extends MetadataResource {
   /// Primary constructor for
   /// [ChargeItemDefinition]
 
-  const ChargeItemDefinition({
+  ChargeItemDefinition({
     super.id,
     super.meta,
     super.implicitRules,
@@ -52,9 +52,12 @@ class ChargeItemDefinition extends MetadataResource {
     this.instance,
     this.applicability,
     this.propertyGroup,
-  })  : versionAlgorithmX = versionAlgorithmX ??
-            versionAlgorithmString ??
-            versionAlgorithmCoding,
+  })  : versionAlgorithmX = singleChoice<VersionAlgorithmXChargeItemDefinition>(
+            'ChargeItemDefinition.versionAlgorithm[x]', [
+          versionAlgorithmX,
+          versionAlgorithmString,
+          versionAlgorithmCoding
+        ]),
         super(
           resourceType: R6ResourceType.ChargeItemDefinition,
         );
@@ -297,7 +300,7 @@ class ChargeItemDefinition extends MetadataResource {
   factory ChargeItemDefinition.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ChargeItemDefinition.fromJson(json);
     } else {
@@ -1152,7 +1155,7 @@ class ChargeItemDefinitionApplicability extends BackboneElement {
   factory ChargeItemDefinitionApplicability.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ChargeItemDefinitionApplicability.fromJson(json);
     } else {
@@ -1486,7 +1489,7 @@ class ChargeItemDefinitionPropertyGroup extends BackboneElement {
   factory ChargeItemDefinitionPropertyGroup.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ChargeItemDefinitionPropertyGroup.fromJson(json);
     } else {

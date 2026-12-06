@@ -187,7 +187,7 @@ class AdministrableProductDefinition extends DomainResource {
   factory AdministrableProductDefinition.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AdministrableProductDefinition.fromJson(json);
     } else {
@@ -697,7 +697,7 @@ class AdministrableProductDefinitionProperty extends BackboneElement {
   /// Primary constructor for
   /// [AdministrableProductDefinitionProperty]
 
-  const AdministrableProductDefinitionProperty({
+  AdministrableProductDefinitionProperty({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -712,14 +712,17 @@ class AdministrableProductDefinitionProperty extends BackboneElement {
     Reference? valueReference,
     this.status,
     super.disallowExtensions,
-  })  : valueX = valueX ??
-            valueCodeableConcept ??
-            valueQuantity ??
-            valueDate ??
-            valueBoolean ??
-            valueMarkdown ??
-            valueAttachment ??
-            valueReference,
+  })  : valueX = singleChoice<ValueXAdministrableProductDefinitionProperty>(
+            'AdministrableProductDefinitionProperty.value[x]', [
+          valueX,
+          valueCodeableConcept,
+          valueQuantity,
+          valueDate,
+          valueBoolean,
+          valueMarkdown,
+          valueAttachment,
+          valueReference
+        ]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -802,7 +805,7 @@ class AdministrableProductDefinitionProperty extends BackboneElement {
   factory AdministrableProductDefinitionProperty.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AdministrableProductDefinitionProperty.fromJson(json);
     } else {
@@ -1217,7 +1220,7 @@ class AdministrableProductDefinitionRouteOfAdministration
   factory AdministrableProductDefinitionRouteOfAdministration.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AdministrableProductDefinitionRouteOfAdministration.fromJson(json);
     } else {
@@ -1622,7 +1625,7 @@ class AdministrableProductDefinitionTargetSpecies extends BackboneElement {
   factory AdministrableProductDefinitionTargetSpecies.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AdministrableProductDefinitionTargetSpecies.fromJson(json);
     } else {
@@ -1933,7 +1936,7 @@ class AdministrableProductDefinitionWithdrawalPeriod extends BackboneElement {
   factory AdministrableProductDefinitionWithdrawalPeriod.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AdministrableProductDefinitionWithdrawalPeriod.fromJson(json);
     } else {

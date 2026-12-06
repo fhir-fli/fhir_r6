@@ -24,6 +24,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         MolecularDefinitionSequenceLocation,
         MolecularDefinitionStartCytoband,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -233,7 +235,7 @@ class MolecularDefinitionBuilder extends DomainResourceBuilder {
   factory MolecularDefinitionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MolecularDefinitionBuilder.fromJson(json);
     } else {
@@ -1132,7 +1134,7 @@ class MolecularDefinitionLocationBuilder extends BackboneElementBuilder {
   factory MolecularDefinitionLocationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MolecularDefinitionLocationBuilder.fromJson(json);
     } else {
@@ -1587,7 +1589,7 @@ class MolecularDefinitionSequenceLocationBuilder
   factory MolecularDefinitionSequenceLocationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MolecularDefinitionSequenceLocationBuilder.fromJson(json);
     } else {
@@ -1992,8 +1994,14 @@ class MolecularDefinitionCoordinateIntervalBuilder
     QuantityBuilder? endQuantity,
     RangeBuilder? endRange,
     super.disallowExtensions,
-  })  : startX = startX ?? startQuantity ?? startRange,
-        endX = endX ?? endQuantity ?? endRange,
+  })  : startX = singleChoice<
+                StartXMolecularDefinitionLocationSequenceLocationCoordinateIntervalBuilder>(
+            'MolecularDefinitionCoordinateIntervalBuilder.start[x]',
+            [startX, startQuantity, startRange]),
+        endX = singleChoice<
+                EndXMolecularDefinitionLocationSequenceLocationCoordinateIntervalBuilder>(
+            'MolecularDefinitionCoordinateIntervalBuilder.end[x]',
+            [endX, endQuantity, endRange]),
         super(
           objectPath:
               'MolecularDefinition.location.sequenceLocation.coordinateInterval',
@@ -2095,7 +2103,7 @@ class MolecularDefinitionCoordinateIntervalBuilder
   factory MolecularDefinitionCoordinateIntervalBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MolecularDefinitionCoordinateIntervalBuilder.fromJson(json);
     } else {
@@ -2553,8 +2561,16 @@ class MolecularDefinitionCoordinateIntervalBuilder
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       coordinateSystem: coordinateSystem ?? this.coordinateSystem,
-      startX: startX ?? startQuantity ?? startRange ?? this.startX,
-      endX: endX ?? endQuantity ?? endRange ?? this.endX,
+      startX: singleChoice<
+                  StartXMolecularDefinitionLocationSequenceLocationCoordinateIntervalBuilder>(
+              'MolecularDefinitionCoordinateIntervalBuilder.start[x]',
+              [startX, startQuantity, startRange]) ??
+          this.startX,
+      endX: singleChoice<
+                  EndXMolecularDefinitionLocationSequenceLocationCoordinateIntervalBuilder>(
+              'MolecularDefinitionCoordinateIntervalBuilder.end[x]',
+              [endX, endQuantity, endRange]) ??
+          this.endX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
     if (userData != null) {
@@ -2731,7 +2747,7 @@ class MolecularDefinitionCoordinateSystemBuilder
   factory MolecularDefinitionCoordinateSystemBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MolecularDefinitionCoordinateSystemBuilder.fromJson(json);
     } else {
@@ -3223,7 +3239,7 @@ class MolecularDefinitionCytobandLocationBuilder
   factory MolecularDefinitionCytobandLocationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MolecularDefinitionCytobandLocationBuilder.fromJson(json);
     } else {
@@ -3586,7 +3602,10 @@ class MolecularDefinitionGenomeAssemblyBuilder extends BackboneElementBuilder {
     FhirMarkdownBuilder? descriptionMarkdown,
     FhirStringBuilder? descriptionString,
     super.disallowExtensions,
-  })  : descriptionX = descriptionX ?? descriptionMarkdown ?? descriptionString,
+  })  : descriptionX =
+            singleChoice<DescriptionXMolecularDefinitionGenomeAssemblyBuilder>(
+                'MolecularDefinitionGenomeAssemblyBuilder.description[x]',
+                [descriptionX, descriptionMarkdown, descriptionString]),
         super(
           objectPath:
               'MolecularDefinition.location.cytobandLocation.genomeAssembly',
@@ -3690,7 +3709,7 @@ class MolecularDefinitionGenomeAssemblyBuilder extends BackboneElementBuilder {
   factory MolecularDefinitionGenomeAssemblyBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MolecularDefinitionGenomeAssemblyBuilder.fromJson(json);
     } else {
@@ -4098,10 +4117,11 @@ class MolecularDefinitionGenomeAssemblyBuilder extends BackboneElementBuilder {
       organism: organism ?? this.organism,
       build_: build ?? build_,
       accession: accession ?? this.accession,
-      descriptionX: descriptionX ??
-          descriptionMarkdown ??
-          descriptionString ??
-          this.descriptionX,
+      descriptionX:
+          singleChoice<DescriptionXMolecularDefinitionGenomeAssemblyBuilder>(
+                  'MolecularDefinitionGenomeAssemblyBuilder.description[x]',
+                  [descriptionX, descriptionMarkdown, descriptionString]) ??
+              this.descriptionX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
     if (userData != null) {
@@ -4287,7 +4307,7 @@ class MolecularDefinitionCytobandIntervalBuilder
   factory MolecularDefinitionCytobandIntervalBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MolecularDefinitionCytobandIntervalBuilder.fromJson(json);
     } else {
@@ -4689,10 +4709,19 @@ class MolecularDefinitionStartCytobandBuilder extends BackboneElementBuilder {
     FhirCodeBuilder? subBandCode,
     FhirStringBuilder? subBandString,
     super.disallowExtensions,
-  })  : armX = armX ?? armCode ?? armString,
-        regionX = regionX ?? regionCode ?? regionString,
-        bandX = bandX ?? bandCode ?? bandString,
-        subBandX = subBandX ?? subBandCode ?? subBandString,
+  })  : armX = singleChoice<ArmXMolecularDefinitionStartCytobandBuilder>(
+            'MolecularDefinitionStartCytobandBuilder.arm[x]',
+            [armX, armCode, armString]),
+        regionX = singleChoice<RegionXMolecularDefinitionStartCytobandBuilder>(
+            'MolecularDefinitionStartCytobandBuilder.region[x]',
+            [regionX, regionCode, regionString]),
+        bandX = singleChoice<BandXMolecularDefinitionStartCytobandBuilder>(
+            'MolecularDefinitionStartCytobandBuilder.band[x]',
+            [bandX, bandCode, bandString]),
+        subBandX =
+            singleChoice<SubBandXMolecularDefinitionStartCytobandBuilder>(
+                'MolecularDefinitionStartCytobandBuilder.subBand[x]',
+                [subBandX, subBandCode, subBandString]),
         super(
           objectPath:
               'MolecularDefinition.location.cytobandLocation.cytobandInterval.startCytoband',
@@ -4805,7 +4834,7 @@ class MolecularDefinitionStartCytobandBuilder extends BackboneElementBuilder {
   factory MolecularDefinitionStartCytobandBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MolecularDefinitionStartCytobandBuilder.fromJson(json);
     } else {
@@ -5408,10 +5437,22 @@ class MolecularDefinitionStartCytobandBuilder extends BackboneElementBuilder {
       id: id ?? this.id,
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
-      armX: armX ?? armCode ?? armString ?? this.armX,
-      regionX: regionX ?? regionCode ?? regionString ?? this.regionX,
-      bandX: bandX ?? bandCode ?? bandString ?? this.bandX,
-      subBandX: subBandX ?? subBandCode ?? subBandString ?? this.subBandX,
+      armX: singleChoice<ArmXMolecularDefinitionStartCytobandBuilder>(
+              'MolecularDefinitionStartCytobandBuilder.arm[x]',
+              [armX, armCode, armString]) ??
+          this.armX,
+      regionX: singleChoice<RegionXMolecularDefinitionStartCytobandBuilder>(
+              'MolecularDefinitionStartCytobandBuilder.region[x]',
+              [regionX, regionCode, regionString]) ??
+          this.regionX,
+      bandX: singleChoice<BandXMolecularDefinitionStartCytobandBuilder>(
+              'MolecularDefinitionStartCytobandBuilder.band[x]',
+              [bandX, bandCode, bandString]) ??
+          this.bandX,
+      subBandX: singleChoice<SubBandXMolecularDefinitionStartCytobandBuilder>(
+              'MolecularDefinitionStartCytobandBuilder.subBand[x]',
+              [subBandX, subBandCode, subBandString]) ??
+          this.subBandX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
     if (userData != null) {
@@ -5507,10 +5548,18 @@ class MolecularDefinitionEndCytobandBuilder extends BackboneElementBuilder {
     FhirCodeBuilder? subBandCode,
     FhirStringBuilder? subBandString,
     super.disallowExtensions,
-  })  : armX = armX ?? armCode ?? armString,
-        regionX = regionX ?? regionCode ?? regionString,
-        bandX = bandX ?? bandCode ?? bandString,
-        subBandX = subBandX ?? subBandCode ?? subBandString,
+  })  : armX = singleChoice<ArmXMolecularDefinitionEndCytobandBuilder>(
+            'MolecularDefinitionEndCytobandBuilder.arm[x]',
+            [armX, armCode, armString]),
+        regionX = singleChoice<RegionXMolecularDefinitionEndCytobandBuilder>(
+            'MolecularDefinitionEndCytobandBuilder.region[x]',
+            [regionX, regionCode, regionString]),
+        bandX = singleChoice<BandXMolecularDefinitionEndCytobandBuilder>(
+            'MolecularDefinitionEndCytobandBuilder.band[x]',
+            [bandX, bandCode, bandString]),
+        subBandX = singleChoice<SubBandXMolecularDefinitionEndCytobandBuilder>(
+            'MolecularDefinitionEndCytobandBuilder.subBand[x]',
+            [subBandX, subBandCode, subBandString]),
         super(
           objectPath:
               'MolecularDefinition.location.cytobandLocation.cytobandInterval.endCytoband',
@@ -5623,7 +5672,7 @@ class MolecularDefinitionEndCytobandBuilder extends BackboneElementBuilder {
   factory MolecularDefinitionEndCytobandBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MolecularDefinitionEndCytobandBuilder.fromJson(json);
     } else {
@@ -6226,10 +6275,22 @@ class MolecularDefinitionEndCytobandBuilder extends BackboneElementBuilder {
       id: id ?? this.id,
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
-      armX: armX ?? armCode ?? armString ?? this.armX,
-      regionX: regionX ?? regionCode ?? regionString ?? this.regionX,
-      bandX: bandX ?? bandCode ?? bandString ?? this.bandX,
-      subBandX: subBandX ?? subBandCode ?? subBandString ?? this.subBandX,
+      armX: singleChoice<ArmXMolecularDefinitionEndCytobandBuilder>(
+              'MolecularDefinitionEndCytobandBuilder.arm[x]',
+              [armX, armCode, armString]) ??
+          this.armX,
+      regionX: singleChoice<RegionXMolecularDefinitionEndCytobandBuilder>(
+              'MolecularDefinitionEndCytobandBuilder.region[x]',
+              [regionX, regionCode, regionString]) ??
+          this.regionX,
+      bandX: singleChoice<BandXMolecularDefinitionEndCytobandBuilder>(
+              'MolecularDefinitionEndCytobandBuilder.band[x]',
+              [bandX, bandCode, bandString]) ??
+          this.bandX,
+      subBandX: singleChoice<SubBandXMolecularDefinitionEndCytobandBuilder>(
+              'MolecularDefinitionEndCytobandBuilder.subBand[x]',
+              [subBandX, subBandCode, subBandString]) ??
+          this.subBandX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
     if (userData != null) {
@@ -6451,7 +6512,7 @@ class MolecularDefinitionRepresentationBuilder extends BackboneElementBuilder {
   factory MolecularDefinitionRepresentationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MolecularDefinitionRepresentationBuilder.fromJson(json);
     } else {
@@ -7117,7 +7178,7 @@ class MolecularDefinitionLiteralBuilder extends BackboneElementBuilder {
   factory MolecularDefinitionLiteralBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MolecularDefinitionLiteralBuilder.fromJson(json);
     } else {
@@ -7592,7 +7653,7 @@ class MolecularDefinitionExtractedBuilder extends BackboneElementBuilder {
   factory MolecularDefinitionExtractedBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MolecularDefinitionExtractedBuilder.fromJson(json);
     } else {
@@ -8012,8 +8073,14 @@ class MolecularDefinitionCoordinateInterval1Builder
     QuantityBuilder? endQuantity,
     RangeBuilder? endRange,
     super.disallowExtensions,
-  })  : startX = startX ?? startQuantity ?? startRange,
-        endX = endX ?? endQuantity ?? endRange,
+  })  : startX = singleChoice<
+                StartXMolecularDefinitionRepresentationExtractedCoordinateIntervalBuilder>(
+            'MolecularDefinitionCoordinateInterval1Builder.start[x]',
+            [startX, startQuantity, startRange]),
+        endX = singleChoice<
+                EndXMolecularDefinitionRepresentationExtractedCoordinateIntervalBuilder>(
+            'MolecularDefinitionCoordinateInterval1Builder.end[x]',
+            [endX, endQuantity, endRange]),
         super(
           objectPath:
               'MolecularDefinition.representation.extracted.coordinateInterval',
@@ -8115,7 +8182,7 @@ class MolecularDefinitionCoordinateInterval1Builder
   factory MolecularDefinitionCoordinateInterval1Builder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MolecularDefinitionCoordinateInterval1Builder.fromJson(json);
     } else {
@@ -8574,8 +8641,16 @@ class MolecularDefinitionCoordinateInterval1Builder
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       coordinateSystem: coordinateSystem ?? this.coordinateSystem,
-      startX: startX ?? startQuantity ?? startRange ?? this.startX,
-      endX: endX ?? endQuantity ?? endRange ?? this.endX,
+      startX: singleChoice<
+                  StartXMolecularDefinitionRepresentationExtractedCoordinateIntervalBuilder>(
+              'MolecularDefinitionCoordinateInterval1Builder.start[x]',
+              [startX, startQuantity, startRange]) ??
+          this.startX,
+      endX: singleChoice<
+                  EndXMolecularDefinitionRepresentationExtractedCoordinateIntervalBuilder>(
+              'MolecularDefinitionCoordinateInterval1Builder.end[x]',
+              [endX, endQuantity, endRange]) ??
+          this.endX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
     if (userData != null) {
@@ -8752,7 +8827,7 @@ class MolecularDefinitionCoordinateSystem1Builder
   factory MolecularDefinitionCoordinateSystem1Builder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MolecularDefinitionCoordinateSystem1Builder.fromJson(json);
     } else {
@@ -9242,7 +9317,7 @@ class MolecularDefinitionRepeatedBuilder extends BackboneElementBuilder {
   factory MolecularDefinitionRepeatedBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MolecularDefinitionRepeatedBuilder.fromJson(json);
     } else {
@@ -9705,7 +9780,7 @@ class MolecularDefinitionConcatenatedBuilder extends BackboneElementBuilder {
   factory MolecularDefinitionConcatenatedBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MolecularDefinitionConcatenatedBuilder.fromJson(json);
     } else {
@@ -10131,7 +10206,7 @@ class MolecularDefinitionSequenceElementBuilder extends BackboneElementBuilder {
   factory MolecularDefinitionSequenceElementBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MolecularDefinitionSequenceElementBuilder.fromJson(json);
     } else {
@@ -10603,7 +10678,7 @@ class MolecularDefinitionRelativeBuilder extends BackboneElementBuilder {
   factory MolecularDefinitionRelativeBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MolecularDefinitionRelativeBuilder.fromJson(json);
     } else {
@@ -11073,7 +11148,7 @@ class MolecularDefinitionEditBuilder extends BackboneElementBuilder {
   factory MolecularDefinitionEditBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MolecularDefinitionEditBuilder.fromJson(json);
     } else {
@@ -11533,8 +11608,14 @@ class MolecularDefinitionCoordinateInterval2Builder
     QuantityBuilder? endQuantity,
     RangeBuilder? endRange,
     super.disallowExtensions,
-  })  : startX = startX ?? startQuantity ?? startRange,
-        endX = endX ?? endQuantity ?? endRange,
+  })  : startX = singleChoice<
+                StartXMolecularDefinitionRepresentationRelativeEditCoordinateIntervalBuilder>(
+            'MolecularDefinitionCoordinateInterval2Builder.start[x]',
+            [startX, startQuantity, startRange]),
+        endX = singleChoice<
+                EndXMolecularDefinitionRepresentationRelativeEditCoordinateIntervalBuilder>(
+            'MolecularDefinitionCoordinateInterval2Builder.end[x]',
+            [endX, endQuantity, endRange]),
         super(
           objectPath:
               'MolecularDefinition.representation.relative.edit.coordinateInterval',
@@ -11636,7 +11717,7 @@ class MolecularDefinitionCoordinateInterval2Builder
   factory MolecularDefinitionCoordinateInterval2Builder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MolecularDefinitionCoordinateInterval2Builder.fromJson(json);
     } else {
@@ -12096,8 +12177,16 @@ class MolecularDefinitionCoordinateInterval2Builder
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       coordinateSystem: coordinateSystem ?? this.coordinateSystem,
-      startX: startX ?? startQuantity ?? startRange ?? this.startX,
-      endX: endX ?? endQuantity ?? endRange ?? this.endX,
+      startX: singleChoice<
+                  StartXMolecularDefinitionRepresentationRelativeEditCoordinateIntervalBuilder>(
+              'MolecularDefinitionCoordinateInterval2Builder.start[x]',
+              [startX, startQuantity, startRange]) ??
+          this.startX,
+      endX: singleChoice<
+                  EndXMolecularDefinitionRepresentationRelativeEditCoordinateIntervalBuilder>(
+              'MolecularDefinitionCoordinateInterval2Builder.end[x]',
+              [endX, endQuantity, endRange]) ??
+          this.endX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
     if (userData != null) {
@@ -12274,7 +12363,7 @@ class MolecularDefinitionCoordinateSystem2Builder
   factory MolecularDefinitionCoordinateSystem2Builder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MolecularDefinitionCoordinateSystem2Builder.fromJson(json);
     } else {

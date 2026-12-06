@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'package:fhir_r6/fhir_r6.dart'
-    show RatioRange, yamlMapToJson, yamlToJson;
+    show RatioRange, fhirJsonDecode, singleChoice, yamlMapToJson, yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
 import 'package:yaml/yaml.dart';
 
@@ -112,7 +112,7 @@ class RatioRangeBuilder extends DataTypeBuilder
   factory RatioRangeBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return RatioRangeBuilder.fromJson(json);
     } else {

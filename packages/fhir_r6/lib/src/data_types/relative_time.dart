@@ -12,7 +12,7 @@ class RelativeTime extends DataType
   /// Primary constructor for
   /// [RelativeTime]
 
-  const RelativeTime({
+  RelativeTime({
     super.id,
     super.extension_,
     this.modifierExtension,
@@ -25,7 +25,8 @@ class RelativeTime extends DataType
     Range? offsetRange,
     this.text,
     super.disallowExtensions,
-  }) : offsetX = offsetX ?? offsetDuration ?? offsetRange;
+  }) : offsetX = singleChoice<OffsetXRelativeTime>(
+            'RelativeTime.offset[x]', [offsetX, offsetDuration, offsetRange]);
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
   factory RelativeTime.fromJson(
@@ -116,7 +117,7 @@ class RelativeTime extends DataType
   factory RelativeTime.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return RelativeTime.fromJson(json);
     } else {

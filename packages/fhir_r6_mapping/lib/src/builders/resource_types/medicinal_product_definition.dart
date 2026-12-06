@@ -10,6 +10,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         MedicinalProductDefinitionPart,
         MedicinalProductDefinitionUsage,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -425,7 +427,7 @@ class MedicinalProductDefinitionBuilder extends DomainResourceBuilder {
   factory MedicinalProductDefinitionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicinalProductDefinitionBuilder.fromJson(json);
     } else {
@@ -2194,7 +2196,7 @@ class MedicinalProductDefinitionContactBuilder extends BackboneElementBuilder {
   factory MedicinalProductDefinitionContactBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicinalProductDefinitionContactBuilder.fromJson(json);
     } else {
@@ -2664,7 +2666,7 @@ class MedicinalProductDefinitionNameBuilder extends BackboneElementBuilder {
   factory MedicinalProductDefinitionNameBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicinalProductDefinitionNameBuilder.fromJson(json);
     } else {
@@ -3206,7 +3208,7 @@ class MedicinalProductDefinitionPartBuilder extends BackboneElementBuilder {
   factory MedicinalProductDefinitionPartBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicinalProductDefinitionPartBuilder.fromJson(json);
     } else {
@@ -3673,7 +3675,7 @@ class MedicinalProductDefinitionUsageBuilder extends BackboneElementBuilder {
   factory MedicinalProductDefinitionUsageBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicinalProductDefinitionUsageBuilder.fromJson(json);
     } else {
@@ -4155,7 +4157,7 @@ class MedicinalProductDefinitionCrossReferenceBuilder
   factory MedicinalProductDefinitionCrossReferenceBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicinalProductDefinitionCrossReferenceBuilder.fromJson(json);
     } else {
@@ -4623,7 +4625,7 @@ class MedicinalProductDefinitionOperationBuilder
   factory MedicinalProductDefinitionOperationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicinalProductDefinitionOperationBuilder.fromJson(json);
     } else {
@@ -5071,14 +5073,18 @@ class MedicinalProductDefinitionCharacteristicBuilder
     FhirBooleanBuilder? valueBoolean,
     AttachmentBuilder? valueAttachment,
     super.disallowExtensions,
-  })  : valueX = valueX ??
-            valueCodeableConcept ??
-            valueMarkdown ??
-            valueQuantity ??
-            valueInteger ??
-            valueDate ??
-            valueBoolean ??
-            valueAttachment,
+  })  : valueX =
+            singleChoice<ValueXMedicinalProductDefinitionCharacteristicBuilder>(
+                'MedicinalProductDefinitionCharacteristicBuilder.value[x]', [
+          valueX,
+          valueCodeableConcept,
+          valueMarkdown,
+          valueQuantity,
+          valueInteger,
+          valueDate,
+          valueBoolean,
+          valueAttachment
+        ]),
         super(
           objectPath: 'MedicinalProductDefinition.characteristic',
         );
@@ -5175,7 +5181,7 @@ class MedicinalProductDefinitionCharacteristicBuilder
   factory MedicinalProductDefinitionCharacteristicBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicinalProductDefinitionCharacteristicBuilder.fromJson(json);
     } else {
@@ -5673,15 +5679,19 @@ class MedicinalProductDefinitionCharacteristicBuilder
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       type: type ?? this.type,
-      valueX: valueX ??
-          valueCodeableConcept ??
-          valueMarkdown ??
-          valueQuantity ??
-          valueInteger ??
-          valueDate ??
-          valueBoolean ??
-          valueAttachment ??
-          this.valueX,
+      valueX:
+          singleChoice<ValueXMedicinalProductDefinitionCharacteristicBuilder>(
+                  'MedicinalProductDefinitionCharacteristicBuilder.value[x]', [
+                valueX,
+                valueCodeableConcept,
+                valueMarkdown,
+                valueQuantity,
+                valueInteger,
+                valueDate,
+                valueBoolean,
+                valueAttachment
+              ]) ??
+              this.valueX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
     if (userData != null) {

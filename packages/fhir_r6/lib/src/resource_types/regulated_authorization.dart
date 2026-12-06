@@ -212,7 +212,7 @@ class RegulatedAuthorization extends DomainResource {
   factory RegulatedAuthorization.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return RegulatedAuthorization.fromJson(json);
     } else {
@@ -786,7 +786,7 @@ class RegulatedAuthorizationCase extends BackboneElement {
   /// Primary constructor for
   /// [RegulatedAuthorizationCase]
 
-  const RegulatedAuthorizationCase({
+  RegulatedAuthorizationCase({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -798,7 +798,9 @@ class RegulatedAuthorizationCase extends BackboneElement {
     FhirDateTime? dateDateTime,
     this.application,
     super.disallowExtensions,
-  })  : dateX = dateX ?? datePeriod ?? dateDateTime,
+  })  : dateX = singleChoice<DateXRegulatedAuthorizationCase>(
+            'RegulatedAuthorizationCase.date[x]',
+            [dateX, datePeriod, dateDateTime]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -887,7 +889,7 @@ class RegulatedAuthorizationCase extends BackboneElement {
   factory RegulatedAuthorizationCase.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return RegulatedAuthorizationCase.fromJson(json);
     } else {

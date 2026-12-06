@@ -11,7 +11,7 @@ class DeviceUsage extends DomainResource {
   /// Primary constructor for
   /// [DeviceUsage]
 
-  const DeviceUsage({
+  DeviceUsage({
     super.id,
     super.meta,
     super.implicitRules,
@@ -40,7 +40,8 @@ class DeviceUsage extends DomainResource {
     this.reason,
     this.bodySite,
     this.note,
-  })  : timingX = timingX ?? timingTiming ?? timingPeriod ?? timingDateTime,
+  })  : timingX = singleChoice<TimingXDeviceUsage>('DeviceUsage.timing[x]',
+            [timingX, timingTiming, timingPeriod, timingDateTime]),
         super(
           resourceType: R6ResourceType.DeviceUsage,
         );
@@ -231,7 +232,7 @@ class DeviceUsage extends DomainResource {
   factory DeviceUsage.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceUsage.fromJson(json);
     } else {
@@ -934,7 +935,7 @@ class DeviceUsageAdherence extends BackboneElement {
   factory DeviceUsageAdherence.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceUsageAdherence.fromJson(json);
     } else {

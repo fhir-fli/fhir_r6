@@ -5,6 +5,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         ProvenanceAgent,
         ProvenanceEntity,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -51,7 +53,9 @@ class ProvenanceBuilder extends DomainResourceBuilder {
     this.agent,
     this.entity,
     this.signature,
-  })  : occurredX = occurredX ?? occurredPeriod ?? occurredDateTime,
+  })  : occurredX = singleChoice<OccurredXProvenanceBuilder>(
+            'ProvenanceBuilder.occurred[x]',
+            [occurredX, occurredPeriod, occurredDateTime]),
         super(
           objectPath: 'Provenance',
           resourceType: R6ResourceType.Provenance,
@@ -273,7 +277,7 @@ class ProvenanceBuilder extends DomainResourceBuilder {
   factory ProvenanceBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ProvenanceBuilder.fromJson(json);
     } else {
@@ -1217,8 +1221,10 @@ class ProvenanceBuilder extends DomainResourceBuilder {
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       target: target ?? this.target,
-      occurredX:
-          occurredX ?? occurredPeriod ?? occurredDateTime ?? this.occurredX,
+      occurredX: singleChoice<OccurredXProvenanceBuilder>(
+              'ProvenanceBuilder.occurred[x]',
+              [occurredX, occurredPeriod, occurredDateTime]) ??
+          this.occurredX,
       recorded: recorded ?? this.recorded,
       policy: policy ?? this.policy,
       location: location ?? this.location,
@@ -1512,7 +1518,7 @@ class ProvenanceAgentBuilder extends BackboneElementBuilder {
   factory ProvenanceAgentBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ProvenanceAgentBuilder.fromJson(json);
     } else {
@@ -2044,7 +2050,7 @@ class ProvenanceEntityBuilder extends BackboneElementBuilder {
   factory ProvenanceEntityBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ProvenanceEntityBuilder.fromJson(json);
     } else {

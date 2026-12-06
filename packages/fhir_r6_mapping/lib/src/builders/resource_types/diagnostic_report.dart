@@ -5,6 +5,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         DiagnosticReportMedia,
         DiagnosticReportSupportingInfo,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -59,7 +61,9 @@ class DiagnosticReportBuilder extends DomainResourceBuilder {
     this.recomendation,
     this.presentedForm,
     this.communication,
-  })  : effectiveX = effectiveX ?? effectiveDateTime ?? effectivePeriod,
+  })  : effectiveX = singleChoice<EffectiveXDiagnosticReportBuilder>(
+            'DiagnosticReportBuilder.effective[x]',
+            [effectiveX, effectiveDateTime, effectivePeriod]),
         super(
           objectPath: 'DiagnosticReport',
           resourceType: R6ResourceType.DiagnosticReport,
@@ -392,7 +396,7 @@ class DiagnosticReportBuilder extends DomainResourceBuilder {
   factory DiagnosticReportBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DiagnosticReportBuilder.fromJson(json);
     } else {
@@ -1709,8 +1713,10 @@ class DiagnosticReportBuilder extends DomainResourceBuilder {
       subject: subject ?? this.subject,
       relatesTo: relatesTo ?? this.relatesTo,
       encounter: encounter ?? this.encounter,
-      effectiveX:
-          effectiveX ?? effectiveDateTime ?? effectivePeriod ?? this.effectiveX,
+      effectiveX: singleChoice<EffectiveXDiagnosticReportBuilder>(
+              'DiagnosticReportBuilder.effective[x]',
+              [effectiveX, effectiveDateTime, effectivePeriod]) ??
+          this.effectiveX,
       issued: issued ?? this.issued,
       procedure: procedure ?? this.procedure,
       performer: performer ?? this.performer,
@@ -2059,7 +2065,7 @@ class DiagnosticReportSupportingInfoBuilder extends BackboneElementBuilder {
   factory DiagnosticReportSupportingInfoBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DiagnosticReportSupportingInfoBuilder.fromJson(json);
     } else {
@@ -2508,7 +2514,7 @@ class DiagnosticReportMediaBuilder extends BackboneElementBuilder {
   factory DiagnosticReportMediaBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DiagnosticReportMediaBuilder.fromJson(json);
     } else {

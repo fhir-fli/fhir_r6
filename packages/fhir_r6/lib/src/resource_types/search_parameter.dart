@@ -11,7 +11,7 @@ class SearchParameter extends CanonicalResource {
   /// Primary constructor for
   /// [SearchParameter]
 
-  const SearchParameter({
+  SearchParameter({
     super.id,
     super.meta,
     super.implicitRules,
@@ -54,9 +54,12 @@ class SearchParameter extends CanonicalResource {
     this.modifier,
     this.chain,
     this.component,
-  })  : versionAlgorithmX = versionAlgorithmX ??
-            versionAlgorithmString ??
-            versionAlgorithmCoding,
+  })  : versionAlgorithmX = singleChoice<VersionAlgorithmXSearchParameter>(
+            'SearchParameter.versionAlgorithm[x]', [
+          versionAlgorithmX,
+          versionAlgorithmString,
+          versionAlgorithmCoding
+        ]),
         super(
           resourceType: R6ResourceType.SearchParameter,
         );
@@ -318,7 +321,7 @@ class SearchParameter extends CanonicalResource {
   factory SearchParameter.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SearchParameter.fromJson(json);
     } else {
@@ -1277,7 +1280,7 @@ class SearchParameterComponent extends BackboneElement {
   factory SearchParameterComponent.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SearchParameterComponent.fromJson(json);
     } else {

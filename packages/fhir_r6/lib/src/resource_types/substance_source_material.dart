@@ -207,7 +207,7 @@ class SubstanceSourceMaterial extends DomainResource {
   factory SubstanceSourceMaterial.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceSourceMaterial.fromJson(json);
     } else {
@@ -828,7 +828,7 @@ class SubstanceSourceMaterialFractionDescription extends BackboneElement {
   factory SubstanceSourceMaterialFractionDescription.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceSourceMaterialFractionDescription.fromJson(json);
     } else {
@@ -1178,7 +1178,7 @@ class SubstanceSourceMaterialOrganism extends BackboneElement {
   factory SubstanceSourceMaterialOrganism.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceSourceMaterialOrganism.fromJson(json);
     } else {
@@ -1603,7 +1603,7 @@ class SubstanceSourceMaterialAuthor extends BackboneElement {
   factory SubstanceSourceMaterialAuthor.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceSourceMaterialAuthor.fromJson(json);
     } else {
@@ -1932,7 +1932,7 @@ class SubstanceSourceMaterialHybrid extends BackboneElement {
   factory SubstanceSourceMaterialHybrid.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceSourceMaterialHybrid.fromJson(json);
     } else {
@@ -2312,7 +2312,7 @@ class SubstanceSourceMaterialOrganismGeneral extends BackboneElement {
   factory SubstanceSourceMaterialOrganismGeneral.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceSourceMaterialOrganismGeneral.fromJson(json);
     } else {
@@ -2655,7 +2655,7 @@ class SubstanceSourceMaterialPartDescription extends BackboneElement {
   factory SubstanceSourceMaterialPartDescription.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceSourceMaterialPartDescription.fromJson(json);
     } else {

@@ -200,7 +200,7 @@ class VerificationResult extends DomainResource {
   factory VerificationResult.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return VerificationResult.fromJson(json);
     } else {
@@ -846,7 +846,7 @@ class VerificationResultPrimarySource extends BackboneElement {
   factory VerificationResultPrimarySource.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return VerificationResultPrimarySource.fromJson(json);
     } else {
@@ -1286,7 +1286,7 @@ class VerificationResultAttestation extends BackboneElement {
   factory VerificationResultAttestation.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return VerificationResultAttestation.fromJson(json);
     } else {
@@ -1716,7 +1716,7 @@ class VerificationResultValidator extends BackboneElement {
   factory VerificationResultValidator.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return VerificationResultValidator.fromJson(json);
     } else {

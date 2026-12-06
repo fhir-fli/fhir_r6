@@ -1,6 +1,11 @@
 import 'dart:convert';
 import 'package:fhir_r6/fhir_r6.dart'
-    show TriggerDefinition, yamlMapToJson, yamlToJson;
+    show
+        TriggerDefinition,
+        fhirJsonDecode,
+        singleChoice,
+        yamlMapToJson,
+        yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
 import 'package:yaml/yaml.dart';
 
@@ -38,11 +43,14 @@ class TriggerDefinitionBuilder extends DataTypeBuilder
     this.condition,
     super.disallowExtensions,
     super.objectPath = 'TriggerDefinitionBuilder',
-  }) : timingX = timingX ??
-            timingTiming ??
-            timingReference ??
-            timingDate ??
-            timingDateTime;
+  }) : timingX = singleChoice<TimingXTriggerDefinitionBuilder>(
+            'TriggerDefinitionBuilder.timing[x]', [
+          timingX,
+          timingTiming,
+          timingReference,
+          timingDate,
+          timingDateTime
+        ]);
 
   /// An empty constructor for partial usage.
   /// For Builder classes, no fields are required
@@ -155,7 +163,7 @@ class TriggerDefinitionBuilder extends DataTypeBuilder
   factory TriggerDefinitionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TriggerDefinitionBuilder.fromJson(json);
     } else {
@@ -721,11 +729,14 @@ class TriggerDefinitionBuilder extends DataTypeBuilder
       name: name ?? this.name,
       code: code ?? this.code,
       subscriptionTopic: subscriptionTopic ?? this.subscriptionTopic,
-      timingX: timingX ??
-          timingTiming ??
-          timingReference ??
-          timingDate ??
-          timingDateTime ??
+      timingX: singleChoice<TimingXTriggerDefinitionBuilder>(
+              'TriggerDefinitionBuilder.timing[x]', [
+            timingX,
+            timingTiming,
+            timingReference,
+            timingDate,
+            timingDateTime
+          ]) ??
           this.timingX,
       data: data ?? this.data,
       condition: condition ?? this.condition,

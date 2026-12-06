@@ -1,6 +1,12 @@
 import 'dart:convert';
 import 'package:fhir_r6/fhir_r6.dart'
-    show Dosage, DosageDoseAndRate, yamlMapToJson, yamlToJson;
+    show
+        Dosage,
+        DosageDoseAndRate,
+        fhirJsonDecode,
+        singleChoice,
+        yamlMapToJson,
+        yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
 import 'package:yaml/yaml.dart';
 
@@ -213,7 +219,7 @@ class DosageBuilder extends BackboneTypeBuilder
   factory DosageBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DosageBuilder.fromJson(json);
     } else {
@@ -1067,8 +1073,12 @@ class DosageDoseAndRateBuilder extends ElementBuilder {
     QuantityBuilder? rateQuantity,
     super.disallowExtensions,
     super.objectPath = 'DosageDoseAndRateBuilder',
-  })  : doseX = doseX ?? doseRange ?? doseQuantity,
-        rateX = rateX ?? rateRatio ?? rateRange ?? rateQuantity;
+  })  : doseX = singleChoice<DoseXDosageDoseAndRateBuilder>(
+            'DosageDoseAndRateBuilder.dose[x]',
+            [doseX, doseRange, doseQuantity]),
+        rateX = singleChoice<RateXDosageDoseAndRateBuilder>(
+            'DosageDoseAndRateBuilder.rate[x]',
+            [rateX, rateRatio, rateRange, rateQuantity]);
 
   /// An empty constructor for partial usage.
   /// For Builder classes, no fields are required
@@ -1152,7 +1162,7 @@ class DosageDoseAndRateBuilder extends ElementBuilder {
   factory DosageDoseAndRateBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DosageDoseAndRateBuilder.fromJson(json);
     } else {
@@ -1593,8 +1603,14 @@ class DosageDoseAndRateBuilder extends ElementBuilder {
       id: id ?? this.id,
       extension_: extension_ ?? this.extension_,
       type: type ?? this.type,
-      doseX: doseX ?? doseRange ?? doseQuantity ?? this.doseX,
-      rateX: rateX ?? rateRatio ?? rateRange ?? rateQuantity ?? this.rateX,
+      doseX: singleChoice<DoseXDosageDoseAndRateBuilder>(
+              'DosageDoseAndRateBuilder.dose[x]',
+              [doseX, doseRange, doseQuantity]) ??
+          this.doseX,
+      rateX: singleChoice<RateXDosageDoseAndRateBuilder>(
+              'DosageDoseAndRateBuilder.rate[x]',
+              [rateX, rateRatio, rateRange, rateQuantity]) ??
+          this.rateX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
     if (userData != null) {

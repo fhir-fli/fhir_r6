@@ -8,6 +8,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         GenomicStudyOutput,
         GenomicStudyPerformer,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -273,7 +275,7 @@ class GenomicStudyBuilder extends DomainResourceBuilder {
   factory GenomicStudyBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return GenomicStudyBuilder.fromJson(json);
     } else {
@@ -1608,7 +1610,7 @@ class GenomicStudyAnalysisBuilder extends BackboneElementBuilder {
   factory GenomicStudyAnalysisBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return GenomicStudyAnalysisBuilder.fromJson(json);
     } else {
@@ -2650,8 +2652,9 @@ class GenomicStudyInputBuilder extends BackboneElementBuilder {
     IdentifierBuilder? generatedByIdentifier,
     ReferenceBuilder? generatedByReference,
     super.disallowExtensions,
-  })  : generatedByX =
-            generatedByX ?? generatedByIdentifier ?? generatedByReference,
+  })  : generatedByX = singleChoice<GeneratedByXGenomicStudyInputBuilder>(
+            'GenomicStudyInputBuilder.generatedBy[x]',
+            [generatedByX, generatedByIdentifier, generatedByReference]),
         super(
           objectPath: 'GenomicStudy.analysis.input',
         );
@@ -2746,7 +2749,7 @@ class GenomicStudyInputBuilder extends BackboneElementBuilder {
   factory GenomicStudyInputBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return GenomicStudyInputBuilder.fromJson(json);
     } else {
@@ -3126,9 +3129,9 @@ class GenomicStudyInputBuilder extends BackboneElementBuilder {
       modifierExtension: modifierExtension ?? this.modifierExtension,
       file: file ?? this.file,
       type: type ?? this.type,
-      generatedByX: generatedByX ??
-          generatedByIdentifier ??
-          generatedByReference ??
+      generatedByX: singleChoice<GeneratedByXGenomicStudyInputBuilder>(
+              'GenomicStudyInputBuilder.generatedBy[x]',
+              [generatedByX, generatedByIdentifier, generatedByReference]) ??
           this.generatedByX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
@@ -3294,7 +3297,7 @@ class GenomicStudyOutputBuilder extends BackboneElementBuilder {
   factory GenomicStudyOutputBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return GenomicStudyOutputBuilder.fromJson(json);
     } else {
@@ -3737,7 +3740,7 @@ class GenomicStudyPerformerBuilder extends BackboneElementBuilder {
   factory GenomicStudyPerformerBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return GenomicStudyPerformerBuilder.fromJson(json);
     } else {
@@ -4181,7 +4184,7 @@ class GenomicStudyDeviceBuilder extends BackboneElementBuilder {
   factory GenomicStudyDeviceBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return GenomicStudyDeviceBuilder.fromJson(json);
     } else {

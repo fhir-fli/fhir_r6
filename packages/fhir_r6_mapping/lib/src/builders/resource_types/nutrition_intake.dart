@@ -8,6 +8,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         NutritionIntakePerformer,
         NutritionIntakeTotalIntake,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -60,8 +62,12 @@ class NutritionIntakeBuilder extends DomainResourceBuilder {
     this.derivedFrom,
     this.reason,
     this.note,
-  })  : occurrenceX = occurrenceX ?? occurrenceDateTime ?? occurrencePeriod,
-        reportedX = reportedX ?? reportedBoolean ?? reportedReference,
+  })  : occurrenceX = singleChoice<OccurrenceXNutritionIntakeBuilder>(
+            'NutritionIntakeBuilder.occurrence[x]',
+            [occurrenceX, occurrenceDateTime, occurrencePeriod]),
+        reportedX = singleChoice<ReportedXNutritionIntakeBuilder>(
+            'NutritionIntakeBuilder.reported[x]',
+            [reportedX, reportedBoolean, reportedReference]),
         super(
           objectPath: 'NutritionIntake',
           resourceType: R6ResourceType.NutritionIntake,
@@ -316,7 +322,7 @@ class NutritionIntakeBuilder extends DomainResourceBuilder {
   factory NutritionIntakeBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NutritionIntakeBuilder.fromJson(json);
     } else {
@@ -1400,13 +1406,15 @@ class NutritionIntakeBuilder extends DomainResourceBuilder {
       code: code ?? this.code,
       subject: subject ?? this.subject,
       encounter: encounter ?? this.encounter,
-      occurrenceX: occurrenceX ??
-          occurrenceDateTime ??
-          occurrencePeriod ??
+      occurrenceX: singleChoice<OccurrenceXNutritionIntakeBuilder>(
+              'NutritionIntakeBuilder.occurrence[x]',
+              [occurrenceX, occurrenceDateTime, occurrencePeriod]) ??
           this.occurrenceX,
       recorded: recorded ?? this.recorded,
-      reportedX:
-          reportedX ?? reportedBoolean ?? reportedReference ?? this.reportedX,
+      reportedX: singleChoice<ReportedXNutritionIntakeBuilder>(
+              'NutritionIntakeBuilder.reported[x]',
+              [reportedX, reportedBoolean, reportedReference]) ??
+          this.reportedX,
       nutritionItem: nutritionItem ?? this.nutritionItem,
       performer: performer ?? this.performer,
       location: location ?? this.location,
@@ -1714,7 +1722,7 @@ class NutritionIntakeNutritionItemBuilder extends BackboneElementBuilder {
   factory NutritionIntakeNutritionItemBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NutritionIntakeNutritionItemBuilder.fromJson(json);
     } else {
@@ -2163,7 +2171,9 @@ class NutritionIntakeConsumedItemBuilder extends BackboneElementBuilder {
     RatioBuilder? rateRatio,
     this.totalIntake,
     super.disallowExtensions,
-  })  : rateX = rateX ?? rateQuantity ?? rateRatio,
+  })  : rateX = singleChoice<RateXNutritionIntakeConsumedItemBuilder>(
+            'NutritionIntakeConsumedItemBuilder.rate[x]',
+            [rateX, rateQuantity, rateRatio]),
         super(
           objectPath: 'NutritionIntake.nutritionItem.consumedItem',
         );
@@ -2269,7 +2279,7 @@ class NutritionIntakeConsumedItemBuilder extends BackboneElementBuilder {
   factory NutritionIntakeConsumedItemBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NutritionIntakeConsumedItemBuilder.fromJson(json);
     } else {
@@ -2681,7 +2691,10 @@ class NutritionIntakeConsumedItemBuilder extends BackboneElementBuilder {
       modifierExtension: modifierExtension ?? this.modifierExtension,
       schedule: schedule ?? this.schedule,
       amount: amount ?? this.amount,
-      rateX: rateX ?? rateQuantity ?? rateRatio ?? this.rateX,
+      rateX: singleChoice<RateXNutritionIntakeConsumedItemBuilder>(
+              'NutritionIntakeConsumedItemBuilder.rate[x]',
+              [rateX, rateQuantity, rateRatio]) ??
+          this.rateX,
       totalIntake: totalIntake ?? this.totalIntake,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
@@ -2864,7 +2877,7 @@ class NutritionIntakeTotalIntakeBuilder extends BackboneElementBuilder {
   factory NutritionIntakeTotalIntakeBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NutritionIntakeTotalIntakeBuilder.fromJson(json);
     } else {
@@ -3349,7 +3362,7 @@ class NutritionIntakeNotConsumedItemBuilder extends BackboneElementBuilder {
   factory NutritionIntakeNotConsumedItemBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NutritionIntakeNotConsumedItemBuilder.fromJson(json);
     } else {
@@ -3830,7 +3843,7 @@ class NutritionIntakePerformerBuilder extends BackboneElementBuilder {
   factory NutritionIntakePerformerBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NutritionIntakePerformerBuilder.fromJson(json);
     } else {

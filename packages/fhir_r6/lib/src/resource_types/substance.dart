@@ -153,7 +153,7 @@ class Substance extends DomainResource {
   factory Substance.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Substance.fromJson(json);
     } else {

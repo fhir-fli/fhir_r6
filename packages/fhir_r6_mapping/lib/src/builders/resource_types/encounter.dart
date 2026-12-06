@@ -8,6 +8,8 @@ import 'package:fhir_r6/fhir_r6.dart'
         EncounterParticipant,
         EncounterReason,
         R6ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r6_mapping/fhir_r6_mapping.dart';
@@ -406,7 +408,7 @@ class EncounterBuilder extends DomainResourceBuilder {
   factory EncounterBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EncounterBuilder.fromJson(json);
     } else {
@@ -2106,7 +2108,7 @@ class EncounterParticipantBuilder extends BackboneElementBuilder {
   factory EncounterParticipantBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EncounterParticipantBuilder.fromJson(json);
     } else {
@@ -2603,7 +2605,7 @@ class EncounterReasonBuilder extends BackboneElementBuilder {
   factory EncounterReasonBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EncounterReasonBuilder.fromJson(json);
     } else {
@@ -3072,7 +3074,7 @@ class EncounterDiagnosisBuilder extends BackboneElementBuilder {
   factory EncounterDiagnosisBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EncounterDiagnosisBuilder.fromJson(json);
     } else {
@@ -3564,7 +3566,7 @@ class EncounterAdmissionBuilder extends BackboneElementBuilder {
   factory EncounterAdmissionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EncounterAdmissionBuilder.fromJson(json);
     } else {
@@ -4157,7 +4159,7 @@ class EncounterLocationBuilder extends BackboneElementBuilder {
   factory EncounterLocationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EncounterLocationBuilder.fromJson(json);
     } else {

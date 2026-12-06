@@ -164,7 +164,7 @@ class InsurancePlan extends DomainResource {
   factory InsurancePlan.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return InsurancePlan.fromJson(json);
     } else {
@@ -652,7 +652,7 @@ class InsurancePlanGeneralCost extends BackboneElement {
   factory InsurancePlanGeneralCost.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return InsurancePlanGeneralCost.fromJson(json);
     } else {
@@ -996,7 +996,7 @@ class InsurancePlanSpecificCost extends BackboneElement {
   factory InsurancePlanSpecificCost.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return InsurancePlanSpecificCost.fromJson(json);
     } else {
@@ -1300,7 +1300,7 @@ class InsurancePlanBenefit extends BackboneElement {
   factory InsurancePlanBenefit.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return InsurancePlanBenefit.fromJson(json);
     } else {
@@ -1616,7 +1616,7 @@ class InsurancePlanCost extends BackboneElement {
   factory InsurancePlanCost.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return InsurancePlanCost.fromJson(json);
     } else {
