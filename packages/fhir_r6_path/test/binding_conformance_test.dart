@@ -191,9 +191,10 @@ Future<void> main() async {
   });
 
   // A primitive's id and extensions are its children, as an Element's are
-  // (HL7 Java org.hl7.fhir.r5.model, as that commit has no R6 model Element.listChildren, which
+  // (HL7 Java org.hl7.fhir.r5.model Element.listChildren, which
   // PrimitiveType does not override; hapifhir/org.hl7.fhir.core 89a4df6d,
-  // read 2026-12-08). JSON puts them in `_birthDate`.
+  // read 2026-12-08, which has no R6 model). JSON puts them in
+  // `_birthDate`.
   group("a primitive's id and extensions", () {
     const birthTime =
         'http://hl7.org/fhir/StructureDefinition/patient-birthTime';
