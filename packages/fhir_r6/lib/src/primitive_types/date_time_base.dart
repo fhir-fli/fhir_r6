@@ -428,7 +428,9 @@ abstract class FhirDateTimeBase extends PrimitiveType
   /// `FhirDate('2015-02-04') == '@2015-02-04'` was true.
   static FhirDateTime? _normalizedOrNull(Object o) {
     try {
-      return _normalized(constructor<FhirDateTime>(input: o));
+      return _normalized(
+        constructor<FhirDateTime>(input: o, allowPartialTime: true),
+      );
     } on ArgumentError {
       return null;
     }
@@ -575,6 +577,7 @@ abstract class FhirDateTimeBase extends PrimitiveType
     List<FhirExtension>? extension_,
     bool? disallowExtensions,
     bool fromResource = false,
+    bool allowPartialTime = false,
   }) {
     // If input is null, return an instance with only the element
     if (input == null) {
@@ -584,12 +587,19 @@ abstract class FhirDateTimeBase extends PrimitiveType
 
     if (input is String) {
       dateTimeMap = fromResource
-          ? formatDateTimeString<T>(input.trim(), fromResource: true)
-          : formatDateTimeString<T>(_cleanInput(input));
+          ? formatDateTimeString<T>(input.trim())
+          : formatDateTimeString<T>(
+              _cleanInput(input),
+              allowPartialTime: allowPartialTime,
+            );
     } else if (input is DateTime) {
       dateTimeMap = _mapFromDateTime<T>(input);
     } else if (input is FhirDateTimeBase && input.valueString != null) {
-      dateTimeMap = formatDateTimeString<T>(_cleanInput(input.valueString!));
+      // An existing value keeps its precision, a FHIRPath one included.
+      dateTimeMap = formatDateTimeString<T>(
+        _cleanInput(input.valueString!),
+        allowPartialTime: true,
+      );
     } else {
       throw ArgumentError('Invalid input for FhirDateTimeBase');
     }
@@ -902,6 +912,26 @@ abstract class FhirDateTimeBase extends PrimitiveType
   }
 
   /// Factory constructor to create a [FhirDateTimeBase] from individual units.
+  /// A time has hours and minutes, and seconds unless it has an offset: the
+  /// times fromJson reads, as HL7's Java parser reads them
+  /// (BaseDateTimeType.parse, read 2026-12-13). FHIRPath's shorter times
+  /// come only from [FhirDateTime.fromFhirPath]: built any other way, a
+  /// value was written into a resource and then refused when read back.
+  static void _checkWholeTime({
+    required int? hour,
+    required int? minute,
+    required int? second,
+    required bool hasOffset,
+  }) {
+    if (hour == null) return;
+    if (minute == null || (second == null && !hasOffset)) {
+      throw ArgumentError(
+        'A time needs hours and minutes, and seconds or an offset '
+        '(hour $hour, minute $minute, second $second)',
+      );
+    }
+  }
+
   static FhirDateTimeBase fromUnits<T>({
     required int year,
     required bool isUtc,
@@ -921,6 +951,12 @@ abstract class FhirDateTimeBase extends PrimitiveType
         '(the microseconds after the millisecond).',
       );
     }
+    _checkWholeTime(
+      hour: hour,
+      minute: minute,
+      second: second,
+      hasOffset: isUtc || timeZoneOffset != null,
+    );
     final dateTimeMap = <String, Object?>{
       'year': year,
       'month': month,
@@ -1125,17 +1161,18 @@ abstract class FhirDateTimeBase extends PrimitiveType
   /// prefix, so `2025-13-45` read as `2025` and `10:30:00+05` as 10:30Z
   /// (measured 2026-12-13).
   ///
-  /// With [fromResource], as for a value in a resource, a time must also
-  /// be one HL7's Java parser reads (BaseDateTimeType.parse): at least
-  /// hours and minutes, and seconds unless an offset follows; no trailing
-  /// `T`. One place this follows the R6 regex and not the Java parser: an
-  /// offset on a date or month (`2025-03-07Z`), which the regex allows and
-  /// the parser (the same code as R4B's) refuses. FHIRPath's hour-only
-  /// time and trailing `T` are read only without [fromResource]
-  /// (fromString), since fhir_r6_path builds values from them.
+  /// A time must be one HL7's Java parser reads (BaseDateTimeType.parse): at
+  /// least hours and minutes, and seconds unless an offset follows; no
+  /// trailing `T`. One place this follows the R6 regex and not the Java
+  /// parser: an offset on a date or month (`2025-03-07Z`), which the regex
+  /// allows and the parser (the same code as R4B's) refuses. Only with
+  /// [allowPartialTime] (FhirDateTime.fromFhirPath, and a value keeping its
+  /// own string) are FHIRPath's hour-only time, hours and minutes with no
+  /// offset, and a trailing `T` read: made by fromString they were written
+  /// into a resource and refused when read back.
   static Map<String, dynamic> formatDateTimeString<T>(
     String dateTimeString, {
-    bool fromResource = false,
+    bool allowPartialTime = false,
   }) {
     final match =
         (T == FhirDate ? dateExp : dateTimeExp).firstMatch(dateTimeString);
@@ -1164,7 +1201,7 @@ abstract class FhirDateTimeBase extends PrimitiveType
         );
       }
     }
-    if (fromResource &&
+    if (!allowPartialTime &&
         T != FhirDate &&
         ((group('t') != null && group('minute') == null) ||
             (group('second') == null &&
@@ -1383,6 +1420,12 @@ abstract class FhirDateTimeBase extends PrimitiveType
         'timeZoneOffset': timeZoneOffset,
         'isUtc': isUtc ? 0 : 1,
       };
+      _checkWholeTime(
+        hour: adjusted['hour'] as int?,
+        minute: adjusted['minute'] as int?,
+        second: adjusted['second'] as int?,
+        hasOffset: isUtc || timeZoneOffset != null,
+      );
       return this is FhirInstant
           ? _constructor<FhirInstant>(adjusted, null, true, element)
           : _constructor<FhirDateTime>(adjusted, null, true, element);
