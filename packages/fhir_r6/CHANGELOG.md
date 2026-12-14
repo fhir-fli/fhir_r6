@@ -64,8 +64,8 @@ Use fhir_r6_path, fhir_r6_cql and fhir_r6_mapping 0.16.0 or later; their
 - A date is never written with an offset; an offset that cannot be
   written is not kept in the fields.
 - An offset on a dateTime with no time is written only after a month or a
-  day (`2025-03Z`), never after a year alone; it no longer moves a date to
-  another day when compared.
+  day (`2025-03Z`), never after a year alone. It was dropped on reading:
+  0.15.3 gave `2025-03-07+05:30` back as `2025-03-07`.
 - `adjustToPrecision` keeps the offset and the fraction; an `instant` with
   no offset is not given 0; `copyWith` keeps `id` and extensions;
   `difference` reads offsets; `==` with a string that is not a date is
