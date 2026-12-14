@@ -14,6 +14,8 @@
 // fhir_r6 0.15.3 read "2025-13-45" as "2025" and "2025-03-07T10:30:00+05"
 // as 10:30Z, and kept "2025-02-30" whenever asserts were off (measured
 // 2026-12-13).
+import 'dart:io';
+
 import 'package:fhir_r6/fhir_r6.dart';
 import 'package:test/test.dart';
 
@@ -108,7 +110,7 @@ void main() {
       for (final value in [
         '2025-03-07T',
         '2025-03-07T10',
-        '2025-03-07T10:30'
+        '2025-03-07T10:30',
       ]) {
         expect(
           () => FhirDateTime.fromString(value),
@@ -121,12 +123,18 @@ void main() {
     test("FHIRPath's partial times come from fromFhirPath", () {
       // FHIRPath N1, DATETIME literal: '@' DATEFORMAT 'T' (TIMEFORMAT
       // TIMEZONEOFFSETFORMAT?)?
-      expect(FhirDateTime.fromFhirPath('2025-03-07T10').valueString,
-          '2025-03-07T10');
-      expect(FhirDateTime.fromFhirPath('2025-03-07T10:30').valueString,
-          '2025-03-07T10:30');
       expect(
-          FhirDateTime.fromFhirPath('2025-03-07T').valueString, '2025-03-07');
+        FhirDateTime.fromFhirPath('2025-03-07T10').valueString,
+        '2025-03-07T10',
+      );
+      expect(
+        FhirDateTime.fromFhirPath('2025-03-07T10:30').valueString,
+        '2025-03-07T10:30',
+      );
+      expect(
+        FhirDateTime.fromFhirPath('2025-03-07T').valueString,
+        '2025-03-07',
+      );
       expect(FhirDateTime.tryParseFhirPath('2025-13-45'), isNull);
       // Its own string kept through copyWith; a new one is checked.
       final partial = FhirDateTime.fromFhirPath('2025-03-07T10');
@@ -318,7 +326,9 @@ void main() {
     });
     test('an offset on a year alone is not written (only after a month)', () {
       expect(
-          FhirDateTime.fromUnits(year: 2025, isUtc: true).valueString, '2025');
+        FhirDateTime.fromUnits(year: 2025, isUtc: true).valueString,
+        '2025',
+      );
       expect(
         FhirDateTime.fromUnits(year: 2025, month: 3, isUtc: true).valueString,
         '2025-03Z',
@@ -366,9 +376,13 @@ void main() {
     });
     test('the machine zone does not enter', () {
       expect(
-          t('2025-03-09T11:30:00+09:00') < t('2025-03-09T03:00:00Z'), isTrue);
+        t('2025-03-09T11:30:00+09:00') < t('2025-03-09T03:00:00Z'),
+        isTrue,
+      );
       expect(
-          t('2025-03-09T07:30:00+05:00') == t('2025-03-09T02:30:00Z'), isTrue);
+        t('2025-03-09T07:30:00+05:00') == t('2025-03-09T02:30:00Z'),
+        isTrue,
+      );
       expect(
         (t('2025-03-09T01:30:00-05:00') + ExtendedDuration(hours: 1))
             .toString(),
@@ -442,6 +456,53 @@ void main() {
       );
       expect(value.id?.toString(), 'd1');
       expect(value.extension_, hasLength(1));
+    });
+  });
+  test(
+    'the machine zone does not enter (run in New York time)',
+    () async {
+      // In a CI runner's UTC the old code passed too; a child process with
+      // TZ set is the only way to test this here.
+      final result = await Process.run(
+        Platform.resolvedExecutable,
+        ['run', 'test/primitive_types/tz_probe.dart'],
+        environment: {'TZ': 'America/New_York'},
+      );
+      expect(result.exitCode, 0, reason: '${result.stdout}${result.stderr}');
+      expect(result.stdout.toString().trim(), 'ok');
+    },
+    // A child `dart run` compiles the package first; under a full
+    // suite that took more than the 30 s default.
+    timeout: const Timeout(Duration(minutes: 5)),
+  );
+
+  group('comparing at the edges', () {
+    FhirDateTime j(String s) => FhirDateTime.fromJson({'value': s});
+    test('a value moved past year 9999 or before year 1 compares', () {
+      // Moved to UTC these are in year 10000 and year 0; == and sort threw.
+      final high = j('9999-12-31T23:59:59-05:00');
+      final low = j('0001-01-01T00:00:00+05:30');
+      expect(high.equals(j('9999-12-31T23:59:59Z')), isFalse);
+      expect(high.hashCode, isA<int>());
+      expect(([high, low]..sort()).first, low);
+      expect(high > low, isTrue);
+    });
+    test('a fraction of a second compares as a decimal', () {
+      // This version allows 1-9 digits (profiles-types.json
+      // `[0-9]{1,9}`), which the old joined-integer compare handled; R4's
+      // unlimited digits did not. A guard, not a fix, here.
+      expect(
+        j('2025-03-07T10:30:00.100000001Z') > j('2025-03-07T10:30:00.2Z'),
+        isFalse,
+      );
+      final a = j('2025-03-07T10:30:00.123456780Z');
+      final b = j('2025-03-07T10:30:00.12345678Z');
+      expect(a.equals(b), isTrue);
+      expect(a.hashCode, b.hashCode);
+      expect(
+        () => j('2025-03-07T10:30:00.1234567890Z'),
+        throwsArgumentError,
+      );
     });
   });
 }
