@@ -226,7 +226,8 @@ class FhirDateTime extends FhirDateTimeBase
         : null;
 
     if (value is String) {
-      // Refused unless HL7's Java parser would read it too.
+      // Refused unless HL7's Java parser would read it too (an offset on a
+      // date or month aside; see formatDateTimeString).
       return FhirDateTimeBase.constructor<FhirDateTime>(
         input: value,
         element: element,
