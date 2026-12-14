@@ -33,4 +33,23 @@ Future<void> main() async {
     expect(await eval(null, "'2025-03-07'.toDate()"), ['2025-03-07']);
     expect(await eval(null, "'2025-13-45'.toDate()"), isEmpty);
   });
+
+  test('a dateTime with an offset straight after the date', () async {
+    // This version's dateTime regex lets an offset follow a date or month
+    // (profiles-types.json). The engine cut only at `T`, so these gave no
+    // date.
+    for (final (value, date) in [
+      ('2025-03-07+05:30', '2025-03-07'),
+      ('2025-03-07-05:00', '2025-03-07'),
+      ('2025-03Z', '2025-03'),
+      ('2025-03-05:00', '2025-03'),
+    ]) {
+      final patient = Patient(deceasedX: FhirDateTime.fromString(value));
+      expect(
+        await eval(patient, 'Patient.deceased.toDate()'),
+        [date],
+        reason: value,
+      );
+    }
+  });
 }

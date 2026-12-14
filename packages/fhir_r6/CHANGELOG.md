@@ -22,9 +22,13 @@
 - `==`, `hashCode` and sorting no longer throw on a value whose moment in
   UTC falls outside years 1-9999 (`9999-12-31T23:59:59-05:00`). A time with no
   offset compares in the machine's zone, as `difference` and
-  `valueDateTime` read it (FHIRPath N1 6.1); it was taken as UTC. A time
-  in the hour skipped when clocks go forward reads an hour later, as
-  `valueDateTime` reads it.
+  `valueDateTime` read it, and as HL7's Java FHIRPath engine does
+  (FHIRPath N1 6.1 leaves the default offset to the implementation); it
+  was taken as UTC. A time that
+  the clocks skip reads later by the gap (an hour in most zones), and a
+  time they repeat reads as its second occurrence, with the offset after
+  the change, as HL7's Java parser reads both;
+  `valueDateTime` reads them the same way (it took the first).
 - Offsets are written in whole minutes with their sign (`-03:15` came back
   `-03:45`, `+01:01` as `+01:00`); `-00:00` is kept.
 - A date is never written with an offset; an offset that cannot be
