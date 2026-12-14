@@ -608,9 +608,15 @@ class R6ModelResolver implements ModelResolver {
           : r6.FhirDateTime.fromString(value.valueString!);
     }
     if (value is CqlDate) {
-      return value.valueString == null
+      // From the parts: a CqlDate built from a UTC DateTime writes its
+      // string as `2025-03-07TZ`, which is not a date.
+      return value.year == null
           ? null
-          : r6.FhirDate.fromString(value.valueString!);
+          : r6.FhirDate.fromUnits(
+              year: value.year!,
+              month: value.month,
+              day: value.day,
+            );
     }
     if (value is CqlTime) return r6.FhirTime(value.valueString);
     return value;
