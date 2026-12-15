@@ -132,6 +132,17 @@ class FhirDateTime extends FhirDateTimeBase
     List<FhirExtension>? extension_,
     bool? disallowExtensions,
   }) {
+    FhirDateTimeBase._checkUnits(
+      year: year,
+      month: month,
+      day: day,
+      hour: hour,
+      minute: minute,
+      second: second,
+      millisecond: millisecond,
+      microsecond: microsecond,
+      timeZoneOffset: timeZoneOffset,
+    );
     return FhirDateTime._(
       valueString: valueString,
       year: year,
@@ -193,6 +204,29 @@ class FhirDateTime extends FhirDateTimeBase
         extension_: extension_,
       ) as FhirDateTime;
 
+  /// A FHIRPath date-time: also an hour alone (`2025-03-07T10`), hours and
+  /// minutes with no offset (`2025-03-07T10:30`) and a trailing `T`
+  /// (FHIRPath N1, DATETIME literal: '@' DATEFORMAT 'T' (TIMEFORMAT
+  /// TIMEZONEOFFSETFORMAT?)?), which [FhirDateTime.fromString] refuses as
+  /// fromJson does. Such a value is for FHIRPath, not for a resource:
+  /// written into one, it does not read back.
+  factory FhirDateTime.fromFhirPath(String input) =>
+      FhirDateTimeBase.constructor<FhirDateTime>(
+        input: input,
+        allowPartialTime: true,
+      ) as FhirDateTime;
+
+  /// [FhirDateTime.fromFhirPath], or null when [value] is not a FHIRPath
+  /// date-time.
+  static FhirDateTime? tryParseFhirPath(String? value) {
+    if (value == null) return null;
+    try {
+      return FhirDateTime.fromFhirPath(value);
+    } on ArgumentError {
+      return null;
+    }
+  }
+
   /// Constructs a [FhirDateTime] from a Dart [DateTime].
   factory FhirDateTime.fromDateTime(
     DateTime input, {
@@ -215,10 +249,13 @@ class FhirDateTime extends FhirDateTimeBase
         : null;
 
     if (value is String) {
-      return FhirDateTime.fromString(
-        value,
+      // Refused unless HL7's Java parser would read it too (an offset on a
+      // date or month aside; see formatDateTimeString).
+      return FhirDateTimeBase.constructor<FhirDateTime>(
+        input: value,
         element: element,
-      );
+        fromResource: true,
+      ) as FhirDateTime;
     } else if (value is DateTime) {
       return FhirDateTime.fromDateTime(value, element: element);
     } else if (value == null) {
@@ -350,6 +387,8 @@ class $FhirDateTimeCopyWithImpl<T> implements $PrimitiveTypeCopyWith<T> {
       FhirDateTimeBase.constructor<FhirDateTime>(
         input:
             identical(newValue, fhirSentinel) ? _value.valueString : newValue,
+        // The value's own string keeps its precision; a new one is checked.
+        allowPartialTime: identical(newValue, fhirSentinel),
         element: identical(element, fhirSentinel)
             ? _value.element
             : element as Element?,
