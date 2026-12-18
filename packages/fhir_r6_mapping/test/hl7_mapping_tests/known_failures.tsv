@@ -1,0 +1,6 @@
+qr2patassignment	map: Message: Position 8, 2 Cause: FormatException: Invalid FhirId: Simple Assignment
+qr2patgender	source qr.json does not load: Null check operator used on a null value
+qr2pathumannametwice	source qr.json does not load: Null check operator used on a null value
+qr2pathumannameshared	source qr.json does not load: Null check operator used on a null value
+reference	source qr.json does not load: Null check operator used on a null value
+qr2pat-gender-conformstoqr	source qr.json does not load: Null check operator used on a null value
