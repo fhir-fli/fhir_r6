@@ -7,7 +7,6 @@ testTypes/testStringQuantityMonthToQuantityEquivalent[79]	item 0: expected true,
 testSubSetOf/testSubSetOf3[3]	input explanationofbenefit-example.json does not load: Null check operator used on a null value
 testDistinct/testDistinct29[29]	expected 0 items, got 1: [boolean true]
 testDistinct/testDistinct36[36]	expected 0 items, got 2: [date 2020, date 2020-01-01]
-testRepeat/testRepeat6[6]	item 0: expected true, got false
 testContentReference/testContentReference3[3]	check: PathEngineException: Message: FHIRPATH_UNKNOWN_TYPE Arguments: [0]: (String) http://hl7.org/fhir/StructureDefinition/Questionnaire.item.item, [1]: (String) getChildTypesByName#1 Location: (@char 1)
 testIndexer/testIndexer3[3]	evaluate: RangeError (length): Invalid value: Not in inclusive range 0..2: -1
 testEquality/testEqualityNegativeZero1[41]	item 0: expected true, got false
