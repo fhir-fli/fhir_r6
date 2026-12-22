@@ -2,8 +2,6 @@ defineVariable/defineVariable19[19]	check: PathEngineException: Message: FHIRPAT
 testLiterals/testLiteralUnicodeInvalid[71]	parsed; expected a syntax error
 testLiterals/testIntegerBooleanNotTrue[81]	item 0: expected true, got false
 testTypes/testStringLiteralConvertsToIntegerTooSmall[29]	item 0: expected false, got true
-testTypes/testStringIntegerLiteralToQuantity[73]	item 0: expected 1 '1', got value 1 unit null system http://unitsofmeasure.org code 1
-testTypes/testStringQuantityMonthToQuantityEquivalent[79]	item 0: expected true, got false
 testSubSetOf/testSubSetOf3[3]	input explanationofbenefit-example.json does not load: Null check operator used on a null value
 testDistinct/testDistinct29[29]	expected 0 items, got 1: [boolean true]
 testDistinct/testDistinct36[36]	expected 0 items, got 2: [date 2020, date 2020-01-01]
@@ -16,8 +14,6 @@ testEquality/testEqualityNegativeZero4[44]	item 0: expected false, got true
 testComplexEquality/testComplexEquality21[21]	item 0: expected false, got true
 testComplexEquality/testComplexEquality45[45]	item 0: expected true, got false
 testLessThan/testLessThan29[32]	expected 0 items, got 1: [boolean false]
-testLessThan/testLessThan30[33]	expected 0 items, got 1: [boolean false]
-testLessThan/testLessThan33[36]	expected 0 items, got 1: [boolean true]
 testQuantityUnitComparison/testQuantityNoUnitEqual[1]	expected 1 items, got 0: []
 testQuantityUnitComparison/testQuantityNoUnitEquivalent[2]	item 0: expected true, got false
 testLargeExponents/testLargeExponentQtyToString[7]	item 0: expected 1E+999999999 'kg', got 1e999999999 'kg'
@@ -27,10 +23,7 @@ testLargeExponents/testLargeExponentDecRound[21]	expected 0 items, got 1: [decim
 testLargeExponents/testHugeRoundPrecision[30]	evaluate: RangeError (fractionDigits): Invalid value: Not in inclusive range 0..20: 2000000000
 testLargeExponents/testNegativeRoundPrecision[31]	evaluate: RangeError (fractionDigits): Invalid value: Not in inclusive range 0..20: -1
 testLessOrEqual/testLessOrEqual28[31]	expected 0 items, got 1: [boolean false]
-testLessOrEqual/testLessOrEqual30[33]	expected 0 items, got 1: [boolean true]
-testGreatorOrEqual/testGreatorOrEqual29[32]	expected 0 items, got 1: [boolean true]
 testGreaterThan/testGreaterThan29[32]	expected 0 items, got 1: [boolean true]
-testGreaterThan/testGreaterThan30[33]	expected 0 items, got 1: [boolean true]
 testIn/testIn5[5]	no execution error; got [boolean false]
 testContainsCollection/testContainsCollectionEmpty1[5]	expected 1 items, got 0: []
 testContainsCollection/testContainsCollectionEmpty2[6]	expected 1 items, got 0: []
@@ -217,12 +210,9 @@ testQuantityArithmetic/testQuantityArithmetic42[42]	expected 1 items, got 0: []
 testQuantityArithmetic/testQuantityArithmetic43[43]	expected 1 items, got 0: []
 testQuantityArithmetic/testQuantityArithmetic44[44]	expected 1 items, got 0: []
 testQuantityArithmetic/testQuantityArithmetic45[45]	expected 1 items, got 0: []
-testSystemQuantity/testSystemQuantity10[10]	expected 1 items, got 0: []
-testSystemQuantity/testSystemQuantity11[11]	expected 1 items, got 0: []
 testSystemQuantity/testSystemQuantity16[16]	item 0: expected d, got days
-testSystemQuantity/testSystemQuantity19[19]	expected 1 items, got 0: []
-testSystemQuantity/testSystemQuantity22[22]	expected 1 items, got 0: []
-testSystemQuantity/testQuantityUnitOnly1[24]	expected 0 items, got 1: [boolean true]
+testSystemQuantity/testSystemQuantity19[19]	item 0: expected a, got year
+testSystemQuantity/testSystemQuantity20[20]	item 0: expected 1 'a', got 1 year
 warnings/defineVariable13	expected 2 warnings, got 0
 warnings/defineVariable14	expected 2 warnings, got 0
 warnings/testCollectionNotEqualEmpty	expected 1 warnings, got 0
