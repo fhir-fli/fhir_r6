@@ -19,9 +19,7 @@ testQuantityUnitComparison/testQuantityNoUnitEquivalent[2]	item 0: expected true
 testLargeExponents/testLargeExponentQtyToString[7]	item 0: expected 1E+999999999 'kg', got 1e999999999 'kg'
 testLargeExponents/testLargeExponentQtyToStringElement[12]	item 0: expected 1E+999999999 'kg', got 1e999999999 'kg'
 testLargeExponents/testSmallExponentQtyToString[14]	item 0: expected 1E-999999999 'kg', got 1e-999999999 'kg'
-testLargeExponents/testLargeExponentDecRound[21]	expected 0 items, got 1: [decimal Infinity]
-testLargeExponents/testHugeRoundPrecision[30]	evaluate: RangeError (fractionDigits): Invalid value: Not in inclusive range 0..20: 2000000000
-testLargeExponents/testNegativeRoundPrecision[31]	evaluate: RangeError (fractionDigits): Invalid value: Not in inclusive range 0..20: -1
+testLargeExponents/testNegativeRoundPrecision[31]	evaluate: PathEngineException: Message: round(): the precision must be >= 0, not -1 Location: (@char 5)
 testLessOrEqual/testLessOrEqual28[31]	expected 0 items, got 1: [boolean false]
 testGreaterThan/testGreaterThan29[32]	expected 0 items, got 1: [boolean true]
 testIn/testIn5[5]	no execution error; got [boolean false]
