@@ -7,12 +7,6 @@ testDistinct/testDistinct29[29]	expected 0 items, got 1: [boolean true]
 testDistinct/testDistinct36[36]	expected 0 items, got 2: [date 2020, date 2020-01-01]
 testContentReference/testContentReference3[3]	check: PathEngineException: Message: FHIRPATH_UNKNOWN_TYPE Arguments: [0]: (String) http://hl7.org/fhir/StructureDefinition/Questionnaire.item.item, [1]: (String) getChildTypesByName#1 Location: (@char 1)
 testIndexer/testIndexer3[3]	evaluate: RangeError (length): Invalid value: Not in inclusive range 0..2: -1
-testEquality/testEqualityNegativeZero1[41]	item 0: expected true, got false
-testEquality/testEqualityNegativeZero2[42]	item 0: expected true, got false
-testEquality/testEqualityNegativeZero3[43]	item 0: expected true, got false
-testEquality/testEqualityNegativeZero4[44]	item 0: expected false, got true
-testComplexEquality/testComplexEquality21[21]	item 0: expected false, got true
-testComplexEquality/testComplexEquality45[45]	item 0: expected true, got false
 testLessThan/testLessThan29[32]	expected 0 items, got 1: [boolean false]
 testQuantityUnitComparison/testQuantityNoUnitEqual[1]	expected 1 items, got 0: []
 testQuantityUnitComparison/testQuantityNoUnitEquivalent[2]	item 0: expected true, got false
