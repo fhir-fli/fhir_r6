@@ -1,6 +1,5 @@
 defineVariable/defineVariable19[19]	check: PathEngineException: Message: FHIRPATH_UNKNOWN_CONSTANT Arguments: [0]: (String) %ppp Location: (@char 117)
 testLiterals/testLiteralUnicodeInvalid[71]	parsed; expected a syntax error
-testLiterals/testIntegerBooleanNotTrue[81]	item 0: expected true, got false
 testTypes/testStringLiteralConvertsToIntegerTooSmall[29]	item 0: expected false, got true
 testSubSetOf/testSubSetOf3[3]	input explanationofbenefit-example.json does not load: Null check operator used on a null value
 testDistinct/testDistinct29[29]	expected 0 items, got 1: [boolean true]
