@@ -46,7 +46,6 @@ TerminologyTests/txTest02[2]	parse: FHIRLexerException: Error @1, 27: The name v
 TerminologyTests/txTest03[3]	parse: FHIRLexerException: Error @1, 26: The name translate is not a known function name
 HTMLChecks/htmlTest06[6]	item 0: expected false, got true
 HTMLChecks/htmlTest07[7]	item 0: expected false, got true
-isSemanticChecks/isGuardXorBad2[28]	expected 0 items, got 1: [boolean false]
 documentFunctions/testSection1[2]	parse: FHIRLexerException: Error @1, 16: The name section is not a known function name
 documentFunctions/testSection2[3]	parse: FHIRLexerException: Error @1, 16: The name section is not a known function name
 documentFunctions/testSection3[4]	parse: FHIRLexerException: Error @1, 16: The name section is not a known function name
