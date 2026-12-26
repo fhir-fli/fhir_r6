@@ -30,9 +30,7 @@ enum KindBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static KindBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static KindBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -40,9 +38,7 @@ enum KindBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static KindBuilderEnum? fromString(
-    String? value,
-  ) {
+  static KindBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

@@ -75,7 +75,11 @@ class CodeSystem extends MetadataResource {
     Map<String, dynamic> json,
   ) {
     return CodeSystem(
-      id: JsonParser.parsePrimitive<FhirId>(json, 'id', FhirId.fromJson),
+      id: JsonParser.parsePrimitive<FhirId>(
+        json,
+        'id',
+        FhirId.fromJson,
+      ),
       meta: JsonParser.parseObject<FhirMeta>(
         json,
         'meta',

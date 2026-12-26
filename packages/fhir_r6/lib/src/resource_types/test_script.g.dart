@@ -43,7 +43,7 @@ abstract class $TestScriptCopyWith<T> extends $CanonicalResourceCopyWith<T> {
     TestScriptSetup? setup,
     List<TestScriptTest>? test,
     TestScriptTeardown? teardown,
-    List<TestScriptCommon>? common,
+    List<TestScriptCommon1>? common,
     bool? disallowExtensions,
   });
 }
@@ -190,7 +190,7 @@ class _$TestScriptCopyWithImpl<T> implements $TestScriptCopyWith<T> {
             : teardown as TestScriptTeardown?,
         common: identical(common, fhirSentinel)
             ? _value.common
-            : common as List<TestScriptCommon>?,
+            : common as List<TestScriptCommon1>?,
       ),
     );
   }
@@ -1371,7 +1371,7 @@ abstract class $TestScriptTestCopyWith<T> extends $BackboneElementCopyWith<T> {
     List<FhirExtension>? modifierExtension,
     FhirString? name,
     FhirString? description,
-    List<TestScriptAction>? action,
+    List<TestScriptAction1>? action,
     bool? disallowExtensions,
   });
 }
@@ -1407,7 +1407,7 @@ class _$TestScriptTestCopyWithImpl<T> implements $TestScriptTestCopyWith<T> {
             : description as FhirString?,
         action: identical(action, fhirSentinel)
             ? _value.action
-            : action as List<TestScriptAction>?,
+            : action as List<TestScriptAction1>?,
         disallowExtensions: identical(disallowExtensions, fhirSentinel)
             ? _value.disallowExtensions
             : disallowExtensions as bool?,
@@ -1496,7 +1496,7 @@ abstract class $TestScriptTeardownCopyWith<T>
     FhirString? id,
     List<FhirExtension>? extension_,
     List<FhirExtension>? modifierExtension,
-    List<TestScriptAction>? action,
+    List<TestScriptAction2>? action,
     bool? disallowExtensions,
   });
 }
@@ -1527,7 +1527,7 @@ class _$TestScriptTeardownCopyWithImpl<T>
             : modifierExtension as List<FhirExtension>?,
         action: identical(action, fhirSentinel)
             ? _value.action
-            : (action as List<TestScriptAction>?) ?? _value.action,
+            : (action as List<TestScriptAction2>?) ?? _value.action,
         disallowExtensions: identical(disallowExtensions, fhirSentinel)
             ? _value.disallowExtensions
             : disallowExtensions as bool?,
@@ -1614,8 +1614,8 @@ abstract class $TestScriptCommon1CopyWith<T>
     FhirId? key,
     FhirString? name,
     FhirString? description,
-    List<TestScriptParameter>? parameter,
-    List<TestScriptAction>? action,
+    List<TestScriptParameter1>? parameter,
+    List<TestScriptAction3>? action,
     bool? disallowExtensions,
   });
 }
@@ -1657,10 +1657,10 @@ class _$TestScriptCommon1CopyWithImpl<T>
             : description as FhirString?,
         parameter: identical(parameter, fhirSentinel)
             ? _value.parameter
-            : parameter as List<TestScriptParameter>?,
+            : parameter as List<TestScriptParameter1>?,
         action: identical(action, fhirSentinel)
             ? _value.action
-            : (action as List<TestScriptAction>?) ?? _value.action,
+            : (action as List<TestScriptAction3>?) ?? _value.action,
         disallowExtensions: identical(disallowExtensions, fhirSentinel)
             ? _value.disallowExtensions
             : disallowExtensions as bool?,

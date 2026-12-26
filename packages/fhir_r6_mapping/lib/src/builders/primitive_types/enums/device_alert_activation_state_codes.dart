@@ -30,9 +30,7 @@ enum DeviceAlertActivationStateCodesBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static DeviceAlertActivationStateCodesBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static DeviceAlertActivationStateCodesBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -40,9 +38,7 @@ enum DeviceAlertActivationStateCodesBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static DeviceAlertActivationStateCodesBuilderEnum? fromString(
-    String? value,
-  ) {
+  static DeviceAlertActivationStateCodesBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

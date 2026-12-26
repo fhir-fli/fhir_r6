@@ -40,9 +40,7 @@ enum PatchMimeTypesBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static PatchMimeTypesBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static PatchMimeTypesBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -50,9 +48,7 @@ enum PatchMimeTypesBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static PatchMimeTypesBuilderEnum? fromString(
-    String? value,
-  ) {
+  static PatchMimeTypesBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

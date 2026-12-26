@@ -697,7 +697,7 @@ abstract class $ClaimResponseAddItemCopyWith<T>
     List<FhirPositiveInt>? noteNumber,
     ClaimResponseReviewOutcome? reviewOutcome,
     List<ClaimResponseAdjudication>? adjudication,
-    List<ClaimResponseDetail>? detail,
+    List<ClaimResponseDetail1>? detail,
     bool? disallowExtensions,
   });
 }
@@ -812,7 +812,7 @@ class _$ClaimResponseAddItemCopyWithImpl<T>
             : adjudication as List<ClaimResponseAdjudication>?,
         detail: identical(detail, fhirSentinel)
             ? _value.detail
-            : detail as List<ClaimResponseDetail>?,
+            : detail as List<ClaimResponseDetail1>?,
         disallowExtensions: identical(disallowExtensions, fhirSentinel)
             ? _value.disallowExtensions
             : disallowExtensions as bool?,
@@ -909,7 +909,7 @@ abstract class $ClaimResponseDetail1CopyWith<T>
     List<FhirPositiveInt>? noteNumber,
     ClaimResponseReviewOutcome? reviewOutcome,
     List<ClaimResponseAdjudication>? adjudication,
-    List<ClaimResponseSubDetail>? subDetail,
+    List<ClaimResponseSubDetail1>? subDetail,
     bool? disallowExtensions,
   });
 }
@@ -988,7 +988,7 @@ class _$ClaimResponseDetail1CopyWithImpl<T>
             : adjudication as List<ClaimResponseAdjudication>?,
         subDetail: identical(subDetail, fhirSentinel)
             ? _value.subDetail
-            : subDetail as List<ClaimResponseSubDetail>?,
+            : subDetail as List<ClaimResponseSubDetail1>?,
         disallowExtensions: identical(disallowExtensions, fhirSentinel)
             ? _value.disallowExtensions
             : disallowExtensions as bool?,

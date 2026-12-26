@@ -31,8 +31,7 @@ enum DeviceDefinitionRegulatoryIdentifierTypeBuilderEnum {
 
   /// Converts a string/JSON value to the corresponding enum value.
   static DeviceDefinitionRegulatoryIdentifierTypeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+      dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -41,8 +40,7 @@ enum DeviceDefinitionRegulatoryIdentifierTypeBuilderEnum {
 
   /// Converts a string to the corresponding enum value.
   static DeviceDefinitionRegulatoryIdentifierTypeBuilderEnum? fromString(
-    String? value,
-  ) {
+      String? value) {
     if (value == null) {
       return null;
     }

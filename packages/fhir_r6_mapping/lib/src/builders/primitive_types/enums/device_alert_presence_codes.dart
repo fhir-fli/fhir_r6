@@ -35,9 +35,7 @@ enum DeviceAlertPresenceCodesBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static DeviceAlertPresenceCodesBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static DeviceAlertPresenceCodesBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -45,9 +43,7 @@ enum DeviceAlertPresenceCodesBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static DeviceAlertPresenceCodesBuilderEnum? fromString(
-    String? value,
-  ) {
+  static DeviceAlertPresenceCodesBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

@@ -145,7 +145,11 @@ class FhirExtension extends DataType {
             ),
           )
           .toList(),
-      url: JsonParser.parsePrimitive<FhirUri>(json, 'url', FhirUri.fromJson)!,
+      url: JsonParser.parsePrimitive<FhirUri>(
+        json,
+        'url',
+        FhirUri.fromJson,
+      )!,
       valueX: JsonParser.parsePolymorphic<ValueXExtension>(
         json,
         {

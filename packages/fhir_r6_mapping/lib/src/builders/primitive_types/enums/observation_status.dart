@@ -70,9 +70,7 @@ enum ObservationStatusBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static ObservationStatusBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static ObservationStatusBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -80,9 +78,7 @@ enum ObservationStatusBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static ObservationStatusBuilderEnum? fromString(
-    String? value,
-  ) {
+  static ObservationStatusBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

@@ -50,9 +50,7 @@ enum VerificationResultStatusBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static VerificationResultStatusBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static VerificationResultStatusBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -60,9 +58,7 @@ enum VerificationResultStatusBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static VerificationResultStatusBuilderEnum? fromString(
-    String? value,
-  ) {
+  static VerificationResultStatusBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

@@ -35,9 +35,7 @@ enum EvidenceVariableRoleBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static EvidenceVariableRoleBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static EvidenceVariableRoleBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -45,9 +43,7 @@ enum EvidenceVariableRoleBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static EvidenceVariableRoleBuilderEnum? fromString(
-    String? value,
-  ) {
+  static EvidenceVariableRoleBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

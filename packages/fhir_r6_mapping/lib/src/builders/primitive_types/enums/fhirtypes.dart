@@ -1190,9 +1190,7 @@ enum FHIRTypesBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static FHIRTypesBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static FHIRTypesBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -1200,9 +1198,7 @@ enum FHIRTypesBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static FHIRTypesBuilderEnum? fromString(
-    String? value,
-  ) {
+  static FHIRTypesBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

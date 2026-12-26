@@ -30,9 +30,7 @@ enum FormularyItemStatusCodesBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static FormularyItemStatusCodesBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static FormularyItemStatusCodesBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -40,9 +38,7 @@ enum FormularyItemStatusCodesBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static FormularyItemStatusCodesBuilderEnum? fromString(
-    String? value,
-  ) {
+  static FormularyItemStatusCodesBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

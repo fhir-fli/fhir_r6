@@ -368,7 +368,7 @@ abstract class $CapabilityStatementRestCopyWith<T>
     FhirMarkdown? documentation,
     CapabilityStatementSecurity? security,
     List<CapabilityStatementResource>? resource,
-    List<CapabilityStatementInteraction>? interaction,
+    List<CapabilityStatementInteraction1>? interaction,
     List<CapabilityStatementSearchParam>? searchParam,
     List<CapabilityStatementOperation>? operation,
     List<FhirCanonical>? compartment,
@@ -421,7 +421,7 @@ class _$CapabilityStatementRestCopyWithImpl<T>
             : resource as List<CapabilityStatementResource>?,
         interaction: identical(interaction, fhirSentinel)
             ? _value.interaction
-            : interaction as List<CapabilityStatementInteraction>?,
+            : interaction as List<CapabilityStatementInteraction1>?,
         searchParam: identical(searchParam, fhirSentinel)
             ? _value.searchParam
             : searchParam as List<CapabilityStatementSearchParam>?,

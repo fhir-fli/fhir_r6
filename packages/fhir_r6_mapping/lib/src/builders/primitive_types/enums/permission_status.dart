@@ -35,9 +35,7 @@ enum PermissionStatusBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static PermissionStatusBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static PermissionStatusBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -45,9 +43,7 @@ enum PermissionStatusBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static PermissionStatusBuilderEnum? fromString(
-    String? value,
-  ) {
+  static PermissionStatusBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

@@ -49,7 +49,11 @@ class MeasureReport extends DomainResource {
     Map<String, dynamic> json,
   ) {
     return MeasureReport(
-      id: JsonParser.parsePrimitive<FhirId>(json, 'id', FhirId.fromJson),
+      id: JsonParser.parsePrimitive<FhirId>(
+        json,
+        'id',
+        FhirId.fromJson,
+      ),
       meta: JsonParser.parseObject<FhirMeta>(
         json,
         'meta',
@@ -2451,8 +2455,8 @@ class MeasureReportStratum extends BackboneElement {
           )
           .toList(),
       population: (json['population'] as List<dynamic>?)
-          ?.map<MeasureReportPopulation>(
-            (v) => MeasureReportPopulation.fromJson(
+          ?.map<MeasureReportPopulation1>(
+            (v) => MeasureReportPopulation1.fromJson(
               {...v as Map<String, dynamic>},
             ),
           )
@@ -2544,7 +2548,7 @@ class MeasureReportStratum extends BackboneElement {
   /// The populations that make up the stratum, one for each type of
   /// population appropriate to the measure. For each stratifier, systems MAY
   /// provide population breakdowns in addition to the stratified scores.
-  final List<MeasureReportPopulation>? population;
+  final List<MeasureReportPopulation1>? population;
 
   /// [measureScoreX]
   /// The measure score for this stratum, calculated as appropriate for the
@@ -2853,7 +2857,7 @@ class MeasureReportStratum extends BackboneElement {
     )) {
       return false;
     }
-    if (!FhirBase.listEquals<MeasureReportPopulation>(
+    if (!FhirBase.listEquals<MeasureReportPopulation1>(
       population,
       o.population,
     )) {

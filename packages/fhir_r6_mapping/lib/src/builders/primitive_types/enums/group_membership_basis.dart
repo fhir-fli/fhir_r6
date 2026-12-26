@@ -30,9 +30,7 @@ enum GroupMembershipBasisBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static GroupMembershipBasisBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static GroupMembershipBasisBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -40,9 +38,7 @@ enum GroupMembershipBasisBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static GroupMembershipBasisBuilderEnum? fromString(
-    String? value,
-  ) {
+  static GroupMembershipBasisBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

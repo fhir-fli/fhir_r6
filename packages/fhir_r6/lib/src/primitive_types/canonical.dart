@@ -37,7 +37,7 @@ class FhirCanonical extends FhirUri
         ArtifactXArtifactAssessment,
         TargetXArtifactAssessmentRelatesTo,
         TargetXCitationRelatesTo,
-        TargetXCitationRelatesTo1,
+        TargetXCitationCitedArtifactRelatesTo,
         TargetXCompositionRelatesTo,
         TargetXEvidenceRelatesTo,
         TargetXEvidenceVariableRelatesTo,

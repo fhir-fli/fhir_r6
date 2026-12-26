@@ -615,9 +615,7 @@ enum LinkRelationTypesBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static LinkRelationTypesBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static LinkRelationTypesBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -625,9 +623,7 @@ enum LinkRelationTypesBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static LinkRelationTypesBuilderEnum? fromString(
-    String? value,
-  ) {
+  static LinkRelationTypesBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

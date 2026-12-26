@@ -304,9 +304,9 @@ abstract class $TestPlanTestCaseCopyWith<T>
     FhirId? key,
     FhirMarkdown? description,
     FhirInteger? sequence,
-    List<TestPlanScope>? scope,
+    List<TestPlanScope1>? scope,
     List<TestPlanRequirement>? requirement,
-    List<TestPlanDependency>? dependency,
+    List<TestPlanDependency1>? dependency,
     List<TestPlanTestRun>? testRun,
     List<TestPlanTestData>? testData,
     List<TestPlanAssertion>? assertion,
@@ -359,13 +359,13 @@ class _$TestPlanTestCaseCopyWithImpl<T>
             : sequence as FhirInteger?,
         scope: identical(scope, fhirSentinel)
             ? _value.scope
-            : scope as List<TestPlanScope>?,
+            : scope as List<TestPlanScope1>?,
         requirement: identical(requirement, fhirSentinel)
             ? _value.requirement
             : requirement as List<TestPlanRequirement>?,
         dependency: identical(dependency, fhirSentinel)
             ? _value.dependency
-            : dependency as List<TestPlanDependency>?,
+            : dependency as List<TestPlanDependency1>?,
         testRun: identical(testRun, fhirSentinel)
             ? _value.testRun
             : testRun as List<TestPlanTestRun>?,
@@ -400,7 +400,7 @@ abstract class $TestPlanScope1CopyWith<T> extends $BackboneElementCopyWith<T> {
     FhirString? id,
     List<FhirExtension>? extension_,
     List<FhirExtension>? modifierExtension,
-    ArtifactXTestPlanScope? artifactX,
+    ArtifactXTestPlanTestCaseScope? artifactX,
     bool? disallowExtensions,
   });
 }
@@ -430,7 +430,8 @@ class _$TestPlanScope1CopyWithImpl<T> implements $TestPlanScope1CopyWith<T> {
             : modifierExtension as List<FhirExtension>?,
         artifactX: identical(artifactX, fhirSentinel)
             ? _value.artifactX
-            : (artifactX as ArtifactXTestPlanScope?) ?? _value.artifactX,
+            : (artifactX as ArtifactXTestPlanTestCaseScope?) ??
+                _value.artifactX,
         disallowExtensions: identical(disallowExtensions, fhirSentinel)
             ? _value.disallowExtensions
             : disallowExtensions as bool?,

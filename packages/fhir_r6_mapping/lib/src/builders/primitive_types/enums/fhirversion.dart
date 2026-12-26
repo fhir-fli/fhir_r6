@@ -325,9 +325,7 @@ enum FHIRVersionBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static FHIRVersionBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static FHIRVersionBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -335,9 +333,7 @@ enum FHIRVersionBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static FHIRVersionBuilderEnum? fromString(
-    String? value,
-  ) {
+  static FHIRVersionBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

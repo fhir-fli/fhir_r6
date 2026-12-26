@@ -50,9 +50,7 @@ enum DeviceUsageStatusBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static DeviceUsageStatusBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static DeviceUsageStatusBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -60,9 +58,7 @@ enum DeviceUsageStatusBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static DeviceUsageStatusBuilderEnum? fromString(
-    String? value,
-  ) {
+  static DeviceUsageStatusBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

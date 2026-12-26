@@ -180,9 +180,7 @@ enum IssueTypeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static IssueTypeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static IssueTypeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -190,9 +188,7 @@ enum IssueTypeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static IssueTypeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static IssueTypeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

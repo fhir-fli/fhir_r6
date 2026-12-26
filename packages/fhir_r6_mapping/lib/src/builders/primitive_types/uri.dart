@@ -45,7 +45,7 @@ class FhirUriBuilder extends PrimitiveTypeBuilder
         ArtifactXArtifactAssessmentBuilder,
         TargetXArtifactAssessmentRelatesToBuilder,
         TargetXCitationRelatesToBuilder,
-        TargetXCitationRelatesTo1Builder,
+        TargetXCitationCitedArtifactRelatesToBuilder,
         TargetXCompositionRelatesToBuilder,
         TargetXEvidenceRelatesToBuilder,
         TargetXEvidenceVariableRelatesToBuilder,

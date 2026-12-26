@@ -32,6 +32,13 @@ void testFile(String key, StructureMapParser parser) {
     final structureMapJson = structureMap.toJson()
       ..remove('text')
       ..remove('meta');
+    final javaId = _idNotFromJava[key.split('/').last];
+    if (javaId != null) {
+      test('$key id is makeId(name)', () {
+        expect(structureMapJson['id'], javaId);
+      });
+      realStructureMap['id'] = javaId;
+    }
 
     final equals = const DeepCollectionEquality()
         .equals(realStructureMap, structureMapJson);
@@ -52,3 +59,13 @@ void testFile(String key, StructureMapParser parser) {
 
 String prettyJson(Map<String, dynamic> map) =>
     const JsonEncoder.withIndent('    ').convert(map);
+
+/// Maps with no id line, whose id fhir_mapping makes with HL7's
+/// Utilities.makeId(name) (fhir_mapping 0.13.4). makeId keeps only
+/// a-z, A-Z, 0-9, '-' and '.', so it drops the underscore the published id
+/// keeps; fhir_mapping's own parser_test pins the same file.
+const _idNotFromJava = <String, String>{
+  'AllergyIntoleranceEncounter-associatedEncounter-Extension-3to4.json':
+      'R3toR5conversionforCareConnectAllergyIntoleranceencounter-'
+          'associatedEncounterextension',
+};

@@ -95,9 +95,7 @@ enum QuestionnaireItemTypeUsableBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static QuestionnaireItemTypeUsableBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static QuestionnaireItemTypeUsableBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -105,9 +103,7 @@ enum QuestionnaireItemTypeUsableBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static QuestionnaireItemTypeUsableBuilderEnum? fromString(
-    String? value,
-  ) {
+  static QuestionnaireItemTypeUsableBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }
