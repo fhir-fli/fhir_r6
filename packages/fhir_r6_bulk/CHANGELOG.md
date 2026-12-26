@@ -1,5 +1,10 @@
 # fhir_r6_bulk
 
+## [0.19.0]
+
+- Requires fhir_r6 0.19.0: backbone fields use the class of their own path (see the fhir_r6 changelog).
+- No code change.
+
 ## [0.18.0]
 
 - Requires fhir_r6 0.18.0: resource `id` is `FhirId`, `Extension.url` is `FhirUri`.
