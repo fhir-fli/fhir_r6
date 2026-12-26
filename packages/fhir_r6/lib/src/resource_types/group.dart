@@ -77,11 +77,7 @@ class FhirGroup extends DomainResource {
     Map<String, dynamic> json,
   ) {
     return FhirGroup(
-      id: JsonParser.parsePrimitive<FhirString>(
-        json,
-        'id',
-        FhirString.fromJson,
-      ),
+      id: JsonParser.parsePrimitive<FhirId>(json, 'id', FhirId.fromJson),
       meta: JsonParser.parseObject<FhirMeta>(
         json,
         'meta',

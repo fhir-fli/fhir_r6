@@ -74,10 +74,10 @@ class ProvenanceBuilder extends DomainResourceBuilder {
   ) {
     const objectPath = 'Provenance';
     return ProvenanceBuilder(
-      id: JsonParser.parsePrimitive<FhirStringBuilder>(
+      id: JsonParser.parsePrimitive<FhirIdBuilder>(
         json,
         'id',
-        FhirStringBuilder.fromJson,
+        FhirIdBuilder.fromJson,
         '$objectPath.id',
       ),
       meta: JsonParser.parseObject<FhirMetaBuilder>(
@@ -605,14 +605,14 @@ class ProvenanceBuilder extends DomainResourceBuilder {
     switch (childName) {
       case 'id':
         {
-          if (child is FhirStringBuilder) {
+          if (child is FhirIdBuilder) {
             id = child;
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
             try {
               final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
+              final converted = FhirIdBuilder.tryParse(stringValue);
               if (converted != null) {
                 id = converted;
                 return;
@@ -994,7 +994,7 @@ class ProvenanceBuilder extends DomainResourceBuilder {
   List<String> typeByElementName(String fieldName) {
     switch (fieldName) {
       case 'id':
-        return ['FhirStringBuilder'];
+        return ['FhirIdBuilder'];
       case 'meta':
         return ['FhirMetaBuilder'];
       case 'implicitRules':
@@ -1057,7 +1057,7 @@ class ProvenanceBuilder extends DomainResourceBuilder {
     switch (propertyName) {
       case 'id':
         {
-          id = FhirStringBuilder.empty();
+          id = FhirIdBuilder.empty();
           return;
         }
       case 'meta':
@@ -1181,7 +1181,7 @@ class ProvenanceBuilder extends DomainResourceBuilder {
   ProvenanceBuilder clone() => throw UnimplementedError();
   @override
   ProvenanceBuilder copyWith({
-    FhirStringBuilder? id,
+    FhirIdBuilder? id,
     FhirMetaBuilder? meta,
     FhirUriBuilder? implicitRules,
     AllLanguagesBuilder? language,

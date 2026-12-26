@@ -9,7 +9,7 @@ part of 'formulary_item.dart';
 abstract class $FormularyItemCopyWith<T> extends $DomainResourceCopyWith<T> {
   @override
   T call({
-    FhirString? id,
+    FhirId? id,
     FhirMeta? meta,
     FhirUri? implicitRules,
     AllLanguages? language,
@@ -47,7 +47,7 @@ class _$FormularyItemCopyWithImpl<T> implements $FormularyItemCopyWith<T> {
   }) {
     return _then(
       FormularyItem(
-        id: identical(id, fhirSentinel) ? _value.id : id as FhirString?,
+        id: identical(id, fhirSentinel) ? _value.id : id as FhirId?,
         meta: identical(meta, fhirSentinel) ? _value.meta : meta as FhirMeta?,
         implicitRules: identical(implicitRules, fhirSentinel)
             ? _value.implicitRules

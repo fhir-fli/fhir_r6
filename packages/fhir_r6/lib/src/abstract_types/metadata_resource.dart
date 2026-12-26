@@ -148,7 +148,7 @@ abstract class $MetadataResourceCopyWith<T>
     extends $CanonicalResourceCopyWith<T> {
   @override
   T call({
-    FhirString? id,
+    FhirId? id,
     FhirMeta? meta,
     FhirUri? implicitRules,
     AllLanguages? language,

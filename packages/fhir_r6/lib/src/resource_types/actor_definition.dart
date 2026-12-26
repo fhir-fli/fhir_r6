@@ -59,11 +59,7 @@ class ActorDefinition extends CanonicalResource {
     Map<String, dynamic> json,
   ) {
     return ActorDefinition(
-      id: JsonParser.parsePrimitive<FhirString>(
-        json,
-        'id',
-        FhirString.fromJson,
-      ),
+      id: JsonParser.parsePrimitive<FhirId>(json, 'id', FhirId.fromJson),
       meta: JsonParser.parseObject<FhirMeta>(
         json,
         'meta',

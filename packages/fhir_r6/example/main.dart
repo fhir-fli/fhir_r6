@@ -4,7 +4,7 @@ import 'package:fhir_r6/fhir_r6.dart';
 
 void main() {
   final patient = Patient(
-    id: FhirString('123'),
+    id: FhirId('123'),
     name: [
       HumanName(
         family: 'Doe'.toFhirString,
