@@ -30,9 +30,7 @@ enum OperationParameterScopeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static OperationParameterScopeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static OperationParameterScopeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -40,9 +38,7 @@ enum OperationParameterScopeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static OperationParameterScopeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static OperationParameterScopeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

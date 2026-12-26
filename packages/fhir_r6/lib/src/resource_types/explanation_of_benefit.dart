@@ -79,7 +79,11 @@ class ExplanationOfBenefit extends DomainResource {
     Map<String, dynamic> json,
   ) {
     return ExplanationOfBenefit(
-      id: JsonParser.parsePrimitive<FhirId>(json, 'id', FhirId.fromJson),
+      id: JsonParser.parsePrimitive<FhirId>(
+        json,
+        'id',
+        FhirId.fromJson,
+      ),
       meta: JsonParser.parseObject<FhirMeta>(
         json,
         'meta',
@@ -8769,8 +8773,8 @@ class ExplanationOfBenefitAddItem extends BackboneElement {
         Money.fromJson,
       ),
       bodySite: (json['bodySite'] as List<dynamic>?)
-          ?.map<ExplanationOfBenefitBodySite>(
-            (v) => ExplanationOfBenefitBodySite.fromJson(
+          ?.map<ExplanationOfBenefitBodySite1>(
+            (v) => ExplanationOfBenefitBodySite1.fromJson(
               {...v as Map<String, dynamic>},
             ),
           )
@@ -8793,8 +8797,8 @@ class ExplanationOfBenefitAddItem extends BackboneElement {
           )
           .toList(),
       detail: (json['detail'] as List<dynamic>?)
-          ?.map<ExplanationOfBenefitDetail>(
-            (v) => ExplanationOfBenefitDetail.fromJson(
+          ?.map<ExplanationOfBenefitDetail1>(
+            (v) => ExplanationOfBenefitDetail1.fromJson(
               {...v as Map<String, dynamic>},
             ),
           )
@@ -8963,7 +8967,7 @@ class ExplanationOfBenefitAddItem extends BackboneElement {
 
   /// [bodySite]
   /// Physical location where the service is performed or applies.
-  final List<ExplanationOfBenefitBodySite>? bodySite;
+  final List<ExplanationOfBenefitBodySite1>? bodySite;
 
   /// [noteNumber]
   /// The numbers associated with notes below which apply to the adjudication
@@ -8981,7 +8985,7 @@ class ExplanationOfBenefitAddItem extends BackboneElement {
 
   /// [detail]
   /// The second-tier service adjudications for payor added services.
-  final List<ExplanationOfBenefitDetail>? detail;
+  final List<ExplanationOfBenefitDetail1>? detail;
   @override
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -9517,7 +9521,7 @@ class ExplanationOfBenefitAddItem extends BackboneElement {
     )) {
       return false;
     }
-    if (!FhirBase.listEquals<ExplanationOfBenefitBodySite>(
+    if (!FhirBase.listEquals<ExplanationOfBenefitBodySite1>(
       bodySite,
       o.bodySite,
     )) {
@@ -9541,7 +9545,7 @@ class ExplanationOfBenefitAddItem extends BackboneElement {
     )) {
       return false;
     }
-    if (!FhirBase.listEquals<ExplanationOfBenefitDetail>(
+    if (!FhirBase.listEquals<ExplanationOfBenefitDetail1>(
       detail,
       o.detail,
     )) {
@@ -9987,8 +9991,8 @@ class ExplanationOfBenefitDetail1 extends BackboneElement {
           )
           .toList(),
       subDetail: (json['subDetail'] as List<dynamic>?)
-          ?.map<ExplanationOfBenefitSubDetail>(
-            (v) => ExplanationOfBenefitSubDetail.fromJson(
+          ?.map<ExplanationOfBenefitSubDetail1>(
+            (v) => ExplanationOfBenefitSubDetail1.fromJson(
               {...v as Map<String, dynamic>},
             ),
           )
@@ -10119,7 +10123,7 @@ class ExplanationOfBenefitDetail1 extends BackboneElement {
 
   /// [subDetail]
   /// The third-tier service adjudications for payor added services.
-  final List<ExplanationOfBenefitSubDetail>? subDetail;
+  final List<ExplanationOfBenefitSubDetail1>? subDetail;
   @override
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -10508,7 +10512,7 @@ class ExplanationOfBenefitDetail1 extends BackboneElement {
     )) {
       return false;
     }
-    if (!FhirBase.listEquals<ExplanationOfBenefitSubDetail>(
+    if (!FhirBase.listEquals<ExplanationOfBenefitSubDetail1>(
       subDetail,
       o.subDetail,
     )) {

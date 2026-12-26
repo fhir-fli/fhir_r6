@@ -37,7 +37,11 @@ class MolecularDefinition extends DomainResource {
     Map<String, dynamic> json,
   ) {
     return MolecularDefinition(
-      id: JsonParser.parsePrimitive<FhirId>(json, 'id', FhirId.fromJson),
+      id: JsonParser.parsePrimitive<FhirId>(
+        json,
+        'id',
+        FhirId.fromJson,
+      ),
       meta: JsonParser.parseObject<FhirMeta>(
         json,
         'meta',
@@ -4758,10 +4762,10 @@ class MolecularDefinitionExtracted extends BackboneElement {
         Reference.fromJson,
       )!,
       coordinateInterval:
-          JsonParser.parseObject<MolecularDefinitionCoordinateInterval>(
+          JsonParser.parseObject<MolecularDefinitionCoordinateInterval1>(
         json,
         'coordinateInterval',
-        MolecularDefinitionCoordinateInterval.fromJson,
+        MolecularDefinitionCoordinateInterval1.fromJson,
       ),
       reverseComplement: JsonParser.parsePrimitive<FhirBoolean>(
         json,
@@ -4823,7 +4827,7 @@ class MolecularDefinitionExtracted extends BackboneElement {
   /// [coordinateInterval]
   /// The interval on startingMolecule that defines the portion to be
   /// extracted in order to create the intended entity.
-  final MolecularDefinitionCoordinateInterval? coordinateInterval;
+  final MolecularDefinitionCoordinateInterval1? coordinateInterval;
 
   /// [reverseComplement]
   /// A flag that indicates whether the extracted sequence should be reverse
@@ -5101,10 +5105,10 @@ class MolecularDefinitionCoordinateInterval1 extends BackboneElement {
           )
           .toList(),
       coordinateSystem:
-          JsonParser.parseObject<MolecularDefinitionCoordinateSystem>(
+          JsonParser.parseObject<MolecularDefinitionCoordinateSystem1>(
         json,
         'coordinateSystem',
-        MolecularDefinitionCoordinateSystem.fromJson,
+        MolecularDefinitionCoordinateSystem1.fromJson,
       ),
       startX: JsonParser.parsePolymorphic<
           StartXMolecularDefinitionRepresentationExtractedCoordinateInterval>(
@@ -5170,7 +5174,7 @@ class MolecularDefinitionCoordinateInterval1 extends BackboneElement {
   /// [coordinateSystem]
   /// The coordinate system used to define the location, which may vary
   /// depending on application or context of use.
-  final MolecularDefinitionCoordinateSystem? coordinateSystem;
+  final MolecularDefinitionCoordinateSystem1? coordinateSystem;
 
   /// [startX]
   /// The start location of the interval expressed as a precise coordinate
@@ -7030,10 +7034,10 @@ class MolecularDefinitionEdit extends BackboneElement {
         FhirInteger.fromJson,
       ),
       coordinateInterval:
-          JsonParser.parseObject<MolecularDefinitionCoordinateInterval>(
+          JsonParser.parseObject<MolecularDefinitionCoordinateInterval2>(
         json,
         'coordinateInterval',
-        MolecularDefinitionCoordinateInterval.fromJson,
+        MolecularDefinitionCoordinateInterval2.fromJson,
       ),
       replacementMolecule: JsonParser.parseObject<Reference>(
         json,
@@ -7099,7 +7103,7 @@ class MolecularDefinitionEdit extends BackboneElement {
   /// [coordinateInterval]
   /// The interval on startingMolecule that defines the portion to be
   /// extracted in order to create the intended entity.
-  final MolecularDefinitionCoordinateInterval? coordinateInterval;
+  final MolecularDefinitionCoordinateInterval2? coordinateInterval;
 
   /// [replacementMolecule]
   /// The molecular entity that serves as the replacement in the edit
@@ -7400,10 +7404,10 @@ class MolecularDefinitionCoordinateInterval2 extends BackboneElement {
           )
           .toList(),
       coordinateSystem:
-          JsonParser.parseObject<MolecularDefinitionCoordinateSystem>(
+          JsonParser.parseObject<MolecularDefinitionCoordinateSystem2>(
         json,
         'coordinateSystem',
-        MolecularDefinitionCoordinateSystem.fromJson,
+        MolecularDefinitionCoordinateSystem2.fromJson,
       ),
       startX: JsonParser.parsePolymorphic<
           StartXMolecularDefinitionRepresentationRelativeEditCoordinateInterval>(
@@ -7469,7 +7473,7 @@ class MolecularDefinitionCoordinateInterval2 extends BackboneElement {
   /// [coordinateSystem]
   /// The coordinate system used to define the location, which may vary
   /// depending on application or context of use.
-  final MolecularDefinitionCoordinateSystem? coordinateSystem;
+  final MolecularDefinitionCoordinateSystem2? coordinateSystem;
 
   /// [startX]
   /// The start location of the interval expressed as a precise coordinate

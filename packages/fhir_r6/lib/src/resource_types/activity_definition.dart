@@ -114,7 +114,11 @@ class ActivityDefinition extends MetadataResource {
     Map<String, dynamic> json,
   ) {
     return ActivityDefinition(
-      id: JsonParser.parsePrimitive<FhirId>(json, 'id', FhirId.fromJson),
+      id: JsonParser.parsePrimitive<FhirId>(
+        json,
+        'id',
+        FhirId.fromJson,
+      ),
       meta: JsonParser.parseObject<FhirMeta>(
         json,
         'meta',

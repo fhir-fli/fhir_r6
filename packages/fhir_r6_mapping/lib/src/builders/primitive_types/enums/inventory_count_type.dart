@@ -25,9 +25,7 @@ enum InventoryCountTypeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static InventoryCountTypeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static InventoryCountTypeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -35,9 +33,7 @@ enum InventoryCountTypeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static InventoryCountTypeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static InventoryCountTypeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

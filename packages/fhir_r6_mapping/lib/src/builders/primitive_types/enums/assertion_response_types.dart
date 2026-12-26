@@ -235,9 +235,7 @@ enum AssertionResponseTypesBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static AssertionResponseTypesBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static AssertionResponseTypesBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -245,9 +243,7 @@ enum AssertionResponseTypesBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static AssertionResponseTypesBuilderEnum? fromString(
-    String? value,
-  ) {
+  static AssertionResponseTypesBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

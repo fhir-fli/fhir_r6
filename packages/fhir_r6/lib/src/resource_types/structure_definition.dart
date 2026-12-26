@@ -67,7 +67,11 @@ class StructureDefinition extends CanonicalResource {
     Map<String, dynamic> json,
   ) {
     return StructureDefinition(
-      id: JsonParser.parsePrimitive<FhirId>(json, 'id', FhirId.fromJson),
+      id: JsonParser.parsePrimitive<FhirId>(
+        json,
+        'id',
+        FhirId.fromJson,
+      ),
       meta: JsonParser.parseObject<FhirMeta>(
         json,
         'meta',

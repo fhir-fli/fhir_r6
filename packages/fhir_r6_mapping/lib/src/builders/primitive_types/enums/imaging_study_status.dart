@@ -45,9 +45,7 @@ enum ImagingStudyStatusBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static ImagingStudyStatusBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static ImagingStudyStatusBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -55,9 +53,7 @@ enum ImagingStudyStatusBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static ImagingStudyStatusBuilderEnum? fromString(
-    String? value,
-  ) {
+  static ImagingStudyStatusBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

@@ -25,9 +25,7 @@ enum SpecimenCombinedBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static SpecimenCombinedBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static SpecimenCombinedBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -35,9 +33,7 @@ enum SpecimenCombinedBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static SpecimenCombinedBuilderEnum? fromString(
-    String? value,
-  ) {
+  static SpecimenCombinedBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

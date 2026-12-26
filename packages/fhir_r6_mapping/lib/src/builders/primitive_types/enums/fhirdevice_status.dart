@@ -30,9 +30,7 @@ enum FHIRDeviceStatusBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static FHIRDeviceStatusBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static FHIRDeviceStatusBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -40,9 +38,7 @@ enum FHIRDeviceStatusBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static FHIRDeviceStatusBuilderEnum? fromString(
-    String? value,
-  ) {
+  static FHIRDeviceStatusBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

@@ -41,9 +41,7 @@ enum ArtifactAssessmentDispositionBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static ArtifactAssessmentDispositionBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static ArtifactAssessmentDispositionBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -51,9 +49,7 @@ enum ArtifactAssessmentDispositionBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static ArtifactAssessmentDispositionBuilderEnum? fromString(
-    String? value,
-  ) {
+  static ArtifactAssessmentDispositionBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

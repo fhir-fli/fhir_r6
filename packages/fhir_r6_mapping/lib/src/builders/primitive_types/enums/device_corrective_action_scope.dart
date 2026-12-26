@@ -30,9 +30,7 @@ enum DeviceCorrectiveActionScopeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static DeviceCorrectiveActionScopeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static DeviceCorrectiveActionScopeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -40,9 +38,7 @@ enum DeviceCorrectiveActionScopeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static DeviceCorrectiveActionScopeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static DeviceCorrectiveActionScopeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

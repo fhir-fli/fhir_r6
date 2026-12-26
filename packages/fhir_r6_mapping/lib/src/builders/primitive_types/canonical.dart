@@ -38,7 +38,7 @@ class FhirCanonicalBuilder extends FhirUriBuilder
         ArtifactXArtifactAssessmentBuilder,
         TargetXArtifactAssessmentRelatesToBuilder,
         TargetXCitationRelatesToBuilder,
-        TargetXCitationRelatesTo1Builder,
+        TargetXCitationCitedArtifactRelatesToBuilder,
         TargetXCompositionRelatesToBuilder,
         TargetXEvidenceRelatesToBuilder,
         TargetXEvidenceVariableRelatesToBuilder,

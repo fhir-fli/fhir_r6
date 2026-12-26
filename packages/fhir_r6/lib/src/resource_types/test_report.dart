@@ -44,7 +44,11 @@ class TestReport extends DomainResource {
     Map<String, dynamic> json,
   ) {
     return TestReport(
-      id: JsonParser.parsePrimitive<FhirId>(json, 'id', FhirId.fromJson),
+      id: JsonParser.parsePrimitive<FhirId>(
+        json,
+        'id',
+        FhirId.fromJson,
+      ),
       meta: JsonParser.parseObject<FhirMeta>(
         json,
         'meta',
@@ -3038,8 +3042,8 @@ class TestReportTest extends BackboneElement {
         Period.fromJson,
       ),
       action: (json['action'] as List<dynamic>)
-          .map<TestReportAction>(
-            (v) => TestReportAction.fromJson(
+          .map<TestReportAction1>(
+            (v) => TestReportAction1.fromJson(
               {...v as Map<String, dynamic>},
             ),
           )
@@ -3116,7 +3120,7 @@ class TestReportTest extends BackboneElement {
 
   /// [action]
   /// Action would contain either an operation or an assertion.
-  final List<TestReportAction> action;
+  final List<TestReportAction1> action;
 
   /// [log]
   /// A log of the internal execution of the tests, which might be useful for
@@ -3367,7 +3371,7 @@ class TestReportTest extends BackboneElement {
     )) {
       return false;
     }
-    if (!FhirBase.listEquals<TestReportAction>(
+    if (!FhirBase.listEquals<TestReportAction1>(
       action,
       o.action,
     )) {
@@ -3726,8 +3730,8 @@ class TestReportTeardown extends BackboneElement {
           )
           .toList(),
       action: (json['action'] as List<dynamic>)
-          .map<TestReportAction>(
-            (v) => TestReportAction.fromJson(
+          .map<TestReportAction2>(
+            (v) => TestReportAction2.fromJson(
               {...v as Map<String, dynamic>},
             ),
           )
@@ -3779,7 +3783,7 @@ class TestReportTeardown extends BackboneElement {
 
   /// [action]
   /// The teardown action will only contain an operation.
-  final List<TestReportAction> action;
+  final List<TestReportAction2> action;
   @override
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -3955,7 +3959,7 @@ class TestReportTeardown extends BackboneElement {
     )) {
       return false;
     }
-    if (!FhirBase.listEquals<TestReportAction>(
+    if (!FhirBase.listEquals<TestReportAction2>(
       action,
       o.action,
     )) {

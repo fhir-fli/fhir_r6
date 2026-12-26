@@ -75,9 +75,7 @@ enum ActorDefinitionActorTypeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static ActorDefinitionActorTypeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static ActorDefinitionActorTypeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -85,9 +83,7 @@ enum ActorDefinitionActorTypeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static ActorDefinitionActorTypeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static ActorDefinitionActorTypeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

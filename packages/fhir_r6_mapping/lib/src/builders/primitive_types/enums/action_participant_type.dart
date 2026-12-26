@@ -65,9 +65,7 @@ enum ActionParticipantTypeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static ActionParticipantTypeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static ActionParticipantTypeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -75,9 +73,7 @@ enum ActionParticipantTypeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static ActionParticipantTypeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static ActionParticipantTypeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

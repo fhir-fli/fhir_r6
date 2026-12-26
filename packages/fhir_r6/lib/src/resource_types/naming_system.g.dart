@@ -46,7 +46,7 @@ abstract class $NamingSystemCopyWith<T> extends $MetadataResourceCopyWith<T> {
     List<ContactDetail>? reviewer,
     List<ContactDetail>? endorser,
     List<RelatedArtifact>? relatedArtifact,
-    FhirString? usage,
+    FhirMarkdown? usage,
     List<NamingSystemUniqueId>? uniqueId,
     bool? disallowExtensions,
   });

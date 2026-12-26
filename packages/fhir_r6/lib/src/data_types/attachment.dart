@@ -12,7 +12,7 @@ class Attachment extends DataType
         TargetXArtifactAssessmentRelatesTo,
         ValueXBiologicallyDerivedProductProperty,
         TargetXCitationRelatesTo,
-        TargetXCitationRelatesTo1,
+        TargetXCitationCitedArtifactRelatesTo,
         ValueXClaimSupportingInfo,
         ContentXCommunicationPayload,
         ContentXCommunicationRequestPayload,

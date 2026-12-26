@@ -45,9 +45,7 @@ enum PermissionRuleCombiningBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static PermissionRuleCombiningBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static PermissionRuleCombiningBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -55,9 +53,7 @@ enum PermissionRuleCombiningBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static PermissionRuleCombiningBuilderEnum? fromString(
-    String? value,
-  ) {
+  static PermissionRuleCombiningBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

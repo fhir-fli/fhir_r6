@@ -25,9 +25,7 @@ enum QuestionnaireItemDisabledDisplayBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static QuestionnaireItemDisabledDisplayBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static QuestionnaireItemDisabledDisplayBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -36,8 +34,7 @@ enum QuestionnaireItemDisabledDisplayBuilderEnum {
 
   /// Converts a string to the corresponding enum value.
   static QuestionnaireItemDisabledDisplayBuilderEnum? fromString(
-    String? value,
-  ) {
+      String? value) {
     if (value == null) {
       return null;
     }

@@ -40,9 +40,7 @@ enum GenomicStudyStatusBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static GenomicStudyStatusBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static GenomicStudyStatusBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -50,9 +48,7 @@ enum GenomicStudyStatusBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static GenomicStudyStatusBuilderEnum? fromString(
-    String? value,
-  ) {
+  static GenomicStudyStatusBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

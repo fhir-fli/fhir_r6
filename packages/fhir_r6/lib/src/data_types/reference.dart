@@ -15,7 +15,7 @@ class Reference extends DataType
         TargetXArtifactAssessmentRelatesTo,
         NetworkXAuditEventAgent,
         TargetXCitationRelatesTo,
-        TargetXCitationRelatesTo1,
+        TargetXCitationCitedArtifactRelatesTo,
         ValueXClaimSupportingInfo,
         DiagnosisXClaimDiagnosis,
         ProcedureXClaimProcedure,

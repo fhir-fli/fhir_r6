@@ -40,9 +40,7 @@ enum ConceptMapRelationshipBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static ConceptMapRelationshipBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static ConceptMapRelationshipBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -50,9 +48,7 @@ enum ConceptMapRelationshipBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static ConceptMapRelationshipBuilderEnum? fromString(
-    String? value,
-  ) {
+  static ConceptMapRelationshipBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

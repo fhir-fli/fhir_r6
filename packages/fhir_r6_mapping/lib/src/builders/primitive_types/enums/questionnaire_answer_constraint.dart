@@ -30,9 +30,7 @@ enum QuestionnaireAnswerConstraintBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static QuestionnaireAnswerConstraintBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static QuestionnaireAnswerConstraintBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -40,9 +38,7 @@ enum QuestionnaireAnswerConstraintBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static QuestionnaireAnswerConstraintBuilderEnum? fromString(
-    String? value,
-  ) {
+  static QuestionnaireAnswerConstraintBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

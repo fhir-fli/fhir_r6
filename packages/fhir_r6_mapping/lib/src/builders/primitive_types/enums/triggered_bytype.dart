@@ -30,9 +30,7 @@ enum TriggeredBytypeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static TriggeredBytypeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static TriggeredBytypeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -40,9 +38,7 @@ enum TriggeredBytypeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static TriggeredBytypeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static TriggeredBytypeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

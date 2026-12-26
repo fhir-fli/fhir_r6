@@ -190,9 +190,7 @@ enum ArtifactRelationshipTypeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static ArtifactRelationshipTypeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static ArtifactRelationshipTypeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -200,9 +198,7 @@ enum ArtifactRelationshipTypeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static ArtifactRelationshipTypeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static ArtifactRelationshipTypeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

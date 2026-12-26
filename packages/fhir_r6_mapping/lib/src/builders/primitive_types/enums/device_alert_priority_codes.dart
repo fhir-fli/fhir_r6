@@ -35,9 +35,7 @@ enum DeviceAlertPriorityCodesBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static DeviceAlertPriorityCodesBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static DeviceAlertPriorityCodesBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -45,9 +43,7 @@ enum DeviceAlertPriorityCodesBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static DeviceAlertPriorityCodesBuilderEnum? fromString(
-    String? value,
-  ) {
+  static DeviceAlertPriorityCodesBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

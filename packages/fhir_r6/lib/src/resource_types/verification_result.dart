@@ -43,7 +43,11 @@ class VerificationResult extends DomainResource {
     Map<String, dynamic> json,
   ) {
     return VerificationResult(
-      id: JsonParser.parsePrimitive<FhirId>(json, 'id', FhirId.fromJson),
+      id: JsonParser.parsePrimitive<FhirId>(
+        json,
+        'id',
+        FhirId.fromJson,
+      ),
       meta: JsonParser.parseObject<FhirMeta>(
         json,
         'meta',

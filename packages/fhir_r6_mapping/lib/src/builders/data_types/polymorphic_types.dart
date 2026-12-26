@@ -116,8 +116,8 @@ abstract class TargetXCitationRelatesToBuilder extends DataTypeBuilder
 
 /// The artifact that is related to this Citation Resource's cited
 /// artifact.
-abstract class TargetXCitationRelatesTo1Builder extends DataTypeBuilder
-    implements PolymorphicTypeBuilder {}
+abstract class TargetXCitationCitedArtifactRelatesToBuilder
+    extends DataTypeBuilder implements PolymorphicTypeBuilder {}
 
 /// A date or period in the past or future indicating when the event
 /// occurred or is expectd to occur.

@@ -50,7 +50,11 @@ class ImagingSelection extends DomainResource {
     Map<String, dynamic> json,
   ) {
     return ImagingSelection(
-      id: JsonParser.parsePrimitive<FhirId>(json, 'id', FhirId.fromJson),
+      id: JsonParser.parsePrimitive<FhirId>(
+        json,
+        'id',
+        FhirId.fromJson,
+      ),
       meta: JsonParser.parseObject<FhirMeta>(
         json,
         'meta',
