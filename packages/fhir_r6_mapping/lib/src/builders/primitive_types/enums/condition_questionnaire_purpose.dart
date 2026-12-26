@@ -30,9 +30,7 @@ enum ConditionQuestionnairePurposeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static ConditionQuestionnairePurposeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static ConditionQuestionnairePurposeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -40,9 +38,7 @@ enum ConditionQuestionnairePurposeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static ConditionQuestionnairePurposeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static ConditionQuestionnairePurposeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

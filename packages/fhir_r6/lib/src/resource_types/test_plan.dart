@@ -59,7 +59,11 @@ class TestPlan extends CanonicalResource {
     Map<String, dynamic> json,
   ) {
     return TestPlan(
-      id: JsonParser.parsePrimitive<FhirId>(json, 'id', FhirId.fromJson),
+      id: JsonParser.parsePrimitive<FhirId>(
+        json,
+        'id',
+        FhirId.fromJson,
+      ),
       meta: JsonParser.parseObject<FhirMeta>(
         json,
         'meta',
@@ -1639,8 +1643,8 @@ class TestPlanTestCase extends BackboneElement {
         FhirInteger.fromJson,
       ),
       scope: (json['scope'] as List<dynamic>?)
-          ?.map<TestPlanScope>(
-            (v) => TestPlanScope.fromJson(
+          ?.map<TestPlanScope1>(
+            (v) => TestPlanScope1.fromJson(
               {...v as Map<String, dynamic>},
             ),
           )
@@ -1653,8 +1657,8 @@ class TestPlanTestCase extends BackboneElement {
           )
           .toList(),
       dependency: (json['dependency'] as List<dynamic>?)
-          ?.map<TestPlanDependency>(
-            (v) => TestPlanDependency.fromJson(
+          ?.map<TestPlanDependency1>(
+            (v) => TestPlanDependency1.fromJson(
               {...v as Map<String, dynamic>},
             ),
           )
@@ -1749,7 +1753,7 @@ class TestPlanTestCase extends BackboneElement {
   /// [scope]
   /// The scope or artifact covered by the case, when the individual test
   /// case is associated with a testable artifact.
-  final List<TestPlanScope>? scope;
+  final List<TestPlanScope1>? scope;
 
   /// [requirement]
   /// Links or references providing traceability to the testing requirements
@@ -1759,7 +1763,7 @@ class TestPlanTestCase extends BackboneElement {
   /// [dependency]
   /// The required criteria to execute the test case - e.g. preconditions,
   /// previous tests.
-  final List<TestPlanDependency>? dependency;
+  final List<TestPlanDependency1>? dependency;
 
   /// [testRun]
   /// The actual test to be executed.
@@ -2051,7 +2055,7 @@ class TestPlanTestCase extends BackboneElement {
     )) {
       return false;
     }
-    if (!FhirBase.listEquals<TestPlanScope>(
+    if (!FhirBase.listEquals<TestPlanScope1>(
       scope,
       o.scope,
     )) {
@@ -2063,7 +2067,7 @@ class TestPlanTestCase extends BackboneElement {
     )) {
       return false;
     }
-    if (!FhirBase.listEquals<TestPlanDependency>(
+    if (!FhirBase.listEquals<TestPlanDependency1>(
       dependency,
       o.dependency,
     )) {
@@ -2136,7 +2140,7 @@ class TestPlanScope1 extends BackboneElement {
             ),
           )
           .toList(),
-      artifactX: JsonParser.parsePolymorphic<ArtifactXTestPlanScope>(
+      artifactX: JsonParser.parsePolymorphic<ArtifactXTestPlanTestCaseScope>(
         json,
         {
           'artifactCanonical': FhirCanonical.fromJson,
@@ -2193,7 +2197,7 @@ class TestPlanScope1 extends BackboneElement {
   /// The specific conformance artifact, or narrative criteria, or an
   /// external reference covered by the case. The canonical reference can be
   /// version-specific.
-  final ArtifactXTestPlanScope artifactX;
+  final ArtifactXTestPlanTestCaseScope artifactX;
 
   /// Getter for [artifactCanonical] as a FhirCanonical
   FhirCanonical? get artifactCanonical => artifactX.isAs<FhirCanonical>();

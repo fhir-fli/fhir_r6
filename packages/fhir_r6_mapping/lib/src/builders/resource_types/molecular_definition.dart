@@ -1,3 +1,8 @@
+// GENERATED CODE - DO NOT EDIT BY HAND.
+//
+// FHIR resource Builder mirror emitted by fhir_generator (builder_class_buffer.dart).
+// Regenerate via fhir_generator/generate.sh; do not edit the output directly.
+
 import 'dart:convert';
 import 'package:fhir_r6/fhir_r6.dart'
     show
@@ -482,15 +487,11 @@ class MolecularDefinitionBuilder extends DomainResourceBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirIdBuilder.tryParse(stringValue);
-              if (converted != null) {
-                id = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirIdBuilder.tryParse(stringValue);
+            if (converted != null) {
+              id = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -510,15 +511,11 @@ class MolecularDefinitionBuilder extends DomainResourceBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirUriBuilder.tryParse(stringValue);
-              if (converted != null) {
-                implicitRules = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirUriBuilder.tryParse(stringValue);
+            if (converted != null) {
+              implicitRules = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -530,18 +527,14 @@ class MolecularDefinitionBuilder extends DomainResourceBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
+            final stringValue = child.toString();
+            // For enums, try to create directly from the string value
             try {
-              final stringValue = child.toString();
-              // For enums, try to create directly from the string value
-              try {
-                final converted = AllLanguagesBuilder(stringValue);
-                language = converted;
-                return;
-              } catch (e) {
-                // Continue if enum creation fails
-              }
-            } catch (e) {
-              // Continue if conversion fails
+              final converted = AllLanguagesBuilder(stringValue);
+              language = converted;
+              return;
+            } on FormatException {
+              // Not a FHIR code (_validateCode); try the next shape
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -625,15 +618,11 @@ class MolecularDefinitionBuilder extends DomainResourceBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirMarkdownBuilder.tryParse(stringValue);
-              if (converted != null) {
-                description = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirMarkdownBuilder.tryParse(stringValue);
+            if (converted != null) {
+              description = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -1276,15 +1265,11 @@ class MolecularDefinitionLocationBuilder extends BackboneElementBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                id = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              id = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -1744,15 +1729,11 @@ class MolecularDefinitionSequenceLocationBuilder
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                id = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              id = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -2308,15 +2289,11 @@ class MolecularDefinitionCoordinateIntervalBuilder
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                id = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              id = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -2907,15 +2884,11 @@ class MolecularDefinitionCoordinateSystemBuilder
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                id = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              id = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -3381,15 +3354,11 @@ class MolecularDefinitionCytobandLocationBuilder
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                id = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              id = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -3725,7 +3694,7 @@ class MolecularDefinitionGenomeAssemblyBuilder extends BackboneElementBuilder {
   /// Species of the organism.
   CodeableConceptBuilder? organism;
 
-  /// [build]
+  /// [build_]
   /// The build number of this genome assemble.
   CodeableConceptBuilder? build_;
 
@@ -3895,15 +3864,11 @@ class MolecularDefinitionGenomeAssemblyBuilder extends BackboneElementBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                id = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              id = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -4115,7 +4080,7 @@ class MolecularDefinitionGenomeAssemblyBuilder extends BackboneElementBuilder {
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       organism: organism ?? this.organism,
-      build_: build ?? build_,
+      build_: build ?? this.build_,
       accession: accession ?? this.accession,
       descriptionX:
           singleChoice<DescriptionXMolecularDefinitionGenomeAssemblyBuilder>(
@@ -4459,15 +4424,11 @@ class MolecularDefinitionCytobandIntervalBuilder
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                id = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              id = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -5084,15 +5045,11 @@ class MolecularDefinitionStartCytobandBuilder extends BackboneElementBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                id = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              id = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -5922,15 +5879,11 @@ class MolecularDefinitionEndCytobandBuilder extends BackboneElementBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                id = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              id = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -6727,15 +6680,11 @@ class MolecularDefinitionRepresentationBuilder extends BackboneElementBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                id = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              id = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -7324,15 +7273,11 @@ class MolecularDefinitionLiteralBuilder extends BackboneElementBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                id = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              id = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -7384,15 +7329,11 @@ class MolecularDefinitionLiteralBuilder extends BackboneElementBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                value = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              value = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -7608,10 +7549,10 @@ class MolecularDefinitionExtractedBuilder extends BackboneElementBuilder {
         '$objectPath.startingMolecule',
       ),
       coordinateInterval:
-          JsonParser.parseObject<MolecularDefinitionCoordinateIntervalBuilder>(
+          JsonParser.parseObject<MolecularDefinitionCoordinateInterval1Builder>(
         json,
         'coordinateInterval',
-        MolecularDefinitionCoordinateIntervalBuilder.fromJson,
+        MolecularDefinitionCoordinateInterval1Builder.fromJson,
         '$objectPath.coordinateInterval',
       ),
       reverseComplement: JsonParser.parsePrimitive<FhirBooleanBuilder>(
@@ -7675,7 +7616,7 @@ class MolecularDefinitionExtractedBuilder extends BackboneElementBuilder {
   /// [coordinateInterval]
   /// The interval on startingMolecule that defines the portion to be
   /// extracted in order to create the intended entity.
-  MolecularDefinitionCoordinateIntervalBuilder? coordinateInterval;
+  MolecularDefinitionCoordinateInterval1Builder? coordinateInterval;
 
   /// [reverseComplement]
   /// A flag that indicates whether the extracted sequence should be reverse
@@ -7812,15 +7753,11 @@ class MolecularDefinitionExtractedBuilder extends BackboneElementBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                id = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              id = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -7867,7 +7804,7 @@ class MolecularDefinitionExtractedBuilder extends BackboneElementBuilder {
         }
       case 'coordinateInterval':
         {
-          if (child is MolecularDefinitionCoordinateIntervalBuilder) {
+          if (child is MolecularDefinitionCoordinateInterval1Builder) {
             coordinateInterval = child;
             return;
           }
@@ -7880,15 +7817,11 @@ class MolecularDefinitionExtractedBuilder extends BackboneElementBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirBooleanBuilder.tryParse(stringValue);
-              if (converted != null) {
-                reverseComplement = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirBooleanBuilder.tryParse(stringValue);
+            if (converted != null) {
+              reverseComplement = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -7912,7 +7845,7 @@ class MolecularDefinitionExtractedBuilder extends BackboneElementBuilder {
       case 'startingMolecule':
         return ['ReferenceBuilder'];
       case 'coordinateInterval':
-        return ['MolecularDefinitionCoordinateIntervalBuilder'];
+        return ['MolecularDefinitionCoordinateInterval1Builder'];
       case 'reverseComplement':
         return ['FhirBooleanBuilder'];
       default:
@@ -7948,7 +7881,7 @@ class MolecularDefinitionExtractedBuilder extends BackboneElementBuilder {
       case 'coordinateInterval':
         {
           coordinateInterval =
-              MolecularDefinitionCoordinateIntervalBuilder.empty();
+              MolecularDefinitionCoordinateInterval1Builder.empty();
           return;
         }
       case 'reverseComplement':
@@ -7969,7 +7902,7 @@ class MolecularDefinitionExtractedBuilder extends BackboneElementBuilder {
     List<FhirExtensionBuilder>? extension_,
     List<FhirExtensionBuilder>? modifierExtension,
     ReferenceBuilder? startingMolecule,
-    MolecularDefinitionCoordinateIntervalBuilder? coordinateInterval,
+    MolecularDefinitionCoordinateInterval1Builder? coordinateInterval,
     FhirBooleanBuilder? reverseComplement,
     Map<String, dynamic>? userData,
     List<String>? formatCommentsPre,
@@ -8125,10 +8058,10 @@ class MolecularDefinitionCoordinateInterval1Builder
           )
           .toList(),
       coordinateSystem:
-          JsonParser.parseObject<MolecularDefinitionCoordinateSystemBuilder>(
+          JsonParser.parseObject<MolecularDefinitionCoordinateSystem1Builder>(
         json,
         'coordinateSystem',
-        MolecularDefinitionCoordinateSystemBuilder.fromJson,
+        MolecularDefinitionCoordinateSystem1Builder.fromJson,
         '$objectPath.coordinateSystem',
       ),
       startX: JsonParser.parsePolymorphic<
@@ -8197,7 +8130,7 @@ class MolecularDefinitionCoordinateInterval1Builder
   /// [coordinateSystem]
   /// The coordinate system used to define the location, which may vary
   /// depending on application or context of use.
-  MolecularDefinitionCoordinateSystemBuilder? coordinateSystem;
+  MolecularDefinitionCoordinateSystem1Builder? coordinateSystem;
 
   /// [startX]
   /// The start location of the interval expressed as a precise coordinate
@@ -8386,15 +8319,11 @@ class MolecularDefinitionCoordinateInterval1Builder
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                id = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              id = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -8433,7 +8362,7 @@ class MolecularDefinitionCoordinateInterval1Builder
         }
       case 'coordinateSystem':
         {
-          if (child is MolecularDefinitionCoordinateSystemBuilder) {
+          if (child is MolecularDefinitionCoordinateSystem1Builder) {
             coordinateSystem = child;
             return;
           }
@@ -8458,7 +8387,6 @@ class MolecularDefinitionCoordinateInterval1Builder
           }
           throw Exception('Invalid child type for $childName');
         }
-
       case 'startQuantity':
         {
           if (child is QuantityBuilder) {
@@ -8496,7 +8424,6 @@ class MolecularDefinitionCoordinateInterval1Builder
           }
           throw Exception('Invalid child type for $childName');
         }
-
       case 'endQuantity':
         {
           if (child is QuantityBuilder) {
@@ -8532,7 +8459,7 @@ class MolecularDefinitionCoordinateInterval1Builder
       case 'modifierExtension':
         return ['FhirExtensionBuilder'];
       case 'coordinateSystem':
-        return ['MolecularDefinitionCoordinateSystemBuilder'];
+        return ['MolecularDefinitionCoordinateSystem1Builder'];
       case 'start':
       case 'startX':
         return [
@@ -8580,7 +8507,8 @@ class MolecularDefinitionCoordinateInterval1Builder
         }
       case 'coordinateSystem':
         {
-          coordinateSystem = MolecularDefinitionCoordinateSystemBuilder.empty();
+          coordinateSystem =
+              MolecularDefinitionCoordinateSystem1Builder.empty();
           return;
         }
       case 'start':
@@ -8620,7 +8548,7 @@ class MolecularDefinitionCoordinateInterval1Builder
     FhirStringBuilder? id,
     List<FhirExtensionBuilder>? extension_,
     List<FhirExtensionBuilder>? modifierExtension,
-    MolecularDefinitionCoordinateSystemBuilder? coordinateSystem,
+    MolecularDefinitionCoordinateSystem1Builder? coordinateSystem,
     StartXMolecularDefinitionRepresentationExtractedCoordinateIntervalBuilder?
         startX,
     EndXMolecularDefinitionRepresentationExtractedCoordinateIntervalBuilder?
@@ -8987,15 +8915,11 @@ class MolecularDefinitionCoordinateSystem1Builder
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                id = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              id = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -9461,15 +9385,11 @@ class MolecularDefinitionRepeatedBuilder extends BackboneElementBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                id = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              id = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -9521,20 +9441,16 @@ class MolecularDefinitionRepeatedBuilder extends BackboneElementBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              // For number types,
-              // first parse to num then pass the number directly
-              final numValue = num.tryParse(stringValue);
-              if (numValue != null) {
-                final converted = FhirIntegerBuilder.tryParse(numValue);
-                if (converted != null) {
-                  copyCount = converted;
-                  return;
-                }
+            final stringValue = child.toString();
+            // For number types,
+            // first parse to num then pass the number directly
+            final numValue = num.tryParse(stringValue);
+            if (numValue != null) {
+              final converted = FhirIntegerBuilder.tryParse(numValue);
+              if (converted != null) {
+                copyCount = converted;
+                return;
               }
-            } catch (e) {
-              // Continue if conversion fails
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -9913,15 +9829,11 @@ class MolecularDefinitionConcatenatedBuilder extends BackboneElementBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                id = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              id = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -10350,15 +10262,11 @@ class MolecularDefinitionSequenceElementBuilder extends BackboneElementBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                id = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              id = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -10410,20 +10318,16 @@ class MolecularDefinitionSequenceElementBuilder extends BackboneElementBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              // For number types,
-              // first parse to num then pass the number directly
-              final numValue = num.tryParse(stringValue);
-              if (numValue != null) {
-                final converted = FhirIntegerBuilder.tryParse(numValue);
-                if (converted != null) {
-                  ordinalIndex = converted;
-                  return;
-                }
+            final stringValue = child.toString();
+            // For number types,
+            // first parse to num then pass the number directly
+            final numValue = num.tryParse(stringValue);
+            if (numValue != null) {
+              final converted = FhirIntegerBuilder.tryParse(numValue);
+              if (converted != null) {
+                ordinalIndex = converted;
+                return;
               }
-            } catch (e) {
-              // Continue if conversion fails
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -10821,15 +10725,11 @@ class MolecularDefinitionRelativeBuilder extends BackboneElementBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                id = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              id = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -11097,10 +10997,10 @@ class MolecularDefinitionEditBuilder extends BackboneElementBuilder {
         '$objectPath.editOrder',
       ),
       coordinateInterval:
-          JsonParser.parseObject<MolecularDefinitionCoordinateIntervalBuilder>(
+          JsonParser.parseObject<MolecularDefinitionCoordinateInterval2Builder>(
         json,
         'coordinateInterval',
-        MolecularDefinitionCoordinateIntervalBuilder.fromJson,
+        MolecularDefinitionCoordinateInterval2Builder.fromJson,
         '$objectPath.coordinateInterval',
       ),
       replacementMolecule: JsonParser.parseObject<ReferenceBuilder>(
@@ -11169,7 +11069,7 @@ class MolecularDefinitionEditBuilder extends BackboneElementBuilder {
   /// [coordinateInterval]
   /// The interval on startingMolecule that defines the portion to be
   /// extracted in order to create the intended entity.
-  MolecularDefinitionCoordinateIntervalBuilder? coordinateInterval;
+  MolecularDefinitionCoordinateInterval2Builder? coordinateInterval;
 
   /// [replacementMolecule]
   /// The molecular entity that serves as the replacement in the edit
@@ -11319,15 +11219,11 @@ class MolecularDefinitionEditBuilder extends BackboneElementBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                id = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              id = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -11371,27 +11267,23 @@ class MolecularDefinitionEditBuilder extends BackboneElementBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              // For number types,
-              // first parse to num then pass the number directly
-              final numValue = num.tryParse(stringValue);
-              if (numValue != null) {
-                final converted = FhirIntegerBuilder.tryParse(numValue);
-                if (converted != null) {
-                  editOrder = converted;
-                  return;
-                }
+            final stringValue = child.toString();
+            // For number types,
+            // first parse to num then pass the number directly
+            final numValue = num.tryParse(stringValue);
+            if (numValue != null) {
+              final converted = FhirIntegerBuilder.tryParse(numValue);
+              if (converted != null) {
+                editOrder = converted;
+                return;
               }
-            } catch (e) {
-              // Continue if conversion fails
             }
           }
           throw Exception('Invalid child type for $childName');
         }
       case 'coordinateInterval':
         {
-          if (child is MolecularDefinitionCoordinateIntervalBuilder) {
+          if (child is MolecularDefinitionCoordinateInterval2Builder) {
             coordinateInterval = child;
             return;
           }
@@ -11432,7 +11324,7 @@ class MolecularDefinitionEditBuilder extends BackboneElementBuilder {
       case 'editOrder':
         return ['FhirIntegerBuilder'];
       case 'coordinateInterval':
-        return ['MolecularDefinitionCoordinateIntervalBuilder'];
+        return ['MolecularDefinitionCoordinateInterval2Builder'];
       case 'replacementMolecule':
         return ['ReferenceBuilder'];
       case 'replacedMolecule':
@@ -11470,7 +11362,7 @@ class MolecularDefinitionEditBuilder extends BackboneElementBuilder {
       case 'coordinateInterval':
         {
           coordinateInterval =
-              MolecularDefinitionCoordinateIntervalBuilder.empty();
+              MolecularDefinitionCoordinateInterval2Builder.empty();
           return;
         }
       case 'replacementMolecule':
@@ -11496,7 +11388,7 @@ class MolecularDefinitionEditBuilder extends BackboneElementBuilder {
     List<FhirExtensionBuilder>? extension_,
     List<FhirExtensionBuilder>? modifierExtension,
     FhirIntegerBuilder? editOrder,
-    MolecularDefinitionCoordinateIntervalBuilder? coordinateInterval,
+    MolecularDefinitionCoordinateInterval2Builder? coordinateInterval,
     ReferenceBuilder? replacementMolecule,
     ReferenceBuilder? replacedMolecule,
     Map<String, dynamic>? userData,
@@ -11660,10 +11552,10 @@ class MolecularDefinitionCoordinateInterval2Builder
           )
           .toList(),
       coordinateSystem:
-          JsonParser.parseObject<MolecularDefinitionCoordinateSystemBuilder>(
+          JsonParser.parseObject<MolecularDefinitionCoordinateSystem2Builder>(
         json,
         'coordinateSystem',
-        MolecularDefinitionCoordinateSystemBuilder.fromJson,
+        MolecularDefinitionCoordinateSystem2Builder.fromJson,
         '$objectPath.coordinateSystem',
       ),
       startX: JsonParser.parsePolymorphic<
@@ -11732,7 +11624,7 @@ class MolecularDefinitionCoordinateInterval2Builder
   /// [coordinateSystem]
   /// The coordinate system used to define the location, which may vary
   /// depending on application or context of use.
-  MolecularDefinitionCoordinateSystemBuilder? coordinateSystem;
+  MolecularDefinitionCoordinateSystem2Builder? coordinateSystem;
 
   /// [startX]
   /// The start location of the interval expressed as a precise coordinate
@@ -11922,15 +11814,11 @@ class MolecularDefinitionCoordinateInterval2Builder
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                id = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              id = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -11969,7 +11857,7 @@ class MolecularDefinitionCoordinateInterval2Builder
         }
       case 'coordinateSystem':
         {
-          if (child is MolecularDefinitionCoordinateSystemBuilder) {
+          if (child is MolecularDefinitionCoordinateSystem2Builder) {
             coordinateSystem = child;
             return;
           }
@@ -11994,7 +11882,6 @@ class MolecularDefinitionCoordinateInterval2Builder
           }
           throw Exception('Invalid child type for $childName');
         }
-
       case 'startQuantity':
         {
           if (child is QuantityBuilder) {
@@ -12032,7 +11919,6 @@ class MolecularDefinitionCoordinateInterval2Builder
           }
           throw Exception('Invalid child type for $childName');
         }
-
       case 'endQuantity':
         {
           if (child is QuantityBuilder) {
@@ -12068,7 +11954,7 @@ class MolecularDefinitionCoordinateInterval2Builder
       case 'modifierExtension':
         return ['FhirExtensionBuilder'];
       case 'coordinateSystem':
-        return ['MolecularDefinitionCoordinateSystemBuilder'];
+        return ['MolecularDefinitionCoordinateSystem2Builder'];
       case 'start':
       case 'startX':
         return [
@@ -12116,7 +12002,8 @@ class MolecularDefinitionCoordinateInterval2Builder
         }
       case 'coordinateSystem':
         {
-          coordinateSystem = MolecularDefinitionCoordinateSystemBuilder.empty();
+          coordinateSystem =
+              MolecularDefinitionCoordinateSystem2Builder.empty();
           return;
         }
       case 'start':
@@ -12156,7 +12043,7 @@ class MolecularDefinitionCoordinateInterval2Builder
     FhirStringBuilder? id,
     List<FhirExtensionBuilder>? extension_,
     List<FhirExtensionBuilder>? modifierExtension,
-    MolecularDefinitionCoordinateSystemBuilder? coordinateSystem,
+    MolecularDefinitionCoordinateSystem2Builder? coordinateSystem,
     StartXMolecularDefinitionRepresentationRelativeEditCoordinateIntervalBuilder?
         startX,
     EndXMolecularDefinitionRepresentationRelativeEditCoordinateIntervalBuilder?
@@ -12523,15 +12410,11 @@ class MolecularDefinitionCoordinateSystem2Builder
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                id = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              id = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');

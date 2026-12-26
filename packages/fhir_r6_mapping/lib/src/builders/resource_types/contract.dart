@@ -1,3 +1,8 @@
+// GENERATED CODE - DO NOT EDIT BY HAND.
+//
+// FHIR resource Builder mirror emitted by fhir_generator (builder_class_buffer.dart).
+// Regenerate via fhir_generator/generate.sh; do not edit the output directly.
+
 import 'dart:convert';
 import 'package:fhir_r6/fhir_r6.dart'
     show
@@ -751,9 +756,7 @@ class ContractBuilder extends DomainResourceBuilder {
     if (legallyBindingX != null) {
       final fhirType = legallyBindingX!.fhirType;
       addField(
-        'legallyBinding${fhirType.capitalizeFirstLetter()}',
-        legallyBindingX,
-      );
+          'legallyBinding${fhirType.capitalizeFirstLetter()}', legallyBindingX);
     }
 
     return json;
@@ -1040,15 +1043,11 @@ class ContractBuilder extends DomainResourceBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirIdBuilder.tryParse(stringValue);
-              if (converted != null) {
-                id = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirIdBuilder.tryParse(stringValue);
+            if (converted != null) {
+              id = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -1068,15 +1067,11 @@ class ContractBuilder extends DomainResourceBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirUriBuilder.tryParse(stringValue);
-              if (converted != null) {
-                implicitRules = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirUriBuilder.tryParse(stringValue);
+            if (converted != null) {
+              implicitRules = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -1088,18 +1083,14 @@ class ContractBuilder extends DomainResourceBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
+            final stringValue = child.toString();
+            // For enums, try to create directly from the string value
             try {
-              final stringValue = child.toString();
-              // For enums, try to create directly from the string value
-              try {
-                final converted = AllLanguagesBuilder(stringValue);
-                language = converted;
-                return;
-              } catch (e) {
-                // Continue if enum creation fails
-              }
-            } catch (e) {
-              // Continue if conversion fails
+              final converted = AllLanguagesBuilder(stringValue);
+              language = converted;
+              return;
+            } on FormatException {
+              // Not a FHIR code (_validateCode); try the next shape
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -1183,15 +1174,11 @@ class ContractBuilder extends DomainResourceBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirUriBuilder.tryParse(stringValue);
-              if (converted != null) {
-                url = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirUriBuilder.tryParse(stringValue);
+            if (converted != null) {
+              url = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -1203,15 +1190,11 @@ class ContractBuilder extends DomainResourceBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                version = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              version = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -1223,19 +1206,14 @@ class ContractBuilder extends DomainResourceBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
+            final stringValue = child.toString();
+            // For enums, try to create directly from the string value
             try {
-              final stringValue = child.toString();
-              // For enums, try to create directly from the string value
-              try {
-                final converted =
-                    ContractResourceStatusCodesBuilder(stringValue);
-                status = converted;
-                return;
-              } catch (e) {
-                // Continue if enum creation fails
-              }
-            } catch (e) {
-              // Continue if conversion fails
+              final converted = ContractResourceStatusCodesBuilder(stringValue);
+              status = converted;
+              return;
+            } on FormatException {
+              // Not a FHIR code (_validateCode); try the next shape
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -1263,15 +1241,11 @@ class ContractBuilder extends DomainResourceBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirUriBuilder.tryParse(stringValue);
-              if (converted != null) {
-                instantiatesUri = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirUriBuilder.tryParse(stringValue);
+            if (converted != null) {
+              instantiatesUri = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -1291,15 +1265,11 @@ class ContractBuilder extends DomainResourceBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirDateTimeBuilder.tryParse(stringValue);
-              if (converted != null) {
-                issued = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirDateTimeBuilder.tryParse(stringValue);
+            if (converted != null) {
+              issued = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -1391,15 +1361,11 @@ class ContractBuilder extends DomainResourceBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                name = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              name = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -1411,15 +1377,11 @@ class ContractBuilder extends DomainResourceBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                title = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              title = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -1431,15 +1393,11 @@ class ContractBuilder extends DomainResourceBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                subtitle = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              subtitle = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -1461,14 +1419,10 @@ class ContractBuilder extends DomainResourceBuilder {
             // Try to convert list of primitive types
             final convertedList = <FhirStringBuilder>[];
             for (final element in child) {
-              try {
-                final stringValue = element.toString();
-                final converted = FhirStringBuilder.tryParse(stringValue);
-                if (converted != null) {
-                  convertedList.add(converted);
-                }
-              } catch (e) {
-                // Continue if conversion fails
+              final stringValue = element.toString();
+              final converted = FhirStringBuilder.tryParse(stringValue);
+              if (converted != null) {
+                convertedList.add(converted);
               }
             }
             if (convertedList.isNotEmpty) {
@@ -1477,18 +1431,14 @@ class ContractBuilder extends DomainResourceBuilder {
             }
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert a single primitive
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                alias = [
-                  ...(alias ?? []),
-                  converted,
-                ];
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              alias = [
+                ...(alias ?? []),
+                converted,
+              ];
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -2774,15 +2724,11 @@ class ContractContentDefinitionBuilder extends BackboneElementBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                id = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              id = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -2850,15 +2796,11 @@ class ContractContentDefinitionBuilder extends BackboneElementBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirDateTimeBuilder.tryParse(stringValue);
-              if (converted != null) {
-                publicationDate = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirDateTimeBuilder.tryParse(stringValue);
+            if (converted != null) {
+              publicationDate = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -2870,19 +2812,15 @@ class ContractContentDefinitionBuilder extends BackboneElementBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
+            final stringValue = child.toString();
+            // For enums, try to create directly from the string value
             try {
-              final stringValue = child.toString();
-              // For enums, try to create directly from the string value
-              try {
-                final converted =
-                    ContractResourcePublicationStatusCodesBuilder(stringValue);
-                publicationStatus = converted;
-                return;
-              } catch (e) {
-                // Continue if enum creation fails
-              }
-            } catch (e) {
-              // Continue if conversion fails
+              final converted =
+                  ContractResourcePublicationStatusCodesBuilder(stringValue);
+              publicationStatus = converted;
+              return;
+            } on FormatException {
+              // Not a FHIR code (_validateCode); try the next shape
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -2894,15 +2832,11 @@ class ContractContentDefinitionBuilder extends BackboneElementBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirMarkdownBuilder.tryParse(stringValue);
-              if (converted != null) {
-                copyright = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirMarkdownBuilder.tryParse(stringValue);
+            if (converted != null) {
+              copyright = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -3575,15 +3509,11 @@ class ContractTermBuilder extends BackboneElementBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                id = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              id = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -3635,15 +3565,11 @@ class ContractTermBuilder extends BackboneElementBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirDateTimeBuilder.tryParse(stringValue);
-              if (converted != null) {
-                issued = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirDateTimeBuilder.tryParse(stringValue);
+            if (converted != null) {
+              issued = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -3715,15 +3641,11 @@ class ContractTermBuilder extends BackboneElementBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                text = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              text = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -4400,15 +4322,11 @@ class ContractSecurityLabelBuilder extends BackboneElementBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                id = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              id = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -4462,19 +4380,15 @@ class ContractSecurityLabelBuilder extends BackboneElementBuilder {
             // Try to convert list of primitive types
             final convertedList = <FhirUnsignedIntBuilder>[];
             for (final element in child) {
-              try {
-                final stringValue = element.toString();
-                // For number types,
-                // first parse to num then pass the number directly
-                final numValue = num.tryParse(stringValue);
-                if (numValue != null) {
-                  final converted = FhirUnsignedIntBuilder.tryParse(numValue);
-                  if (converted != null) {
-                    convertedList.add(converted);
-                  }
+              final stringValue = element.toString();
+              // For number types,
+              // first parse to num then pass the number directly
+              final numValue = num.tryParse(stringValue);
+              if (numValue != null) {
+                final converted = FhirUnsignedIntBuilder.tryParse(numValue);
+                if (converted != null) {
+                  convertedList.add(converted);
                 }
-              } catch (e) {
-                // Continue if conversion fails
               }
             }
             if (convertedList.isNotEmpty) {
@@ -4483,23 +4397,19 @@ class ContractSecurityLabelBuilder extends BackboneElementBuilder {
             }
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert a single primitive
-            try {
-              final stringValue = child.toString();
-              // For number types,
-              // first parse to num then pass the number directly
-              final numValue = num.tryParse(stringValue);
-              if (numValue != null) {
-                final converted = FhirUnsignedIntBuilder.tryParse(numValue);
-                if (converted != null) {
-                  number = [
-                    ...(number ?? []),
-                    converted,
-                  ];
-                  return;
-                }
+            final stringValue = child.toString();
+            // For number types,
+            // first parse to num then pass the number directly
+            final numValue = num.tryParse(stringValue);
+            if (numValue != null) {
+              final converted = FhirUnsignedIntBuilder.tryParse(numValue);
+              if (converted != null) {
+                number = [
+                  ...(number ?? []),
+                  converted,
+                ];
+                return;
               }
-            } catch (e) {
-              // Continue if conversion fails
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -5113,15 +5023,11 @@ class ContractOfferBuilder extends BackboneElementBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                id = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              id = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -5253,15 +5159,11 @@ class ContractOfferBuilder extends BackboneElementBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                text = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              text = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -5283,14 +5185,10 @@ class ContractOfferBuilder extends BackboneElementBuilder {
             // Try to convert list of primitive types
             final convertedList = <FhirStringBuilder>[];
             for (final element in child) {
-              try {
-                final stringValue = element.toString();
-                final converted = FhirStringBuilder.tryParse(stringValue);
-                if (converted != null) {
-                  convertedList.add(converted);
-                }
-              } catch (e) {
-                // Continue if conversion fails
+              final stringValue = element.toString();
+              final converted = FhirStringBuilder.tryParse(stringValue);
+              if (converted != null) {
+                convertedList.add(converted);
               }
             }
             if (convertedList.isNotEmpty) {
@@ -5299,18 +5197,14 @@ class ContractOfferBuilder extends BackboneElementBuilder {
             }
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert a single primitive
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                linkId = [
-                  ...(linkId ?? []),
-                  converted,
-                ];
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              linkId = [
+                ...(linkId ?? []),
+                converted,
+              ];
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -5332,19 +5226,15 @@ class ContractOfferBuilder extends BackboneElementBuilder {
             // Try to convert list of primitive types
             final convertedList = <FhirUnsignedIntBuilder>[];
             for (final element in child) {
-              try {
-                final stringValue = element.toString();
-                // For number types,
-                // first parse to num then pass the number directly
-                final numValue = num.tryParse(stringValue);
-                if (numValue != null) {
-                  final converted = FhirUnsignedIntBuilder.tryParse(numValue);
-                  if (converted != null) {
-                    convertedList.add(converted);
-                  }
+              final stringValue = element.toString();
+              // For number types,
+              // first parse to num then pass the number directly
+              final numValue = num.tryParse(stringValue);
+              if (numValue != null) {
+                final converted = FhirUnsignedIntBuilder.tryParse(numValue);
+                if (converted != null) {
+                  convertedList.add(converted);
                 }
-              } catch (e) {
-                // Continue if conversion fails
               }
             }
             if (convertedList.isNotEmpty) {
@@ -5353,23 +5243,19 @@ class ContractOfferBuilder extends BackboneElementBuilder {
             }
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert a single primitive
-            try {
-              final stringValue = child.toString();
-              // For number types,
-              // first parse to num then pass the number directly
-              final numValue = num.tryParse(stringValue);
-              if (numValue != null) {
-                final converted = FhirUnsignedIntBuilder.tryParse(numValue);
-                if (converted != null) {
-                  securityLabelNumber = [
-                    ...(securityLabelNumber ?? []),
-                    converted,
-                  ];
-                  return;
-                }
+            final stringValue = child.toString();
+            // For number types,
+            // first parse to num then pass the number directly
+            final numValue = num.tryParse(stringValue);
+            if (numValue != null) {
+              final converted = FhirUnsignedIntBuilder.tryParse(numValue);
+              if (converted != null) {
+                securityLabelNumber = [
+                  ...(securityLabelNumber ?? []),
+                  converted,
+                ];
+                return;
               }
-            } catch (e) {
-              // Continue if conversion fails
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -5882,15 +5768,11 @@ class ContractPartyBuilder extends BackboneElementBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                id = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              id = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -6452,15 +6334,11 @@ class ContractAnswerBuilder extends BackboneElementBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                id = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              id = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -7416,15 +7294,11 @@ class ContractAssetBuilder extends BackboneElementBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                id = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              id = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -7548,15 +7422,11 @@ class ContractAssetBuilder extends BackboneElementBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                condition = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              condition = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -7616,15 +7486,11 @@ class ContractAssetBuilder extends BackboneElementBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                text = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              text = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -7646,14 +7512,10 @@ class ContractAssetBuilder extends BackboneElementBuilder {
             // Try to convert list of primitive types
             final convertedList = <FhirStringBuilder>[];
             for (final element in child) {
-              try {
-                final stringValue = element.toString();
-                final converted = FhirStringBuilder.tryParse(stringValue);
-                if (converted != null) {
-                  convertedList.add(converted);
-                }
-              } catch (e) {
-                // Continue if conversion fails
+              final stringValue = element.toString();
+              final converted = FhirStringBuilder.tryParse(stringValue);
+              if (converted != null) {
+                convertedList.add(converted);
               }
             }
             if (convertedList.isNotEmpty) {
@@ -7662,18 +7524,14 @@ class ContractAssetBuilder extends BackboneElementBuilder {
             }
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert a single primitive
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                linkId = [
-                  ...(linkId ?? []),
-                  converted,
-                ];
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              linkId = [
+                ...(linkId ?? []),
+                converted,
+              ];
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -7711,19 +7569,15 @@ class ContractAssetBuilder extends BackboneElementBuilder {
             // Try to convert list of primitive types
             final convertedList = <FhirUnsignedIntBuilder>[];
             for (final element in child) {
-              try {
-                final stringValue = element.toString();
-                // For number types,
-                // first parse to num then pass the number directly
-                final numValue = num.tryParse(stringValue);
-                if (numValue != null) {
-                  final converted = FhirUnsignedIntBuilder.tryParse(numValue);
-                  if (converted != null) {
-                    convertedList.add(converted);
-                  }
+              final stringValue = element.toString();
+              // For number types,
+              // first parse to num then pass the number directly
+              final numValue = num.tryParse(stringValue);
+              if (numValue != null) {
+                final converted = FhirUnsignedIntBuilder.tryParse(numValue);
+                if (converted != null) {
+                  convertedList.add(converted);
                 }
-              } catch (e) {
-                // Continue if conversion fails
               }
             }
             if (convertedList.isNotEmpty) {
@@ -7732,23 +7586,19 @@ class ContractAssetBuilder extends BackboneElementBuilder {
             }
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert a single primitive
-            try {
-              final stringValue = child.toString();
-              // For number types,
-              // first parse to num then pass the number directly
-              final numValue = num.tryParse(stringValue);
-              if (numValue != null) {
-                final converted = FhirUnsignedIntBuilder.tryParse(numValue);
-                if (converted != null) {
-                  securityLabelNumber = [
-                    ...(securityLabelNumber ?? []),
-                    converted,
-                  ];
-                  return;
-                }
+            final stringValue = child.toString();
+            // For number types,
+            // first parse to num then pass the number directly
+            final numValue = num.tryParse(stringValue);
+            if (numValue != null) {
+              final converted = FhirUnsignedIntBuilder.tryParse(numValue);
+              if (converted != null) {
+                securityLabelNumber = [
+                  ...(securityLabelNumber ?? []),
+                  converted,
+                ];
+                return;
               }
-            } catch (e) {
-              // Continue if conversion fails
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -8369,15 +8219,11 @@ class ContractContextBuilder extends BackboneElementBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                id = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              id = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -8445,15 +8291,11 @@ class ContractContextBuilder extends BackboneElementBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                text = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              text = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -9104,15 +8946,11 @@ class ContractValuedItemBuilder extends BackboneElementBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                id = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              id = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -9200,15 +9038,11 @@ class ContractValuedItemBuilder extends BackboneElementBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirDateTimeBuilder.tryParse(stringValue);
-              if (converted != null) {
-                effectiveTime = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirDateTimeBuilder.tryParse(stringValue);
+            if (converted != null) {
+              effectiveTime = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -9236,20 +9070,16 @@ class ContractValuedItemBuilder extends BackboneElementBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              // For number types,
-              // first parse to num then pass the number directly
-              final numValue = num.tryParse(stringValue);
-              if (numValue != null) {
-                final converted = FhirDecimalBuilder.tryParse(numValue);
-                if (converted != null) {
-                  factor = converted;
-                  return;
-                }
+            final stringValue = child.toString();
+            // For number types,
+            // first parse to num then pass the number directly
+            final numValue = num.tryParse(stringValue);
+            if (numValue != null) {
+              final converted = FhirDecimalBuilder.tryParse(numValue);
+              if (converted != null) {
+                factor = converted;
+                return;
               }
-            } catch (e) {
-              // Continue if conversion fails
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -9261,20 +9091,16 @@ class ContractValuedItemBuilder extends BackboneElementBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              // For number types,
-              // first parse to num then pass the number directly
-              final numValue = num.tryParse(stringValue);
-              if (numValue != null) {
-                final converted = FhirDecimalBuilder.tryParse(numValue);
-                if (converted != null) {
-                  points = converted;
-                  return;
-                }
+            final stringValue = child.toString();
+            // For number types,
+            // first parse to num then pass the number directly
+            final numValue = num.tryParse(stringValue);
+            if (numValue != null) {
+              final converted = FhirDecimalBuilder.tryParse(numValue);
+              if (converted != null) {
+                points = converted;
+                return;
               }
-            } catch (e) {
-              // Continue if conversion fails
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -9294,15 +9120,11 @@ class ContractValuedItemBuilder extends BackboneElementBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                payment = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              payment = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -9314,15 +9136,11 @@ class ContractValuedItemBuilder extends BackboneElementBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirDateTimeBuilder.tryParse(stringValue);
-              if (converted != null) {
-                paymentDate = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirDateTimeBuilder.tryParse(stringValue);
+            if (converted != null) {
+              paymentDate = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -9360,14 +9178,10 @@ class ContractValuedItemBuilder extends BackboneElementBuilder {
             // Try to convert list of primitive types
             final convertedList = <FhirStringBuilder>[];
             for (final element in child) {
-              try {
-                final stringValue = element.toString();
-                final converted = FhirStringBuilder.tryParse(stringValue);
-                if (converted != null) {
-                  convertedList.add(converted);
-                }
-              } catch (e) {
-                // Continue if conversion fails
+              final stringValue = element.toString();
+              final converted = FhirStringBuilder.tryParse(stringValue);
+              if (converted != null) {
+                convertedList.add(converted);
               }
             }
             if (convertedList.isNotEmpty) {
@@ -9376,18 +9190,14 @@ class ContractValuedItemBuilder extends BackboneElementBuilder {
             }
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert a single primitive
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                linkId = [
-                  ...(linkId ?? []),
-                  converted,
-                ];
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              linkId = [
+                ...(linkId ?? []),
+                converted,
+              ];
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -9409,19 +9219,15 @@ class ContractValuedItemBuilder extends BackboneElementBuilder {
             // Try to convert list of primitive types
             final convertedList = <FhirUnsignedIntBuilder>[];
             for (final element in child) {
-              try {
-                final stringValue = element.toString();
-                // For number types,
-                // first parse to num then pass the number directly
-                final numValue = num.tryParse(stringValue);
-                if (numValue != null) {
-                  final converted = FhirUnsignedIntBuilder.tryParse(numValue);
-                  if (converted != null) {
-                    convertedList.add(converted);
-                  }
+              final stringValue = element.toString();
+              // For number types,
+              // first parse to num then pass the number directly
+              final numValue = num.tryParse(stringValue);
+              if (numValue != null) {
+                final converted = FhirUnsignedIntBuilder.tryParse(numValue);
+                if (converted != null) {
+                  convertedList.add(converted);
                 }
-              } catch (e) {
-                // Continue if conversion fails
               }
             }
             if (convertedList.isNotEmpty) {
@@ -9430,23 +9236,19 @@ class ContractValuedItemBuilder extends BackboneElementBuilder {
             }
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert a single primitive
-            try {
-              final stringValue = child.toString();
-              // For number types,
-              // first parse to num then pass the number directly
-              final numValue = num.tryParse(stringValue);
-              if (numValue != null) {
-                final converted = FhirUnsignedIntBuilder.tryParse(numValue);
-                if (converted != null) {
-                  securityLabelNumber = [
-                    ...(securityLabelNumber ?? []),
-                    converted,
-                  ];
-                  return;
-                }
+            final stringValue = child.toString();
+            // For number types,
+            // first parse to num then pass the number directly
+            final numValue = num.tryParse(stringValue);
+            if (numValue != null) {
+              final converted = FhirUnsignedIntBuilder.tryParse(numValue);
+              if (converted != null) {
+                securityLabelNumber = [
+                  ...(securityLabelNumber ?? []),
+                  converted,
+                ];
+                return;
               }
-            } catch (e) {
-              // Continue if conversion fails
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -10410,15 +10212,11 @@ class ContractActionBuilder extends BackboneElementBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                id = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              id = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -10462,15 +10260,11 @@ class ContractActionBuilder extends BackboneElementBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirBooleanBuilder.tryParse(stringValue);
-              if (converted != null) {
-                doNotPerform = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirBooleanBuilder.tryParse(stringValue);
+            if (converted != null) {
+              doNotPerform = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -10524,14 +10318,10 @@ class ContractActionBuilder extends BackboneElementBuilder {
             // Try to convert list of primitive types
             final convertedList = <FhirStringBuilder>[];
             for (final element in child) {
-              try {
-                final stringValue = element.toString();
-                final converted = FhirStringBuilder.tryParse(stringValue);
-                if (converted != null) {
-                  convertedList.add(converted);
-                }
-              } catch (e) {
-                // Continue if conversion fails
+              final stringValue = element.toString();
+              final converted = FhirStringBuilder.tryParse(stringValue);
+              if (converted != null) {
+                convertedList.add(converted);
               }
             }
             if (convertedList.isNotEmpty) {
@@ -10540,18 +10330,14 @@ class ContractActionBuilder extends BackboneElementBuilder {
             }
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert a single primitive
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                linkId = [
-                  ...(linkId ?? []),
-                  converted,
-                ];
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              linkId = [
+                ...(linkId ?? []),
+                converted,
+              ];
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -10589,14 +10375,10 @@ class ContractActionBuilder extends BackboneElementBuilder {
             // Try to convert list of primitive types
             final convertedList = <FhirStringBuilder>[];
             for (final element in child) {
-              try {
-                final stringValue = element.toString();
-                final converted = FhirStringBuilder.tryParse(stringValue);
-                if (converted != null) {
-                  convertedList.add(converted);
-                }
-              } catch (e) {
-                // Continue if conversion fails
+              final stringValue = element.toString();
+              final converted = FhirStringBuilder.tryParse(stringValue);
+              if (converted != null) {
+                convertedList.add(converted);
               }
             }
             if (convertedList.isNotEmpty) {
@@ -10605,18 +10387,14 @@ class ContractActionBuilder extends BackboneElementBuilder {
             }
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert a single primitive
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                contextLinkId = [
-                  ...(contextLinkId ?? []),
-                  converted,
-                ];
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              contextLinkId = [
+                ...(contextLinkId ?? []),
+                converted,
+              ];
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -10703,14 +10481,10 @@ class ContractActionBuilder extends BackboneElementBuilder {
             // Try to convert list of primitive types
             final convertedList = <FhirStringBuilder>[];
             for (final element in child) {
-              try {
-                final stringValue = element.toString();
-                final converted = FhirStringBuilder.tryParse(stringValue);
-                if (converted != null) {
-                  convertedList.add(converted);
-                }
-              } catch (e) {
-                // Continue if conversion fails
+              final stringValue = element.toString();
+              final converted = FhirStringBuilder.tryParse(stringValue);
+              if (converted != null) {
+                convertedList.add(converted);
               }
             }
             if (convertedList.isNotEmpty) {
@@ -10719,18 +10493,14 @@ class ContractActionBuilder extends BackboneElementBuilder {
             }
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert a single primitive
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                requesterLinkId = [
-                  ...(requesterLinkId ?? []),
-                  converted,
-                ];
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              requesterLinkId = [
+                ...(requesterLinkId ?? []),
+                converted,
+              ];
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -10784,14 +10554,10 @@ class ContractActionBuilder extends BackboneElementBuilder {
             // Try to convert list of primitive types
             final convertedList = <FhirStringBuilder>[];
             for (final element in child) {
-              try {
-                final stringValue = element.toString();
-                final converted = FhirStringBuilder.tryParse(stringValue);
-                if (converted != null) {
-                  convertedList.add(converted);
-                }
-              } catch (e) {
-                // Continue if conversion fails
+              final stringValue = element.toString();
+              final converted = FhirStringBuilder.tryParse(stringValue);
+              if (converted != null) {
+                convertedList.add(converted);
               }
             }
             if (convertedList.isNotEmpty) {
@@ -10800,18 +10566,14 @@ class ContractActionBuilder extends BackboneElementBuilder {
             }
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert a single primitive
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                performerLinkId = [
-                  ...(performerLinkId ?? []),
-                  converted,
-                ];
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              performerLinkId = [
+                ...(performerLinkId ?? []),
+                converted,
+              ];
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -10849,14 +10611,10 @@ class ContractActionBuilder extends BackboneElementBuilder {
             // Try to convert list of primitive types
             final convertedList = <FhirStringBuilder>[];
             for (final element in child) {
-              try {
-                final stringValue = element.toString();
-                final converted = FhirStringBuilder.tryParse(stringValue);
-                if (converted != null) {
-                  convertedList.add(converted);
-                }
-              } catch (e) {
-                // Continue if conversion fails
+              final stringValue = element.toString();
+              final converted = FhirStringBuilder.tryParse(stringValue);
+              if (converted != null) {
+                convertedList.add(converted);
               }
             }
             if (convertedList.isNotEmpty) {
@@ -10865,18 +10623,14 @@ class ContractActionBuilder extends BackboneElementBuilder {
             }
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert a single primitive
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                reasonLinkId = [
-                  ...(reasonLinkId ?? []),
-                  converted,
-                ];
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              reasonLinkId = [
+                ...(reasonLinkId ?? []),
+                converted,
+              ];
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -10914,19 +10668,15 @@ class ContractActionBuilder extends BackboneElementBuilder {
             // Try to convert list of primitive types
             final convertedList = <FhirUnsignedIntBuilder>[];
             for (final element in child) {
-              try {
-                final stringValue = element.toString();
-                // For number types,
-                // first parse to num then pass the number directly
-                final numValue = num.tryParse(stringValue);
-                if (numValue != null) {
-                  final converted = FhirUnsignedIntBuilder.tryParse(numValue);
-                  if (converted != null) {
-                    convertedList.add(converted);
-                  }
+              final stringValue = element.toString();
+              // For number types,
+              // first parse to num then pass the number directly
+              final numValue = num.tryParse(stringValue);
+              if (numValue != null) {
+                final converted = FhirUnsignedIntBuilder.tryParse(numValue);
+                if (converted != null) {
+                  convertedList.add(converted);
                 }
-              } catch (e) {
-                // Continue if conversion fails
               }
             }
             if (convertedList.isNotEmpty) {
@@ -10935,23 +10685,19 @@ class ContractActionBuilder extends BackboneElementBuilder {
             }
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert a single primitive
-            try {
-              final stringValue = child.toString();
-              // For number types,
-              // first parse to num then pass the number directly
-              final numValue = num.tryParse(stringValue);
-              if (numValue != null) {
-                final converted = FhirUnsignedIntBuilder.tryParse(numValue);
-                if (converted != null) {
-                  securityLabelNumber = [
-                    ...(securityLabelNumber ?? []),
-                    converted,
-                  ];
-                  return;
-                }
+            final stringValue = child.toString();
+            // For number types,
+            // first parse to num then pass the number directly
+            final numValue = num.tryParse(stringValue);
+            if (numValue != null) {
+              final converted = FhirUnsignedIntBuilder.tryParse(numValue);
+              if (converted != null) {
+                securityLabelNumber = [
+                  ...(securityLabelNumber ?? []),
+                  converted,
+                ];
+                return;
               }
-            } catch (e) {
-              // Continue if conversion fails
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -11631,15 +11377,11 @@ class ContractSubjectBuilder extends BackboneElementBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                id = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              id = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -12109,15 +11851,11 @@ class ContractSignerBuilder extends BackboneElementBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                id = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              id = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -12605,15 +12343,11 @@ class ContractFriendlyBuilder extends BackboneElementBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                id = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              id = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -13087,15 +12821,11 @@ class ContractLegalBuilder extends BackboneElementBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                id = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              id = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -13571,15 +13301,11 @@ class ContractRuleBuilder extends BackboneElementBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                id = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              id = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');

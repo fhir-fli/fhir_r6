@@ -55,9 +55,7 @@ enum AdverseEventStatusBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static AdverseEventStatusBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static AdverseEventStatusBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -65,9 +63,7 @@ enum AdverseEventStatusBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static AdverseEventStatusBuilderEnum? fromString(
-    String? value,
-  ) {
+  static AdverseEventStatusBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

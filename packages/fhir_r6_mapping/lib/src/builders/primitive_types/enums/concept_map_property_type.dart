@@ -50,9 +50,7 @@ enum ConceptMapPropertyTypeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static ConceptMapPropertyTypeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static ConceptMapPropertyTypeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -60,9 +58,7 @@ enum ConceptMapPropertyTypeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static ConceptMapPropertyTypeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static ConceptMapPropertyTypeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

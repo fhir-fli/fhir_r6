@@ -40,9 +40,7 @@ enum ImagingSelection2DGraphicTypeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static ImagingSelection2DGraphicTypeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static ImagingSelection2DGraphicTypeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -50,9 +48,7 @@ enum ImagingSelection2DGraphicTypeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static ImagingSelection2DGraphicTypeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static ImagingSelection2DGraphicTypeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

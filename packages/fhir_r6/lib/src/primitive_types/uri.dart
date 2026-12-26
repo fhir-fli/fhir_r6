@@ -45,7 +45,7 @@ class FhirUri extends PrimitiveType
         ArtifactXArtifactAssessment,
         TargetXArtifactAssessmentRelatesTo,
         TargetXCitationRelatesTo,
-        TargetXCitationRelatesTo1,
+        TargetXCitationCitedArtifactRelatesTo,
         TargetXCompositionRelatesTo,
         TargetXEvidenceRelatesTo,
         TargetXEvidenceVariableRelatesTo,

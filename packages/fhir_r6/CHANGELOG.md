@@ -1,5 +1,34 @@
 # fhir_r6
 
+## [0.19.0]
+
+Breaking: backbone fields that share a name with another backbone of the
+same resource now use the class generated for their own path.
+
+- The generator built each backbone field's type from the resource name and
+  the element name, so a second backbone with the same short name (each
+  gets a numbered class, `ClaimResponseDetail1`) was typed with the first
+  one's class. Reading a valid resource could throw: a `ClaimResponse` with
+  `addItem.detail` failed with "Null check operator used on a null value",
+  because `item.detail`'s class requires `detailSequence`; and
+  `CapabilityStatement.rest.interaction` read its `code` with the
+  type-level value set instead of `SystemRestfulInteraction`.
+
+- Fields that change type: CapabilityStatement.rest.interaction;
+  Citation.citedArtifact classification, relatesTo, statusDate;
+  ClaimResponse.addItem.detail and .detail.subDetail;
+  ExplanationOfBenefit.addItem.bodySite, .detail and .detail.subDetail;
+  MeasureReport.group.stratifier.stratum.population; MolecularDefinition
+  representation.extracted and representation.relative.edit
+  coordinateInterval and their coordinateSystem; NutritionOrder
+  supplement.schedule and enteralFormula.administration.schedule; TestPlan.testCase.dependency and .scope;
+  TestReport.test.action and .teardown.action; TestScript.test.action,
+  .teardown.action, .common, .common.parameter and .common.action.
+- `TestPlan.testCase.scope.artifact[x]` uses
+  `ArtifactXTestPlanTestCaseScope` (it used TestPlan.scope's interface).
+- `TargetXCitationRelatesTo1` is `TargetXCitationCitedArtifactRelatesTo`:
+  choice interfaces shared by two elements are named by the full path.
+
 ## [0.18.0]
 
 Breaking: every resource's own `id` is a `FhirId`, and `Extension.url` a

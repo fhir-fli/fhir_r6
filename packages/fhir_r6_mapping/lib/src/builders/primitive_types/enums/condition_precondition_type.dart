@@ -25,9 +25,7 @@ enum ConditionPreconditionTypeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static ConditionPreconditionTypeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static ConditionPreconditionTypeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -35,9 +33,7 @@ enum ConditionPreconditionTypeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static ConditionPreconditionTypeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static ConditionPreconditionTypeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

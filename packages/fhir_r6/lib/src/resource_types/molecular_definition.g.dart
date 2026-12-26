@@ -893,7 +893,7 @@ abstract class $MolecularDefinitionExtractedCopyWith<T>
     List<FhirExtension>? extension_,
     List<FhirExtension>? modifierExtension,
     Reference? startingMolecule,
-    MolecularDefinitionCoordinateInterval? coordinateInterval,
+    MolecularDefinitionCoordinateInterval1? coordinateInterval,
     FhirBoolean? reverseComplement,
     bool? disallowExtensions,
   });
@@ -930,7 +930,7 @@ class _$MolecularDefinitionExtractedCopyWithImpl<T>
             : (startingMolecule as Reference?) ?? _value.startingMolecule,
         coordinateInterval: identical(coordinateInterval, fhirSentinel)
             ? _value.coordinateInterval
-            : coordinateInterval as MolecularDefinitionCoordinateInterval?,
+            : coordinateInterval as MolecularDefinitionCoordinateInterval1?,
         reverseComplement: identical(reverseComplement, fhirSentinel)
             ? _value.reverseComplement
             : reverseComplement as FhirBoolean?,
@@ -959,7 +959,7 @@ abstract class $MolecularDefinitionCoordinateInterval1CopyWith<T>
     FhirString? id,
     List<FhirExtension>? extension_,
     List<FhirExtension>? modifierExtension,
-    MolecularDefinitionCoordinateSystem? coordinateSystem,
+    MolecularDefinitionCoordinateSystem1? coordinateSystem,
     StartXMolecularDefinitionRepresentationExtractedCoordinateInterval? startX,
     EndXMolecularDefinitionRepresentationExtractedCoordinateInterval? endX,
     bool? disallowExtensions,
@@ -994,7 +994,7 @@ class _$MolecularDefinitionCoordinateInterval1CopyWithImpl<T>
             : modifierExtension as List<FhirExtension>?,
         coordinateSystem: identical(coordinateSystem, fhirSentinel)
             ? _value.coordinateSystem
-            : coordinateSystem as MolecularDefinitionCoordinateSystem?,
+            : coordinateSystem as MolecularDefinitionCoordinateSystem1?,
         startX: identical(startX, fhirSentinel)
             ? _value.startX
             : startX
@@ -1343,7 +1343,7 @@ abstract class $MolecularDefinitionEditCopyWith<T>
     List<FhirExtension>? extension_,
     List<FhirExtension>? modifierExtension,
     FhirInteger? editOrder,
-    MolecularDefinitionCoordinateInterval? coordinateInterval,
+    MolecularDefinitionCoordinateInterval2? coordinateInterval,
     Reference? replacementMolecule,
     Reference? replacedMolecule,
     bool? disallowExtensions,
@@ -1382,7 +1382,7 @@ class _$MolecularDefinitionEditCopyWithImpl<T>
             : editOrder as FhirInteger?,
         coordinateInterval: identical(coordinateInterval, fhirSentinel)
             ? _value.coordinateInterval
-            : coordinateInterval as MolecularDefinitionCoordinateInterval?,
+            : coordinateInterval as MolecularDefinitionCoordinateInterval2?,
         replacementMolecule: identical(replacementMolecule, fhirSentinel)
             ? _value.replacementMolecule
             : (replacementMolecule as Reference?) ?? _value.replacementMolecule,
@@ -1412,7 +1412,7 @@ abstract class $MolecularDefinitionCoordinateInterval2CopyWith<T>
     FhirString? id,
     List<FhirExtension>? extension_,
     List<FhirExtension>? modifierExtension,
-    MolecularDefinitionCoordinateSystem? coordinateSystem,
+    MolecularDefinitionCoordinateSystem2? coordinateSystem,
     StartXMolecularDefinitionRepresentationRelativeEditCoordinateInterval?
         startX,
     EndXMolecularDefinitionRepresentationRelativeEditCoordinateInterval? endX,
@@ -1448,7 +1448,7 @@ class _$MolecularDefinitionCoordinateInterval2CopyWithImpl<T>
             : modifierExtension as List<FhirExtension>?,
         coordinateSystem: identical(coordinateSystem, fhirSentinel)
             ? _value.coordinateSystem
-            : coordinateSystem as MolecularDefinitionCoordinateSystem?,
+            : coordinateSystem as MolecularDefinitionCoordinateSystem2?,
         startX: identical(startX, fhirSentinel)
             ? _value.startX
             : startX

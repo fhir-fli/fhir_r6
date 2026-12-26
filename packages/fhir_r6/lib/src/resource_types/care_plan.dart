@@ -52,7 +52,11 @@ class CarePlan extends DomainResource {
     Map<String, dynamic> json,
   ) {
     return CarePlan(
-      id: JsonParser.parsePrimitive<FhirId>(json, 'id', FhirId.fromJson),
+      id: JsonParser.parsePrimitive<FhirId>(
+        json,
+        'id',
+        FhirId.fromJson,
+      ),
       meta: JsonParser.parseObject<FhirMeta>(
         json,
         'meta',

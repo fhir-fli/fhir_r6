@@ -481,15 +481,15 @@ abstract class $CitationCitedArtifactCopyWith<T>
     FhirDateTime? dateAccessed,
     FhirString? version,
     List<CodeableConcept>? currentState,
-    List<CitationStatusDate>? statusDate,
+    List<CitationStatusDate1>? statusDate,
     List<CitationTitle>? title,
     List<CitationAbstract>? abstract_,
     CitationPart? part_,
     Reference? baseCitation,
-    List<CitationRelatesTo>? relatesTo,
+    List<CitationRelatesTo1>? relatesTo,
     List<CitationPublicationForm>? publicationForm,
     List<CitationWebLocation>? webLocation,
-    List<CitationClassification>? classification,
+    List<CitationClassification1>? classification,
     CitationContributorship? contributorship,
     List<Annotation>? note,
     bool? disallowExtensions,
@@ -552,7 +552,7 @@ class _$CitationCitedArtifactCopyWithImpl<T>
             : currentState as List<CodeableConcept>?,
         statusDate: identical(statusDate, fhirSentinel)
             ? _value.statusDate
-            : statusDate as List<CitationStatusDate>?,
+            : statusDate as List<CitationStatusDate1>?,
         title: identical(title, fhirSentinel)
             ? _value.title
             : title as List<CitationTitle>?,
@@ -567,7 +567,7 @@ class _$CitationCitedArtifactCopyWithImpl<T>
             : baseCitation as Reference?,
         relatesTo: identical(relatesTo, fhirSentinel)
             ? _value.relatesTo
-            : relatesTo as List<CitationRelatesTo>?,
+            : relatesTo as List<CitationRelatesTo1>?,
         publicationForm: identical(publicationForm, fhirSentinel)
             ? _value.publicationForm
             : publicationForm as List<CitationPublicationForm>?,
@@ -576,7 +576,7 @@ class _$CitationCitedArtifactCopyWithImpl<T>
             : webLocation as List<CitationWebLocation>?,
         classification: identical(classification, fhirSentinel)
             ? _value.classification
-            : classification as List<CitationClassification>?,
+            : classification as List<CitationClassification1>?,
         contributorship: identical(contributorship, fhirSentinel)
             ? _value.contributorship
             : contributorship as CitationContributorship?,
@@ -867,7 +867,7 @@ abstract class $CitationRelatesTo1CopyWith<T>
     FhirString? label,
     FhirString? display,
     FhirMarkdown? citation,
-    TargetXCitationRelatesTo1? targetX,
+    TargetXCitationCitedArtifactRelatesTo? targetX,
     bool? disallowExtensions,
   });
 }
@@ -918,7 +918,7 @@ class _$CitationRelatesTo1CopyWithImpl<T>
             : citation as FhirMarkdown?,
         targetX: identical(targetX, fhirSentinel)
             ? _value.targetX
-            : targetX as TargetXCitationRelatesTo1?,
+            : targetX as TargetXCitationCitedArtifactRelatesTo?,
         disallowExtensions: identical(disallowExtensions, fhirSentinel)
             ? _value.disallowExtensions
             : disallowExtensions as bool?,

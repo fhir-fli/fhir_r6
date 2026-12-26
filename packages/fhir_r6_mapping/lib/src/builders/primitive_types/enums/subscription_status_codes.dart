@@ -40,9 +40,7 @@ enum SubscriptionStatusCodesBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static SubscriptionStatusCodesBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static SubscriptionStatusCodesBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -50,9 +48,7 @@ enum SubscriptionStatusCodesBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static SubscriptionStatusCodesBuilderEnum? fromString(
-    String? value,
-  ) {
+  static SubscriptionStatusCodesBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

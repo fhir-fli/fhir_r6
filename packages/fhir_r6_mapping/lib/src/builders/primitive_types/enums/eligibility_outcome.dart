@@ -35,9 +35,7 @@ enum EligibilityOutcomeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static EligibilityOutcomeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static EligibilityOutcomeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -45,9 +43,7 @@ enum EligibilityOutcomeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static EligibilityOutcomeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static EligibilityOutcomeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

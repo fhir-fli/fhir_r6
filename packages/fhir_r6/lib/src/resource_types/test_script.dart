@@ -64,7 +64,11 @@ class TestScript extends CanonicalResource {
     Map<String, dynamic> json,
   ) {
     return TestScript(
-      id: JsonParser.parsePrimitive<FhirId>(json, 'id', FhirId.fromJson),
+      id: JsonParser.parsePrimitive<FhirId>(
+        json,
+        'id',
+        FhirId.fromJson,
+      ),
       meta: JsonParser.parseObject<FhirMeta>(
         json,
         'meta',
@@ -258,8 +262,8 @@ class TestScript extends CanonicalResource {
         TestScriptTeardown.fromJson,
       ),
       common: (json['common'] as List<dynamic>?)
-          ?.map<TestScriptCommon>(
-            (v) => TestScriptCommon.fromJson(
+          ?.map<TestScriptCommon1>(
+            (v) => TestScriptCommon1.fromJson(
               {...v as Map<String, dynamic>},
             ),
           )
@@ -400,7 +404,7 @@ class TestScript extends CanonicalResource {
 
   /// [common]
   /// A common collection of actions that can be re-used in a TestScript.
-  final List<TestScriptCommon>? common;
+  final List<TestScriptCommon1>? common;
   @override
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -1058,7 +1062,7 @@ class TestScript extends CanonicalResource {
     )) {
       return false;
     }
-    if (!FhirBase.listEquals<TestScriptCommon>(
+    if (!FhirBase.listEquals<TestScriptCommon1>(
       common,
       o.common,
     )) {
@@ -7106,8 +7110,8 @@ class TestScriptTest extends BackboneElement {
         FhirString.fromJson,
       ),
       action: (json['action'] as List<dynamic>?)
-          ?.map<TestScriptAction>(
-            (v) => TestScriptAction.fromJson(
+          ?.map<TestScriptAction1>(
+            (v) => TestScriptAction1.fromJson(
               {...v as Map<String, dynamic>},
             ),
           )
@@ -7169,7 +7173,7 @@ class TestScriptTest extends BackboneElement {
 
   /// [action]
   /// Action would contain either an operation or an assertion.
-  final List<TestScriptAction>? action;
+  final List<TestScriptAction1>? action;
   @override
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -7377,7 +7381,7 @@ class TestScriptTest extends BackboneElement {
     )) {
       return false;
     }
-    if (!FhirBase.listEquals<TestScriptAction>(
+    if (!FhirBase.listEquals<TestScriptAction1>(
       action,
       o.action,
     )) {
@@ -7757,8 +7761,8 @@ class TestScriptTeardown extends BackboneElement {
           )
           .toList(),
       action: (json['action'] as List<dynamic>)
-          .map<TestScriptAction>(
-            (v) => TestScriptAction.fromJson(
+          .map<TestScriptAction2>(
+            (v) => TestScriptAction2.fromJson(
               {...v as Map<String, dynamic>},
             ),
           )
@@ -7810,7 +7814,7 @@ class TestScriptTeardown extends BackboneElement {
 
   /// [action]
   /// The teardown action will only contain an operation.
-  final List<TestScriptAction> action;
+  final List<TestScriptAction2> action;
   @override
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -7986,7 +7990,7 @@ class TestScriptTeardown extends BackboneElement {
     )) {
       return false;
     }
-    if (!FhirBase.listEquals<TestScriptAction>(
+    if (!FhirBase.listEquals<TestScriptAction2>(
       action,
       o.action,
     )) {
@@ -8357,15 +8361,15 @@ class TestScriptCommon1 extends BackboneElement {
         FhirString.fromJson,
       ),
       parameter: (json['parameter'] as List<dynamic>?)
-          ?.map<TestScriptParameter>(
-            (v) => TestScriptParameter.fromJson(
+          ?.map<TestScriptParameter1>(
+            (v) => TestScriptParameter1.fromJson(
               {...v as Map<String, dynamic>},
             ),
           )
           .toList(),
       action: (json['action'] as List<dynamic>)
-          .map<TestScriptAction>(
-            (v) => TestScriptAction.fromJson(
+          .map<TestScriptAction3>(
+            (v) => TestScriptAction3.fromJson(
               {...v as Map<String, dynamic>},
             ),
           )
@@ -8433,12 +8437,12 @@ class TestScriptCommon1 extends BackboneElement {
   /// [parameter]
   /// Optional named parameter(s) to provide input values to this common
   /// collection of actions from this or an external TestScript.
-  final List<TestScriptParameter>? parameter;
+  final List<TestScriptParameter1>? parameter;
 
   /// [action]
   /// An action will contain either an operation or an assertion but not
   /// both.
-  final List<TestScriptAction> action;
+  final List<TestScriptAction3> action;
   @override
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -8666,13 +8670,13 @@ class TestScriptCommon1 extends BackboneElement {
     )) {
       return false;
     }
-    if (!FhirBase.listEquals<TestScriptParameter>(
+    if (!FhirBase.listEquals<TestScriptParameter1>(
       parameter,
       o.parameter,
     )) {
       return false;
     }
-    if (!FhirBase.listEquals<TestScriptAction>(
+    if (!FhirBase.listEquals<TestScriptAction3>(
       action,
       o.action,
     )) {

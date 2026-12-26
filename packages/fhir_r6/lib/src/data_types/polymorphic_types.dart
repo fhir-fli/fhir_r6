@@ -115,7 +115,7 @@ abstract class TargetXCitationRelatesTo extends DataType
 
 /// The artifact that is related to this Citation Resource's cited
 /// artifact.
-abstract class TargetXCitationRelatesTo1 extends DataType
+abstract class TargetXCitationCitedArtifactRelatesTo extends DataType
     implements PolymorphicType {}
 
 /// A date or period in the past or future indicating when the event

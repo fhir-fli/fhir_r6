@@ -72,7 +72,11 @@ class Citation extends MetadataResource {
     Map<String, dynamic> json,
   ) {
     return Citation(
-      id: JsonParser.parsePrimitive<FhirId>(json, 'id', FhirId.fromJson),
+      id: JsonParser.parsePrimitive<FhirId>(
+        json,
+        'id',
+        FhirId.fromJson,
+      ),
       meta: JsonParser.parseObject<FhirMeta>(
         json,
         'meta',
@@ -2534,8 +2538,8 @@ class CitationCitedArtifact extends BackboneElement {
           )
           .toList(),
       statusDate: (json['statusDate'] as List<dynamic>?)
-          ?.map<CitationStatusDate>(
-            (v) => CitationStatusDate.fromJson(
+          ?.map<CitationStatusDate1>(
+            (v) => CitationStatusDate1.fromJson(
               {...v as Map<String, dynamic>},
             ),
           )
@@ -2565,8 +2569,8 @@ class CitationCitedArtifact extends BackboneElement {
         Reference.fromJson,
       ),
       relatesTo: (json['relatesTo'] as List<dynamic>?)
-          ?.map<CitationRelatesTo>(
-            (v) => CitationRelatesTo.fromJson(
+          ?.map<CitationRelatesTo1>(
+            (v) => CitationRelatesTo1.fromJson(
               {...v as Map<String, dynamic>},
             ),
           )
@@ -2586,8 +2590,8 @@ class CitationCitedArtifact extends BackboneElement {
           )
           .toList(),
       classification: (json['classification'] as List<dynamic>?)
-          ?.map<CitationClassification>(
-            (v) => CitationClassification.fromJson(
+          ?.map<CitationClassification1>(
+            (v) => CitationClassification1.fromJson(
               {...v as Map<String, dynamic>},
             ),
           )
@@ -2675,7 +2679,7 @@ class CitationCitedArtifact extends BackboneElement {
   /// [statusDate]
   /// An effective date or period, historical or future, actual or expected,
   /// for a status of the cited artifact.
-  final List<CitationStatusDate>? statusDate;
+  final List<CitationStatusDate1>? statusDate;
 
   /// [title]
   /// The title details of the article or artifact.
@@ -2697,7 +2701,7 @@ class CitationCitedArtifact extends BackboneElement {
 
   /// [relatesTo]
   /// The artifact related to the cited artifact.
-  final List<CitationRelatesTo>? relatesTo;
+  final List<CitationRelatesTo1>? relatesTo;
 
   /// [publicationForm]
   /// Where, when and how the artifact was published. If multiple, used to
@@ -2711,7 +2715,7 @@ class CitationCitedArtifact extends BackboneElement {
 
   /// [classification]
   /// The assignment to an organizing scheme.
-  final List<CitationClassification>? classification;
+  final List<CitationClassification1>? classification;
 
   /// [contributorship]
   /// This element is used to list authors and other contributors, their
@@ -3063,7 +3067,7 @@ class CitationCitedArtifact extends BackboneElement {
     )) {
       return false;
     }
-    if (!FhirBase.listEquals<CitationStatusDate>(
+    if (!FhirBase.listEquals<CitationStatusDate1>(
       statusDate,
       o.statusDate,
     )) {
@@ -3093,7 +3097,7 @@ class CitationCitedArtifact extends BackboneElement {
     )) {
       return false;
     }
-    if (!FhirBase.listEquals<CitationRelatesTo>(
+    if (!FhirBase.listEquals<CitationRelatesTo1>(
       relatesTo,
       o.relatesTo,
     )) {
@@ -3111,7 +3115,7 @@ class CitationCitedArtifact extends BackboneElement {
     )) {
       return false;
     }
-    if (!FhirBase.listEquals<CitationClassification>(
+    if (!FhirBase.listEquals<CitationClassification1>(
       classification,
       o.classification,
     )) {
@@ -4458,13 +4462,13 @@ class CitationRelatesTo1 extends BackboneElement {
     this.label,
     this.display,
     this.citation,
-    TargetXCitationRelatesTo1? targetX,
+    TargetXCitationCitedArtifactRelatesTo? targetX,
     FhirUri? targetUri,
     Attachment? targetAttachment,
     FhirCanonical? targetCanonical,
     Reference? targetReference,
     super.disallowExtensions,
-  })  : targetX = singleChoice<TargetXCitationRelatesTo1>(
+  })  : targetX = singleChoice<TargetXCitationCitedArtifactRelatesTo>(
             'CitationRelatesTo1.target[x]', [
           targetX,
           targetUri,
@@ -4525,7 +4529,8 @@ class CitationRelatesTo1 extends BackboneElement {
         'citation',
         FhirMarkdown.fromJson,
       ),
-      targetX: JsonParser.parsePolymorphic<TargetXCitationRelatesTo1>(
+      targetX:
+          JsonParser.parsePolymorphic<TargetXCitationCitedArtifactRelatesTo>(
         json,
         {
           'targetUri': FhirUri.fromJson,
@@ -4605,7 +4610,7 @@ class CitationRelatesTo1 extends BackboneElement {
   /// [targetX]
   /// The artifact that is related to this Citation Resource's cited
   /// artifact.
-  final TargetXCitationRelatesTo1? targetX;
+  final TargetXCitationCitedArtifactRelatesTo? targetX;
 
   /// Getter for [targetUri] as a FhirUri
   FhirUri? get targetUri => targetX?.isAs<FhirUri>();

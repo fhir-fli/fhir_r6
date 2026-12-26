@@ -65,9 +65,7 @@ enum AdditionalBindingPurposeVSBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static AdditionalBindingPurposeVSBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static AdditionalBindingPurposeVSBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -75,9 +73,7 @@ enum AdditionalBindingPurposeVSBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static AdditionalBindingPurposeVSBuilderEnum? fromString(
-    String? value,
-  ) {
+  static AdditionalBindingPurposeVSBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

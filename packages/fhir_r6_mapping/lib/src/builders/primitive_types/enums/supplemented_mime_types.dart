@@ -30,9 +30,7 @@ enum SupplementedMimeTypesBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static SupplementedMimeTypesBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static SupplementedMimeTypesBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -40,9 +38,7 @@ enum SupplementedMimeTypesBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static SupplementedMimeTypesBuilderEnum? fromString(
-    String? value,
-  ) {
+  static SupplementedMimeTypesBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

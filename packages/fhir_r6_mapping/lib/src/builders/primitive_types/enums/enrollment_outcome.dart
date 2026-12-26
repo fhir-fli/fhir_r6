@@ -35,9 +35,7 @@ enum EnrollmentOutcomeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static EnrollmentOutcomeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static EnrollmentOutcomeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -45,9 +43,7 @@ enum EnrollmentOutcomeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static EnrollmentOutcomeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static EnrollmentOutcomeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

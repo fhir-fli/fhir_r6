@@ -40,9 +40,7 @@ enum ConformanceExpectationBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static ConformanceExpectationBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static ConformanceExpectationBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -50,9 +48,7 @@ enum ConformanceExpectationBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static ConformanceExpectationBuilderEnum? fromString(
-    String? value,
-  ) {
+  static ConformanceExpectationBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

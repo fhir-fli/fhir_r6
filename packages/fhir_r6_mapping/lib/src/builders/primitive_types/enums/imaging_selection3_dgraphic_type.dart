@@ -45,9 +45,7 @@ enum ImagingSelection3DGraphicTypeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static ImagingSelection3DGraphicTypeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static ImagingSelection3DGraphicTypeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -55,9 +53,7 @@ enum ImagingSelection3DGraphicTypeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static ImagingSelection3DGraphicTypeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static ImagingSelection3DGraphicTypeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

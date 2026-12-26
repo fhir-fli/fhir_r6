@@ -1190,9 +1190,7 @@ enum RequestResourceTypesBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static RequestResourceTypesBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static RequestResourceTypesBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -1200,9 +1198,7 @@ enum RequestResourceTypesBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static RequestResourceTypesBuilderEnum? fromString(
-    String? value,
-  ) {
+  static RequestResourceTypesBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

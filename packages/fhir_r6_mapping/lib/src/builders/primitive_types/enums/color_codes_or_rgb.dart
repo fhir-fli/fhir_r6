@@ -755,9 +755,7 @@ enum ColorCodesOrRGBBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static ColorCodesOrRGBBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static ColorCodesOrRGBBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -765,9 +763,7 @@ enum ColorCodesOrRGBBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static ColorCodesOrRGBBuilderEnum? fromString(
-    String? value,
-  ) {
+  static ColorCodesOrRGBBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

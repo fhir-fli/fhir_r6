@@ -30,9 +30,7 @@ enum GoalAcceptStatusBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static GoalAcceptStatusBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static GoalAcceptStatusBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -40,9 +38,7 @@ enum GoalAcceptStatusBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static GoalAcceptStatusBuilderEnum? fromString(
-    String? value,
-  ) {
+  static GoalAcceptStatusBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

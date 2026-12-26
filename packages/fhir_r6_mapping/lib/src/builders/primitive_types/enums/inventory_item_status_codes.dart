@@ -35,9 +35,7 @@ enum InventoryItemStatusCodesBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static InventoryItemStatusCodesBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static InventoryItemStatusCodesBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -45,9 +43,7 @@ enum InventoryItemStatusCodesBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static InventoryItemStatusCodesBuilderEnum? fromString(
-    String? value,
-  ) {
+  static InventoryItemStatusCodesBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

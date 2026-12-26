@@ -40,9 +40,7 @@ enum PriceComponentTypeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static PriceComponentTypeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static PriceComponentTypeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -50,9 +48,7 @@ enum PriceComponentTypeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static PriceComponentTypeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static PriceComponentTypeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }
