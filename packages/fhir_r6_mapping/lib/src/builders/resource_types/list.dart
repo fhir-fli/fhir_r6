@@ -58,10 +58,10 @@ class FhirListBuilder extends DomainResourceBuilder {
   ) {
     const objectPath = 'List';
     return FhirListBuilder(
-      id: JsonParser.parsePrimitive<FhirStringBuilder>(
+      id: JsonParser.parsePrimitive<FhirIdBuilder>(
         json,
         'id',
-        FhirStringBuilder.fromJson,
+        FhirIdBuilder.fromJson,
         '$objectPath.id',
       ),
       meta: JsonParser.parseObject<FhirMetaBuilder>(
@@ -529,14 +529,14 @@ class FhirListBuilder extends DomainResourceBuilder {
     switch (childName) {
       case 'id':
         {
-          if (child is FhirStringBuilder) {
+          if (child is FhirIdBuilder) {
             id = child;
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
             try {
               final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
+              final converted = FhirIdBuilder.tryParse(stringValue);
               if (converted != null) {
                 id = converted;
                 return;
@@ -855,7 +855,7 @@ class FhirListBuilder extends DomainResourceBuilder {
   List<String> typeByElementName(String fieldName) {
     switch (fieldName) {
       case 'id':
-        return ['FhirStringBuilder'];
+        return ['FhirIdBuilder'];
       case 'meta':
         return ['FhirMetaBuilder'];
       case 'implicitRules':
@@ -908,7 +908,7 @@ class FhirListBuilder extends DomainResourceBuilder {
     switch (propertyName) {
       case 'id':
         {
-          id = FhirStringBuilder.empty();
+          id = FhirIdBuilder.empty();
           return;
         }
       case 'meta':
@@ -1020,7 +1020,7 @@ class FhirListBuilder extends DomainResourceBuilder {
   FhirListBuilder clone() => throw UnimplementedError();
   @override
   FhirListBuilder copyWith({
-    FhirStringBuilder? id,
+    FhirIdBuilder? id,
     FhirMetaBuilder? meta,
     FhirUriBuilder? implicitRules,
     AllLanguagesBuilder? language,

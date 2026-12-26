@@ -23,7 +23,7 @@ Future<void> main() async {
   });
 
   test('a Patient is its own subject', () async {
-    await dao.saveResource(Patient(id: 'pat-1'.toFhirString));
+    await dao.saveResource(Patient(id: 'pat-1'.toFhirId));
     expect(await dao.subjectOfCare('Patient', 'pat-1'), equals('pat-1'));
   });
 
@@ -37,7 +37,7 @@ Future<void> main() async {
   test('an Observation resolves through subject', () async {
     await dao.saveResource(
       Observation(
-        id: 'obs-1'.toFhirString,
+        id: 'obs-1'.toFhirId,
         status: ObservationStatus.final_,
         code: CodeableConcept(text: 'weight'.toFhirString),
         subject: Reference(reference: 'Patient/pat-2'.toFhirString),
@@ -49,7 +49,7 @@ Future<void> main() async {
   test('a Condition resolves through subject', () async {
     await dao.saveResource(
       Condition(
-        id: 'con-1'.toFhirString,
+        id: 'con-1'.toFhirId,
         clinicalStatus: CodeableConcept(text: 'active'.toFhirString),
         subject: Reference(reference: 'Patient/pat-3'.toFhirString),
       ),
@@ -60,7 +60,7 @@ Future<void> main() async {
   test('an Encounter resolves through subject', () async {
     await dao.saveResource(
       Encounter(
-        id: 'enc-1'.toFhirString,
+        id: 'enc-1'.toFhirId,
         status: EncounterStatus.completed,
         class_: [CodeableConcept(text: 'ambulatory'.toFhirString)],
         subject: Reference(reference: 'Patient/pat-4'.toFhirString),
@@ -72,7 +72,7 @@ Future<void> main() async {
   test('a resource with no patient link resolves to nothing', () async {
     await dao.saveResource(
       Organization(
-        id: 'org-1'.toFhirString,
+        id: 'org-1'.toFhirId,
         name: 'Camp Clinic'.toFhirString,
       ),
     );
@@ -84,7 +84,7 @@ Future<void> main() async {
     // them is a person whose record was accessed.
     await dao.saveResource(
       Observation(
-        id: 'obs-dev'.toFhirString,
+        id: 'obs-dev'.toFhirId,
         status: ObservationStatus.final_,
         code: CodeableConcept(text: 'room temperature'.toFhirString),
         subject: Reference(reference: 'Device/dev-1'.toFhirString),
@@ -100,7 +100,7 @@ Future<void> main() async {
     // record than answering nothing.
     await dao.saveResource(
       Observation(
-        id: 'obs-perf'.toFhirString,
+        id: 'obs-perf'.toFhirId,
         status: ObservationStatus.final_,
         code: CodeableConcept(text: 'weight'.toFhirString),
         performer: [Reference(reference: 'Patient/pat-5'.toFhirString)],

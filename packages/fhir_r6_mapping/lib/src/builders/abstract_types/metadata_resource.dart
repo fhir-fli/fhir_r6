@@ -141,7 +141,7 @@ abstract class MetadataResourceBuilder extends CanonicalResourceBuilder {
 
   @override
   MetadataResourceBuilder copyWith({
-    FhirStringBuilder? id,
+    FhirIdBuilder? id,
     FhirMetaBuilder? meta,
     FhirUriBuilder? implicitRules,
     AllLanguagesBuilder? language,

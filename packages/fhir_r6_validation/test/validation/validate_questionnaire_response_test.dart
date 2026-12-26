@@ -7,7 +7,7 @@ void main() {
     test('validates QuestionnaireResponse with valid Questionnaire reference',
         () async {
       final questionnaireResponse = QuestionnaireResponse(
-        id: 'example'.toFhirString,
+        id: 'example'.toFhirId,
         status: QuestionnaireResponseStatus.completed,
         questionnaire: 'Questionnaire/example'.toFhirCanonical,
         item: [
@@ -38,7 +38,7 @@ void main() {
     test('reports error when Questionnaire cannot be retrieved from cache',
         () async {
       final questionnaire = Questionnaire(
-        id: 'example'.toFhirString,
+        id: 'example'.toFhirId,
         status: PublicationStatus.active,
         item: [
           QuestionnaireItem(
@@ -51,7 +51,7 @@ void main() {
 
       final questionnaireResponse = QuestionnaireResponse(
         questionnaire: questionnaire.path.toFhirCanonical,
-        id: 'example'.toFhirString,
+        id: 'example'.toFhirId,
         status: QuestionnaireResponseStatus.completed,
         // Questionnaire reference exists but not added to cache
       );
@@ -75,7 +75,7 @@ void main() {
 
     test('validates required response items', () async {
       final questionnaireResponse = QuestionnaireResponse(
-        id: 'example'.toFhirString,
+        id: 'example'.toFhirId,
         status: QuestionnaireResponseStatus.completed,
         questionnaire: 'Questionnaire/example'.toFhirCanonical,
         // Missing required item
@@ -95,7 +95,7 @@ void main() {
 
     test('validates nested response items', () async {
       final questionnaireResponse = QuestionnaireResponse(
-        id: 'example'.toFhirString,
+        id: 'example'.toFhirId,
         status: QuestionnaireResponseStatus.completed,
         questionnaire: 'Questionnaire/example'.toFhirCanonical,
         item: [
@@ -129,7 +129,7 @@ void main() {
     test('reports error for response item not found in Questionnaire',
         () async {
       final questionnaireResponse = QuestionnaireResponse(
-        id: 'example'.toFhirString,
+        id: 'example'.toFhirId,
         status: QuestionnaireResponseStatus.completed,
         questionnaire: 'Questionnaire/example'.toFhirCanonical,
         item: [
@@ -158,7 +158,7 @@ void main() {
 
     test('handles QuestionnaireResponse with empty items', () async {
       final questionnaireResponse = QuestionnaireResponse(
-        id: 'example'.toFhirString,
+        id: 'example'.toFhirId,
         status: QuestionnaireResponseStatus.completed,
         questionnaire: 'Questionnaire/example'.toFhirCanonical,
         item: [],

@@ -76,11 +76,7 @@ class Library extends MetadataResource {
     Map<String, dynamic> json,
   ) {
     return Library(
-      id: JsonParser.parsePrimitive<FhirString>(
-        json,
-        'id',
-        FhirString.fromJson,
-      ),
+      id: JsonParser.parsePrimitive<FhirId>(json, 'id', FhirId.fromJson),
       meta: JsonParser.parseObject<FhirMeta>(
         json,
         'meta',

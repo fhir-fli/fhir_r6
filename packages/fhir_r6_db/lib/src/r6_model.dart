@@ -52,7 +52,7 @@ class R6Model extends core.FhirModel<Resource, R6ResourceType> {
 
   @override
   Resource withId(Resource resource, String id) =>
-      resource.copyWith(id: FhirString(id));
+      resource.copyWith(id: FhirId(id));
 
   @override
   Resource withMeta(Resource resource, Map<String, dynamic> meta) =>
