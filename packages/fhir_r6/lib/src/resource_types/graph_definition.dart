@@ -59,11 +59,7 @@ class GraphDefinition extends CanonicalResource {
     Map<String, dynamic> json,
   ) {
     return GraphDefinition(
-      id: JsonParser.parsePrimitive<FhirString>(
-        json,
-        'id',
-        FhirString.fromJson,
-      ),
+      id: JsonParser.parsePrimitive<FhirId>(json, 'id', FhirId.fromJson),
       meta: JsonParser.parseObject<FhirMeta>(
         json,
         'meta',

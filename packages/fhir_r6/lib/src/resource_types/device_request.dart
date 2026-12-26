@@ -66,11 +66,7 @@ class DeviceRequest extends DomainResource {
     Map<String, dynamic> json,
   ) {
     return DeviceRequest(
-      id: JsonParser.parsePrimitive<FhirString>(
-        json,
-        'id',
-        FhirString.fromJson,
-      ),
+      id: JsonParser.parsePrimitive<FhirId>(json, 'id', FhirId.fromJson),
       meta: JsonParser.parseObject<FhirMeta>(
         json,
         'meta',

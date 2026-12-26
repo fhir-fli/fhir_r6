@@ -13,37 +13,31 @@ void idTest() {
       expect(FhirId('Patient123').toString(), 'Patient123');
       expect(FhirId('Patient123').toJson()['value'], 'Patient123');
       expect(FhirId('Patient123').valueString, 'Patient123');
+      expect(FhirId.isValidId('Patient123'), isTrue);
 
       expect(FhirId('Patient_123').toString(), 'Patient_123');
       expect(FhirId('Patient_123').toJson()['value'], 'Patient_123');
       expect(FhirId('Patient_123').valueString, 'Patient_123');
 
-      // Invalid FHIR IDs
+      // Text that breaks the id rule is kept; isValidId reports it.
       expect(
-        () => FhirId('http://example.com/Patient123'),
-        throwsA(
-          isA<FormatException>(),
-        ),
+        FhirId('http://example.com/Patient123').valueString,
+        'http://example.com/Patient123',
       );
+      expect(FhirId.isValidId('http://example.com/Patient123'), isFalse);
 
-      expect(
-        () => FhirId('___'),
-        throwsA(
-          isA<FormatException>(),
-        ),
-      ); // Underscores as the first characters are invalid
-      expect(
-        () => FhirId('_Patient123'),
-        throwsA(isA<FormatException>()),
-      ); // Underscore as the first character
-      expect(
-        () => FhirId('Patient!123'),
-        throwsA(isA<FormatException>()),
-      ); // Invalid character ('!')
-      expect(
-        () => FhirId(''),
-        throwsA(isA<FormatException>()),
-      ); // Empty string should also throw an error
+      expect(FhirId('___').valueString, '___');
+      // Underscores as the first characters are invalid
+      expect(FhirId.isValidId('___'), isFalse);
+      expect(FhirId('_Patient123').valueString, '_Patient123');
+      // Underscore as the first character
+      expect(FhirId.isValidId('_Patient123'), isFalse);
+      expect(FhirId('Patient!123').valueString, 'Patient!123');
+      // Invalid character ('!')
+      expect(FhirId.isValidId('Patient!123'), isFalse);
+      expect(FhirId('').valueString, '');
+      // Empty text breaks the rule too
+      expect(FhirId.isValidId(''), isFalse);
     });
 
     test('Valid FhirId from String', () {
@@ -53,8 +47,9 @@ void idTest() {
       expect(fhirId.toJson()['value'], equals(validCode));
     });
 
-    test('Invalid FhirId throws FormatException', () {
-      expect(() => FhirId(invalidCode), throwsFormatException);
+    test('FhirId keeps text that breaks the id rule', () {
+      expect(FhirId(invalidCode).valueString, invalidCode);
+      expect(FhirId.isValidId(invalidCode), isFalse);
     });
 
     test('FhirId tryParse with valid String', () {
@@ -64,9 +59,10 @@ void idTest() {
       expect(fhirId?.toJson()['value'], equals(validCode));
     });
 
-    test('FhirId tryParse with invalid String', () {
+    test('FhirId tryParse keeps text that breaks the id rule', () {
       final fhirId = FhirId.tryParse(invalidCode);
-      expect(fhirId, isNull);
+      expect(fhirId?.valueString, invalidCode);
+      expect(FhirId.isValidId(invalidCode), isFalse);
     });
 
     test('FhirId fromJson with valid String', () {
@@ -75,11 +71,8 @@ void idTest() {
       expect(fhirId.toJson()['value'], equals(jsonCode));
     });
 
-    test('FhirId fromJson with invalid type throws FormatException', () {
-      expect(
-        () => FhirId.fromJson({'value': 123}),
-        throwsA(isA<ArgumentError>()),
-      );
+    test('FhirId fromJson keeps a JSON number as its text', () {
+      expect(FhirId.fromJson({'value': 123}).valueString, '123');
     });
 
     test('FhirId fromYaml with valid YAML', () {
@@ -132,6 +125,24 @@ void idTest() {
   });
 }
 
+/// A JSON number or boolean as an id is kept as its text, as FhirString kept
+/// it before ids were FhirId (HL7's Java parser stores it too).
+void idFromJsonNumberTest() {
+  test('a numeric resource id is read as its text', () {
+    final patient = Patient.fromJson(<String, dynamic>{
+      'resourceType': 'Patient',
+      'id': 123,
+    });
+    expect(patient.id?.valueString, '123');
+    expect(FhirId.isValidId(patient.id!.valueString!), isTrue);
+  });
+  test('a boolean id is read as its text and breaks the id rule', () {
+    expect(FhirId(true).valueString, 'true');
+    expect(FhirId(1.5).valueString, '1.5');
+  });
+}
+
 void main() {
   idTest();
+  idFromJsonNumberTest();
 }

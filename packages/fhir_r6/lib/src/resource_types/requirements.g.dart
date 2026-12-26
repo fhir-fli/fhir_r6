@@ -9,7 +9,7 @@ part of 'requirements.dart';
 abstract class $RequirementsCopyWith<T> extends $CanonicalResourceCopyWith<T> {
   @override
   T call({
-    FhirString? id,
+    FhirId? id,
     FhirMeta? meta,
     FhirUri? implicitRules,
     AllLanguages? language,
@@ -85,7 +85,7 @@ class _$RequirementsCopyWithImpl<T> implements $RequirementsCopyWith<T> {
   }) {
     return _then(
       Requirements(
-        id: identical(id, fhirSentinel) ? _value.id : id as FhirString?,
+        id: identical(id, fhirSentinel) ? _value.id : id as FhirId?,
         meta: identical(meta, fhirSentinel) ? _value.meta : meta as FhirMeta?,
         implicitRules: identical(implicitRules, fhirSentinel)
             ? _value.implicitRules

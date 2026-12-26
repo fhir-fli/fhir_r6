@@ -10,7 +10,7 @@ abstract class $SubstanceReferenceInformationCopyWith<T>
     extends $DomainResourceCopyWith<T> {
   @override
   T call({
-    FhirString? id,
+    FhirId? id,
     FhirMeta? meta,
     FhirUri? implicitRules,
     AllLanguages? language,
@@ -51,7 +51,7 @@ class _$SubstanceReferenceInformationCopyWithImpl<T>
   }) {
     return _then(
       SubstanceReferenceInformation(
-        id: identical(id, fhirSentinel) ? _value.id : id as FhirString?,
+        id: identical(id, fhirSentinel) ? _value.id : id as FhirId?,
         meta: identical(meta, fhirSentinel) ? _value.meta : meta as FhirMeta?,
         implicitRules: identical(implicitRules, fhirSentinel)
             ? _value.implicitRules

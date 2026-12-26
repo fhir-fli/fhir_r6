@@ -9,7 +9,7 @@ part of 'device_dispense.dart';
 abstract class $DeviceDispenseCopyWith<T> extends $DomainResourceCopyWith<T> {
   @override
   T call({
-    FhirString? id,
+    FhirId? id,
     FhirMeta? meta,
     FhirUri? implicitRules,
     AllLanguages? language,
@@ -83,7 +83,7 @@ class _$DeviceDispenseCopyWithImpl<T> implements $DeviceDispenseCopyWith<T> {
   }) {
     return _then(
       DeviceDispense(
-        id: identical(id, fhirSentinel) ? _value.id : id as FhirString?,
+        id: identical(id, fhirSentinel) ? _value.id : id as FhirId?,
         meta: identical(meta, fhirSentinel) ? _value.meta : meta as FhirMeta?,
         implicitRules: identical(implicitRules, fhirSentinel)
             ? _value.implicitRules
